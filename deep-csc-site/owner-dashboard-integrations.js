@@ -3,6 +3,8 @@
 
   const OWNER_EMAIL = 'sandeepharmen@gmail.com';
   const money = paise => '₹' + (Number(paise || 0) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const paymentMethodLabels = { upi: 'UPI', gpay: 'Google Pay', phonepe: 'PhonePe', paytm: 'Paytm', cash: 'Cash', bank_transfer: 'Bank transfer', card: 'Card · legacy', credit_card: 'Credit card', debit_card: 'Debit card', atm_card: 'ATM card', other: 'Other' };
+  const paymentMethodName = method => paymentMethodLabels[method] || (method ? String(method).replaceAll('_', ' ') : 'Not recorded');
   const el = (tag, className = '', text = '') => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -256,11 +258,11 @@
         const item = el('article', 'owner-record-card');
         const customer = row.customer_applications || {};
         item.append(el('strong', '', `${row.service_name} · ${money(row.total_amount_paise)}`));
-        item.append(el('small', '', `${customer.applicant_name || 'Walk-in / unlinked'} · ${row.status}${row.method ? ' · ' + row.method.replaceAll('_', ' ') : ''} · ${new Date(row.created_at).toLocaleString('en-IN')}`));
+        item.append(el('small', '', `${customer.applicant_name || 'Walk-in / unlinked'} · ${row.status}${row.method ? ' · ' + paymentMethodName(row.method) : ''} · ${new Date(row.created_at).toLocaleString('en-IN')}`));
         if (row.payment_reference) item.append(el('small', '', 'Reference: ' + row.payment_reference));
         const actions = el('div', 'owner-live-actions');
         if (row.status === 'due') {
-          const method = selectField('Received by', 'method', [['upi','UPI'],['cash','Cash'],['bank_transfer','Bank transfer'],['card','Debit / credit / ATM card'],['other','Other']]);
+          const method = selectField('Received by', 'method', [['upi','UPI'],['gpay','Google Pay'],['phonepe','PhonePe'],['paytm','Paytm'],['cash','Cash'],['bank_transfer','Bank transfer'],['credit_card','Credit card'],['debit_card','Debit card'],['atm_card','ATM card'],['other','Other']]);
           const reference = inputField('Payment reference (optional)', 'reference', 'text', { maxLength: 160 });
           const paid = actionButton('Record payment received', 'auth-submit');
           paid.onclick = async () => {
@@ -315,14 +317,19 @@
       for (const [label, value] of [
         ['Recorded received', money(received)],
         ['Open dues', money(dueAmount)],
-        ['Transaction records', String(paymentRows.length)]
+        ['Transaction records', String(paymentRows.length)],
+        ['Paid records', String(paid.length)],
+        ['Due records', String(due.length)],
+        ...[
+          ['UPI', 'upi'], ['Google Pay', 'gpay'], ['PhonePe', 'phonepe'], ['Paytm', 'paytm'], ['Cash', 'cash'], ['Bank transfer', 'bank_transfer'], ['Legacy card', 'card'],
+          ['Credit card', 'credit_card'], ['Debit card', 'debit_card'], ['ATM card', 'atm_card'], ['Other', 'other']
+        ].map(([label, method]) => [label + ' received', money(paid.filter(row => row.method === method).reduce((sum, row) => sum + Number(row.total_amount_paise || 0), 0))])
       ]) {
         const card = el('article', 'owner-transaction-stat');
         card.append(el('span', '', label), el('strong', '', value));
         summary.append(card);
       }
 
-      const methodLabels = { upi: 'UPI', cash: 'Cash', bank_transfer: 'Bank transfer', card: 'Debit / credit / ATM card', other: 'Other' };
       const filteredRows = () => {
         const query = String(search?.value || '').trim().toLocaleLowerCase();
         const status = statusFilter?.value || 'all';
@@ -330,7 +337,7 @@
         return paymentRows.filter(row => {
           const customer = row.customer_applications || {};
           const appShort = String(row.application_id || '').slice(0, 8).toUpperCase();
-          const searchable = [customer.applicant_name, row.service_name, row.payment_reference, appShort, row.notes, methodLabels[row.method] || row.method].join(' ').toLocaleLowerCase();
+          const searchable = [customer.applicant_name, customer.mobile, row.service_name, row.payment_reference, appShort, row.notes, paymentMethodName(row.method)].join(' ').toLocaleLowerCase();
           return (!query || searchable.includes(query)) && (status === 'all' || row.status === status) && (method === 'all' || row.method === method);
         }).sort((a, b) => Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0));
       };
@@ -340,22 +347,25 @@
         for (const row of rows) {
           const customer = row.customer_applications || {};
           const tr = document.createElement('tr');
-          const date = row.status === 'paid' && row.paid_at ? row.paid_at : row.created_at;
           const applicationLabel = row.application_id ? 'Application ' + String(row.application_id).slice(0, 8).toUpperCase() : 'Walk-in / unlinked';
           const values = [
-            date ? new Date(date).toLocaleString('en-IN') : 'Date unavailable',
-            [customer.applicant_name || 'Customer not linked', applicationLabel].join(' · '),
+            row.created_at ? new Date(row.created_at).toLocaleString('en-IN') : 'Date unavailable',
+            row.paid_at ? new Date(row.paid_at).toLocaleString('en-IN') : '—',
+            [customer.applicant_name || 'Customer not linked', customer.mobile || 'Mobile not recorded', applicationLabel].join(' · '),
             row.service_name || 'Service not recorded',
-            methodLabels[row.method] || (row.method ? String(row.method).replaceAll('_', ' ') : 'Not recorded'),
+            money(row.government_fee_paise),
+            money(row.service_charge_paise),
             money(row.total_amount_paise),
+            paymentMethodName(row.method),
             row.status || 'Unknown',
-            row.payment_reference || '—'
+            row.payment_reference || '—',
+            row.notes || '—'
           ];
           values.forEach((value, index) => {
             const cell = document.createElement(index === 0 ? 'th' : 'td');
             if (index === 0) cell.scope = 'row';
             cell.textContent = value;
-            if (index === 5) cell.className = 'owner-transaction-status is-' + String(row.status || 'unknown').replace(/[^a-z-]/g, '');
+            if (index === 8) cell.className = 'owner-transaction-status is-' + String(row.status || 'unknown').replace(/[^a-z-]/g, '');
             tr.append(cell);
           });
           body.append(tr);
@@ -363,7 +373,7 @@
         if (!rows.length) {
           const tr = document.createElement('tr');
           const cell = el('td', 'owner-transaction-empty', paymentRows.length ? 'No transactions match these filters.' : 'No payment records have been entered yet.');
-          cell.colSpan = 7;
+          cell.colSpan = 11;
           tr.append(cell);
           body.append(tr);
         }
@@ -375,7 +385,7 @@
         methodFilter?.addEventListener('change', renderRows);
         exportButton?.addEventListener('click', () => {
           const rows = filteredRows();
-          downloadCsv('punjab-csc-payment-transactions.csv', ['Date', 'Customer', 'Application', 'Service', 'Method', 'Amount INR', 'Status', 'Payment reference'], rows.map(row => [row.status === 'paid' && row.paid_at ? row.paid_at : row.created_at, row.customer_applications?.applicant_name || '', row.application_id || '', row.service_name, methodLabels[row.method] || row.method || '', Number(row.total_amount_paise || 0) / 100, row.status, row.payment_reference || '']));
+          downloadCsv('punjab-csc-payment-transactions.csv', ['Payment record', 'Created', 'Paid at', 'Customer', 'Customer mobile', 'Application', 'Service', 'Government fee INR', 'Centre charge INR', 'Total amount INR', 'Method', 'Status', 'Payment reference', 'Notes'], rows.map(row => [row.id, row.created_at, row.paid_at || '', row.customer_applications?.applicant_name || '', row.customer_applications?.mobile || '', row.application_id || '', row.service_name, Number(row.government_fee_paise || 0) / 100, Number(row.service_charge_paise || 0) / 100, Number(row.total_amount_paise || 0) / 100, paymentMethodName(row.method), row.status, row.payment_reference || '', row.notes || '']));
         });
         section.dataset.filtersBound = 'true';
       }
@@ -387,7 +397,7 @@
       const popup = window.open('', '_blank');
       if (!popup) { window.alert('Allow the receipt window, then try again.'); return; }
       const receiptId = String(row.id || '').slice(0, 8).toUpperCase();
-      popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Punjab CSC receipt ${receiptId}</title><style>body{font:16px Arial,sans-serif;max-width:700px;margin:36px auto;color:#173d34}h1{margin-bottom:4px}small{color:#53675f}.row{display:flex;justify-content:space-between;border-bottom:1px solid #d7e2dd;padding:10px 0}.total{font-weight:700;font-size:20px;margin-top:18px}</style></head><body><h1>Punjab CSC</h1><small>Chhajli, Sunam · WhatsApp +91 79866 30948</small><h2>Payment receipt</h2><div class="row"><span>Receipt reference</span><b>${escapeHtml(receiptId)}</b></div><div class="row"><span>Customer</span><b>${escapeHtml(customer.applicant_name || 'Walk-in customer')}</b></div><div class="row"><span>Service</span><b>${escapeHtml(row.service_name)}</b></div><div class="row"><span>Government fee</span><b>${escapeHtml(money(row.government_fee_paise))}</b></div><div class="row"><span>Centre charge</span><b>${escapeHtml(money(row.service_charge_paise))}</b></div><div class="row total"><span>Received</span><b>${escapeHtml(money(row.total_amount_paise))}</b></div><div class="row"><span>Method</span><b>${escapeHtml(row.method || 'Not recorded')}</b></div><div class="row"><span>Payment date</span><b>${escapeHtml(row.paid_at ? new Date(row.paid_at).toLocaleString('en-IN') : '')}</b></div><p>Keep this receipt for your records. Government fee and Punjab CSC service charge are shown separately.</p></body></html>`);
+      popup.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Punjab CSC receipt ${receiptId}</title><style>body{font:16px Arial,sans-serif;max-width:700px;margin:36px auto;color:#173d34}h1{margin-bottom:4px}small{color:#53675f}.row{display:flex;justify-content:space-between;border-bottom:1px solid #d7e2dd;padding:10px 0}.total{font-weight:700;font-size:20px;margin-top:18px}</style></head><body><h1>Punjab CSC</h1><small>Chhajli, Sunam · WhatsApp +91 79866 30948</small><h2>Payment receipt</h2><div class="row"><span>Receipt reference</span><b>${escapeHtml(receiptId)}</b></div><div class="row"><span>Customer</span><b>${escapeHtml(customer.applicant_name || 'Walk-in customer')}</b></div><div class="row"><span>Service</span><b>${escapeHtml(row.service_name)}</b></div><div class="row"><span>Government fee</span><b>${escapeHtml(money(row.government_fee_paise))}</b></div><div class="row"><span>Centre charge</span><b>${escapeHtml(money(row.service_charge_paise))}</b></div><div class="row total"><span>Received</span><b>${escapeHtml(money(row.total_amount_paise))}</b></div><div class="row"><span>Method</span><b>${escapeHtml(paymentMethodName(row.method))}</b></div><div class="row"><span>Payment date</span><b>${escapeHtml(row.paid_at ? new Date(row.paid_at).toLocaleString('en-IN') : '')}</b></div><p>Keep this receipt for your records. Government fee and Punjab CSC service charge are shown separately.</p></body></html>`);
       popup.document.close();
       window.setTimeout(() => popup.print(), 250);
     }
@@ -791,7 +801,8 @@
         const draft = saved.paymentSetup;
         if (draft && typeof draft === 'object') {
           paymentForm.elements.provider.value = typeof draft.provider === 'string' ? draft.provider : '';
-          for (const method of (Array.isArray(draft.methods) ? draft.methods : [])) {
+          const savedMethods = (Array.isArray(draft.methods) ? draft.methods : []).flatMap(method => method === 'cards' ? ['credit_card', 'debit_card'] : [method]);
+          for (const method of savedMethods) {
             const input = paymentForm.querySelector(`input[name="methods"][value="${CSS.escape(method)}"]`);
             if (input) input.checked = true;
           }

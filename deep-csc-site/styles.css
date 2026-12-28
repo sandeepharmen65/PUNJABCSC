@@ -591,7 +591,7 @@ body.auth-locked{overflow:hidden}body.auth-locked #modal .modal-close{display:no
 .owner-transaction-filters{display:grid;grid-template-columns:minmax(180px,1.5fr) repeat(2,minmax(145px,1fr)) auto;gap:8px;align-items:center;margin:12px 0}
 .owner-transaction-filters input,.owner-transaction-filters select{width:100%;min-width:0;min-height:38px;padding:8px 10px;border:1px solid #dce1e8;border-radius:8px;background:#fff;color:#354154;font:500 10px 'DM Sans',Arial,sans-serif}
 .owner-transaction-table-wrap{width:100%;overflow:auto;border:1px solid #e9edf2;border-radius:9px}
-.owner-transaction-table{width:100%;min-width:820px;border-collapse:collapse;text-align:left}
+.owner-transaction-table{width:100%;min-width:1180px;border-collapse:collapse;text-align:left}
 .owner-transaction-table th,.owner-transaction-table td{padding:10px 11px;border-bottom:1px solid #edf0f4;color:#526075;font-size:9px;line-height:1.45;vertical-align:top}
 .owner-transaction-table thead th{position:sticky;top:0;background:#f7f9fc;color:#344054;font-weight:800;white-space:nowrap}
 .owner-transaction-table tbody th{color:#667287;font-weight:600;white-space:nowrap}

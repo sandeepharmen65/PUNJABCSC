@@ -1073,7 +1073,7 @@
     requireOwnerAal2();
     if (!/^[0-9a-f-]{36}$/i.test(String(id || ''))) throw new Error('Payment record reference is not valid.');
     if (!['due', 'paid', 'cancelled'].includes(status)) throw new Error('Choose a valid payment status.');
-    if (status === 'paid' && !['upi', 'cash', 'bank_transfer', 'card', 'other'].includes(method)) throw new Error('Choose how the payment was received.');
+    if (status === 'paid' && !['upi', 'gpay', 'phonepe', 'paytm', 'cash', 'bank_transfer', 'card', 'credit_card', 'debit_card', 'atm_card', 'other'].includes(method)) throw new Error('Choose how the payment was received.');
     return request('/rest/v1/owner_payment_records?id=eq.' + encodeURIComponent(id) + '&owner_id=eq.' + encodeURIComponent(account.id), {
       method: 'PATCH', headers: { Prefer: 'return=minimal' },
       body: { status, method: status === 'paid' ? method : null, payment_reference: String(paymentReference || '').trim().slice(0, 160) || null, paid_at: status === 'paid' ? new Date().toISOString() : null }
