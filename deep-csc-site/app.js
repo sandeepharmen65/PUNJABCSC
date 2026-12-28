@@ -314,7 +314,23 @@ async function loadOffers(){const target=document.querySelector('#active-offer')
         const title=document.createElement('h3');title.textContent=name;
         const description=document.createElement('p');description.textContent=desc;
         const fee=document.createElement('p');fee.className='fee-label';fee.textContent='Final fee confirmed after review';
-        const openService=()=>{try{apply(name,desc)}catch{notify('This service checklist did not open. Please try again or reload the page.')}};
+        const openService=()=>{
+          try{apply(name,desc)}catch(error){
+            console.error('Punjab CSC service checklist could not render.',error);
+            const panel=document.querySelector('#application-panel'),trigger=document.activeElement;
+            if(!panel){notify('The service panel is unavailable. Reload the page and try again.');return}
+            const heading=document.createElement('h3');heading.id='application-service-heading';heading.tabIndex=-1;heading.textContent=name;
+            const description=document.createElement('p');description.id='application-service-description';description.textContent=desc;
+            const header=document.createElement('div');header.className='application-panel-head';const headingWrap=document.createElement('div'),eyebrow=document.createElement('div');eyebrow.className='eyebrow';eyebrow.textContent='SELECTED SERVICE';headingWrap.append(eyebrow,heading,description);
+            const close=document.createElement('button');close.type='button';close.className='panel-dismiss';close.setAttribute('aria-label','Close service checklist');close.textContent='×';header.append(headingWrap,close);
+            const content=document.createElement('div');content.className='apply-flow';const title=document.createElement('h4');title.textContent='Checklist and criteria';const note=document.createElement('p');note.className='application-incomplete-note';note.textContent='The service is selected. Confirm the exact eligibility, accepted proofs, deadline and fee on the official form or portal before applying. Upload only the documents that form asks for.';
+            const listBox=document.createElement('section');listBox.className='required-docs';const listHeading=document.createElement('b');listHeading.textContent='Preparation checklist — confirm for your case';const list=document.createElement('ul');
+            for(const text of ['Exact service form, scheme or recruitment notice','Applicant identity and address proof, if requested','Eligibility or category proof, if requested','Current contact details and any service-specific records']){const item=document.createElement('li');const label=document.createElement('span');label.textContent=text;const status=document.createElement('b');status.className='doc-status is-conditional';status.textContent='Confirm';item.append(label,status);list.append(item)}
+            const source=document.createElement('a');source.href='https://punjab.gov.in/forms/';source.target='_blank';source.rel='noopener';source.textContent='Open Punjab government forms index';listBox.append(listHeading,list,source);content.append(title,note,listBox);panel.replaceChildren(header,content);panel.hidden=false;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','application-service-heading');panel.setAttribute('aria-describedby','application-service-description');document.body.classList.add('application-open');
+            close.onclick=()=>{panel.hidden=true;panel.replaceChildren();document.body.classList.remove('application-open');panel.removeAttribute('aria-modal');if(trigger?.isConnected)trigger.focus({preventScroll:true})};
+            heading.focus({preventScroll:true});panel.scrollIntoView({behavior:'smooth',block:'start'});notify('The service is open. Check the general criteria shown and confirm the exact list with the official portal.');
+          }
+        };
         const button=document.createElement('button');button.className='button';button.type='button';button.textContent=tr[currentLanguage].applyButton;button.setAttribute('aria-label',`${tr[currentLanguage].applyButton}: ${name}`);button.onclick=openService;
         card.style.cursor='pointer';card.addEventListener('click',event=>{if(!event.target.closest('button,a,input'))openService()});
         card.append(favorite,letterTag,title,description,fee,button);grid.append(card);
