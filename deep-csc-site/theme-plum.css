@@ -312,3 +312,6 @@ body.application-open{overflow:hidden}body.application-open::after{content:"";po
 .site-side-back:focus-visible{outline:3px solid #ff996a;outline-offset:2px}
 body.application-open .site-side-back{display:none}
 @media(max-width:650px){.site-side-back{top:auto;bottom:20px;padding:9px 10px;font-size:12px}}
+
+/* Keep the checklist above its backdrop. */
+#application-panel:not([hidden]){transform:none!important}
