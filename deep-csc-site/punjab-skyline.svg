@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="title">
+  <title id="title">Punjab CSC emblem above a blue heritage skyline</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#edf7ff"/><stop offset="1" stop-color="#cce6fa"/></linearGradient>
+    <linearGradient id="wave" x2="1" y2="1"><stop stop-color="#1e66aa"/><stop offset="1" stop-color="#123b73"/></linearGradient>
+    <linearGradient id="amber" x2="1" y2="1"><stop stop-color="#ffc44b"/><stop offset="1" stop-color="#f28b00"/></linearGradient>
+    <linearGradient id="badge" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f2f8ff"/></linearGradient>
+    <g id="dome">
+      <path d="M0 54h66v8H0zm6-21h54v21H6zm-3-3h60v5H3zM12 29C9 16 20 9 29 5V1h7v4c11 5 21 12 18 24z"/>
+      <path d="M31 0h3v6h-3zM12 62h42v27H12z"/>
+      <path d="M21 89V73q5-9 10 0v16m5 0V73q5-9 10 0v16" fill="#d8edfc"/>
+    </g>
+    <g id="tower">
+      <path d="M0 106h22v5H0zm4-71h14v71H4zm-3-5h20v5H1zm3-8h14v8H4zM2 21q0-9 9-13 9 4 9 13zM10 2h2v8h-2z"/>
+      <path d="M7 43h8v3H7zm0 12h8v3H7z" fill="#d8edfc"/>
+    </g>
+  </defs>
+  <!-- The broad sweep follows the edge of the hero. -->
+  <path d="M542 0h178v390H474c119-30 202-101 230-202C726 106 671 44 542 0z" fill="url(#wave)"/>
+  <path d="M720 175v71c-40 73-116 119-212 144h-82c155-37 254-101 294-215z" fill="url(#amber)"/>
+  <path d="M0 347c126-16 217-9 320 1 128 12 219 5 311-18-54 29-111 48-183 60H0z" fill="#b5d9f3"/>
+  <g fill="#8dc4ec" opacity=".85">
+    <path d="M36 338h97v9H36zm9-16h78v17H45z"/>
+    <use href="#dome" x="46" y="257" transform="translate(0 0)"/>
+    <use href="#tower" x="120" y="234"/>
+    <path d="M152 339h49v9h-49zm5-22h38v22h-38zm-3-4h44v5h-44z"/>
+    <!-- Central arched monument -->
+    <path d="M207 337h134v11H207zm7-92h120v92H214zm-5-9h130v10H209zm8-9h114v9H217zm7-9h100v9H224zm8-10h84v10h-84zm10-10h64v10h-64zm9-9h46v9h-46z"/>
+    <path d="M251 337v-48q0-18 23-29 23 11 23 29v48z" fill="#d8edfc"/>
+    <path d="M223 252h12v7h-12zm89 0h12v7h-12zm-83 18h7v43h-7zm83 0h7v43h-7z" fill="#a8d3f0"/>
+    <use href="#tower" x="353" y="226"/>
+    <use href="#dome" x="382" y="255"/>
+    <use href="#dome" x="462" y="268"/>
+    <path d="M379 338h160v10H379z"/>
+  </g>
+  <path d="M0 355c119-18 211-7 326 2 111 10 205 0 287-24-47 31-113 51-177 57H0z" fill="url(#sky)" opacity=".55"/>
+  <!-- Punjab CSC identity -->
+  <g transform="translate(425 31)">
+    <ellipse cx="112" cy="91" rx="108" ry="80" fill="url(#badge)" stroke="#d1e7f7" stroke-width="2"/>
+    <g transform="translate(37 45)">
+      <path d="M8 59C-4 33 10 7 34 1c-16 11-24 27-20 42 2 9 8 16 16 22C20 65 13 63 8 59z" fill="#f2a900"/>
+      <path d="M29 66C7 52 9 25 30 13c-12 12-14 30-4 43 5 6 11 9 20 12-7 1-12 0-17-2z" fill="#1477bc"/>
+      <rect x="29" y="25" width="29" height="34" rx="5" fill="#123b73"/>
+      <path d="M36 35h15m-15 7h15m-15 7h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <text x="103" y="91" fill="#123b73" font-family="Arial,sans-serif" font-weight="700" font-size="25">Punjab</text>
+    <text x="103" y="115" fill="#123b73" font-family="Arial,sans-serif" font-weight="700" font-size="25">CSC</text>
+    <text x="103" y="132" fill="#386483" font-family="Arial,sans-serif" font-size="10" letter-spacing=".7">DIGITAL SERVICES</text>
+  </g>
+</svg>
