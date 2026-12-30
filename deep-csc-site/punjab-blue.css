@@ -270,3 +270,39 @@ dialog,.auth-dialog[open],dialog.auth-dialog[open],dialog.checkout-dialog[open],
   .quick-service-grid a,.quick-service-grid a:nth-child(8){min-height:82px}
   .quick-service-grid a span{font-size:13px}
 }
+
+/* Keep navigation above the search panel and use one action palette. */
+.topbar{z-index:100!important;overflow:visible!important}
+.topbar .nav-group-links{z-index:110}
+@media(max-width:1150px){
+  .topbar #main-nav{z-index:110!important;max-height:calc(100dvh - 85px);overflow:auto;overscroll-behavior:contain}
+  .topbar #main-nav.is-open{display:flex!important}
+  .topbar #mobile-menu{position:relative;z-index:111}
+}
+html body :is(.button,.booking-button,.owner-tool-button,.auth-submit,.otp-verify,.csc-chat-form button),
+html body .hero .button,html body .document-card .button,
+html body .global-search-input-wrap button,html body .shop-booking-form .send-button{
+  background:#123b73!important;color:#fff!important;border-color:#123b73!important;
+  box-shadow:0 3px 0 #0b2b55!important
+}
+html body :is(.button,.booking-button,.owner-tool-button,.auth-submit,.otp-verify):hover,
+html body .hero .button:hover,html body .document-card .button:hover,
+html body .global-search-input-wrap button:hover{
+  background:#19558f!important;color:#fff!important;border-color:#19558f!important
+}
+html body :is(.button-quiet,.button-outline,.customer-secondary-button,.auth-switch,.otp-link),
+html body .hero :is(.button-quiet,.button-outline),html body .booking-button.secondary{
+  background:#fff!important;color:#123b73!important;border:1px solid #94bddb!important;
+  box-shadow:0 2px 0 #c2dced!important
+}
+html body :is(.button-quiet,.button-outline,.customer-secondary-button,.auth-switch,.otp-link):hover,
+html body .hero :is(.button-quiet,.button-outline):hover,html body .booking-button.secondary:hover{
+  background:#e3f2ff!important;color:#123b73!important;border-color:#5799c9!important
+}
+html body #account-open,html body .topbar #mobile-menu[aria-expanded=true]{
+  background:#f2a900!important;color:#182c43!important;border:1px solid #d98f00!important;
+  box-shadow:0 3px 0 #c88400!important
+}
+html body #account-open:hover{background:#ffc04a!important;color:#182c43!important}
+html body :is(.button,.booking-button,.owner-tool-button,.auth-submit,.otp-verify):focus-visible,
+html body #mobile-menu:focus-visible{outline:3px solid #b76300!important;outline-offset:3px}

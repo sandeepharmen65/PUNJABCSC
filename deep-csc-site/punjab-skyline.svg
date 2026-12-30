@@ -5,6 +5,8 @@
     <linearGradient id="wave" x2="1" y2="1"><stop stop-color="#1e66aa"/><stop offset="1" stop-color="#123b73"/></linearGradient>
     <linearGradient id="amber" x2="1" y2="1"><stop stop-color="#ffc44b"/><stop offset="1" stop-color="#f28b00"/></linearGradient>
     <linearGradient id="badge" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f2f8ff"/></linearGradient>
+    <linearGradient id="logoFace" x2="1" y2="1"><stop stop-color="#48a8ed"/><stop offset=".55" stop-color="#1477bc"/><stop offset="1" stop-color="#123b73"/></linearGradient>
+    <linearGradient id="logoEdge" x2="0" y2="1"><stop stop-color="#123b73"/><stop offset="1" stop-color="#09264c"/></linearGradient>
     <g id="dome">
       <path d="M0 54h66v8H0zm6-21h54v21H6zm-3-3h60v5H3zM12 29C9 16 20 9 29 5V1h7v4c11 5 21 12 18 24z"/>
       <path d="M31 0h3v6h-3zM12 62h42v27H12z"/>
@@ -34,17 +36,24 @@
     <path d="M379 338h160v10H379z"/>
   </g>
   <path d="M0 355c119-18 211-7 326 2 111 10 205 0 287-24-47 31-113 51-177 57H0z" fill="url(#sky)" opacity=".55"/>
-  <!-- Punjab CSC identity -->
-  <g transform="translate(425 31)">
-    <ellipse cx="112" cy="91" rx="108" ry="80" fill="url(#badge)" stroke="#d1e7f7" stroke-width="2"/>
-    <g transform="translate(37 45)">
-      <path d="M8 59C-4 33 10 7 34 1c-16 11-24 27-20 42 2 9 8 16 16 22C20 65 13 63 8 59z" fill="#f2a900"/>
-      <path d="M29 66C7 52 9 25 30 13c-12 12-14 30-4 43 5 6 11 9 20 12-7 1-12 0-17-2z" fill="#1477bc"/>
-      <rect x="29" y="25" width="29" height="34" rx="5" fill="#123b73"/>
-      <path d="M36 35h15m-15 7h15m-15 7h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Raised Punjab CSC brand above the skyline -->
+  <g transform="translate(409 30)">
+    <ellipse cx="118" cy="151" rx="103" ry="11" fill="#477da8" opacity=".22"/>
+    <ellipse cx="112" cy="85" rx="108" ry="73" fill="url(#badge)" stroke="#c0ddf2" stroke-width="2"/>
+    <g transform="translate(28 41)">
+      <path d="M4 18 16 8h48l10 10v62L62 91H14L4 80z" fill="url(#logoEdge)"/>
+      <path d="m62 22 12-10v62L62 84z" fill="#0b3264"/>
+      <rect x="4" y="13" width="58" height="71" rx="12" fill="url(#logoFace)" stroke="#6bbaf0" stroke-width="2"/>
+      <path d="M13 17h38" stroke="#a9dcff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M17 64V30h17q14 0 14 12 0 13-14 13h-7v9z" fill="#0b3264" transform="translate(2 3)"/>
+      <path d="M17 64V30h17q14 0 14 12 0 13-14 13h-7v9zm10-19h7q5 0 5-4t-5-4h-7z" fill="#fff" fill-rule="evenodd"/>
+      <path d="M0 72q36 20 76-3l-3 9Q35 99 0 79z" fill="url(#amber)"/>
     </g>
-    <text x="103" y="91" fill="#123b73" font-family="Arial,sans-serif" font-weight="700" font-size="25">Punjab</text>
-    <text x="103" y="115" fill="#123b73" font-family="Arial,sans-serif" font-weight="700" font-size="25">CSC</text>
-    <text x="103" y="132" fill="#386483" font-family="Arial,sans-serif" font-size="10" letter-spacing=".7">DIGITAL SERVICES</text>
+    <g font-family="Arial,sans-serif" font-weight="800">
+      <text x="106" y="76" font-size="22" fill="#123b73">PUNJAB</text>
+      <text x="107" y="113" font-size="39" fill="#092b55">CSC</text>
+      <text x="105" y="109" font-size="39" fill="url(#logoFace)">CSC</text>
+      <text x="106" y="127" font-size="9" letter-spacing=".6" fill="#386483">DIGITAL SERVICES</text>
+    </g>
   </g>
 </svg>
