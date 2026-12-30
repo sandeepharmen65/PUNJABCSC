@@ -388,7 +388,7 @@ async function loadOffers(){const target=document.querySelector('#active-offer')
       const closeWizard=()=>{appPanel.hidden=true;appPanel.replaceChildren();document.body.classList.remove('application-open');appPanel.removeAttribute('aria-modal');if(openTrigger?.isConnected)openTrigger.focus({preventScroll:true})};
       const wizardActions=(page,backLabel,nextLabel,onBack,onNext)=>{const actions=document.createElement('div');actions.className='flow-actions application-wizard-actions';const back=document.createElement('button');back.type='button';back.className='button button-quiet';back.textContent=backLabel;back.onclick=onBack;const next=document.createElement('button');next.type='button';next.className='button button-dark';next.textContent=nextLabel;next.onclick=onNext;actions.append(back,next);page.append(actions)};
       servicePage.append(variantSlot,requiredDocs);
-      detailsPage.append(applicantGrid);if(jobDescription)detailsPage.append(jobDescription);
+      detailsPage.append(applicantGrid);if(jobDescription)detailsPage.append(jobDescription.closest('.job-description-field')||jobDescription);
       uploadsPage.append(uploadList,form.querySelector('.form-consent'),localFileNote,feeQuote,paymentNote,reviewButton);
       reviewPage.append(reviewPanel);reviewPanel.hidden=false;
       applicationContent.replaceChildren(...wizardPages);
