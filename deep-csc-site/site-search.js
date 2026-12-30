@@ -3,6 +3,7 @@
   if (!header) return;
   const pages = [
     ['All services', 'Service checklist and applications', '/#documents', 'documents forms checklist'],
+    ['Other Services', 'Browse additional service checklists', '/other-services.html', 'more directory documents'],
     ['Ticket & gas booking', 'Train, bus, flight, LPG and ride assistance', '/booking.html', 'travel airport station rapido cylinder'],
     ['Train booking', 'Railway ticket assistance', '/booking-train.html', 'rail station train'],
     ['Bus booking', 'Bus ticket assistance', '/booking-bus.html', 'travel bus'],
