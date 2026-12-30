@@ -135,3 +135,88 @@ dialog,.auth-dialog[open],dialog.auth-dialog[open],dialog.checkout-dialog[open],
 .directory-count{font:650 13px system-ui,sans-serif;color:#385570;margin:12px 0}
 @media(max-width:800px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.directory-grid{grid-template-columns:1fr}.quick-service-grid a{min-height:86px}}
+
+/* Consistent surfaces for forms, booking and informational pages */
+.shop-booking-section,.doorstep.booking{background:#f3f8fd!important;border-color:#c7deef!important}
+.shop-booking-intro,.shop-booking-form,.shop-booking-payment,.shop-deposit-summary,
+.legal-nav,.legal-card,.dpdp-language,.dpdp-sources,.legal-notice,.dpdp-status,
+.public-review-card,.public-review-empty,.fee-quote,.payment-stage-note,.local-file-note,
+.no-upload-needed,.required-docs #requirement-list li,.upload-zone,.application-incomplete-note{
+  background:#fff!important;border-color:#bdd8ec!important;color:#12345d!important;
+  box-shadow:0 3px 0 #d5e8f6,0 8px 20px #1b568214!important
+}
+.shop-booking-section :is(h2,h3,h4,strong,b,label,span,legend,summary),
+.legal-card :is(h2,h3),.legal-nav a,.dpdp-language :is(h2,h3),
+.public-review-card strong,.public-review-stars{color:#123b73!important}
+.shop-booking-section :is(p,small,li),.shop-booking-intro p,.shop-booking-intro li,
+.shop-booking-payment>p,.legal-card :is(p,li),.legal-notice,.dpdp-sources,.dpdp-status,
+.public-review-card :is(p,small),.public-review-empty,.fee-quote p,.fee-quote small,
+.payment-stage-note strong,.required-docs small,.upload-zone small,.local-file-note{
+  color:#385570!important
+}
+.shop-booking-form input:not([type=checkbox]),.shop-booking-form select,.shop-booking-form textarea{
+  background:#fff!important;color:#12345d!important;border:1px solid #a9cce4!important;
+  box-shadow:inset 0 1px 3px #174a7a10!important
+}
+.shop-booking-mark,.shop-booking-form .doorstep-location-button,.booking-map-control,
+.booking-map-recenter,.booking-pin-map,.shop-deposit-rule,.shop-payment-unavailable{
+  background:#e3f2ff!important;color:#123b73!important;border-color:#a9cce4!important
+}
+.shop-booking-mark{background:#f2a900!important;color:#182c43!important;box-shadow:0 3px 0 #c88400!important}
+.shop-booking-intro li::before,.shop-booking-section .eyebrow,.shop-deposit-rule strong,
+.shop-deposit-summary strong,.booking-map-google-link{color:#995000!important}
+.shop-booking-form .doorstep-location-button:hover,.booking-map-control:hover,.booking-map-recenter:hover{
+  background:#cce7ff!important;border-color:#3788c3!important
+}
+.legal-hero{background:linear-gradient(120deg,#d8edff,#fff)!important;color:#123b73!important}
+.legal-hero :is(h1,h2,p,span){color:#123b73!important}
+.legal-card a,.legal-nav a:hover,.footer-customer-care a{color:#075ca0!important}
+.offer-banner,.footer-customer-care{background:#194a86!important;border-color:#6294bd!important;color:#fff!important}
+.offer-banner :is(p,strong,span),.footer-customer-care :is(strong,p,small,a){color:#fff!important}
+.offer-banner a,.legal-contact a{background:#f2a900!important;color:#182c43!important;border-color:#e69a00!important}
+.topbar .button,.hero-actions .button,.quick-service-grid a,.catalogue-more a{transition:background .16s,border-color .16s,transform .16s}
+.topbar .button:focus-visible,.hero-actions .button:focus-visible,.quick-service-grid a:focus-visible{outline:3px solid #b76300!important;outline-offset:3px}
+
+/* Compact navigation with native, keyboard-accessible booking menu */
+.topbar .nav-group{position:relative}
+.topbar .nav-group summary{list-style:none;cursor:pointer;color:#123b73!important;font-weight:700;white-space:nowrap}
+.topbar .nav-group summary::-webkit-details-marker{display:none}
+.topbar .nav-group summary::after{content:" ▾";color:#0879bd}
+.topbar .nav-group[open] .nav-group-links{display:grid}
+.topbar .nav-group-links{position:absolute;top:calc(100% + 14px);left:0;min-width:190px;z-index:80;padding:7px;background:#fff;border:1px solid #bdd8ec;border-radius:12px;box-shadow:0 10px 24px #123b732b}
+.topbar .nav-group-links a{padding:9px 10px!important;border-radius:7px}
+.topbar .nav-group-links a:hover{background:#e3f2ff}
+@media(max-width:680px){
+  .topbar .nav-group summary{padding:12px 2px}
+  .topbar .nav-group-links{position:static;box-shadow:none;margin:0 0 6px 8px}
+}
+@media print{
+  html,body{background:#fff!important;color:#12345d!important}
+  .utility-strip,.topbar,.global-search,.site-side-back,.contact-dock,.csc-chat-launch,.csc-chat-panel,.site-loading,.footer-owner{display:none!important}
+  .shop-booking-section,.doorstep.booking{background:#fff!important;overflow:visible!important}
+  .shop-booking-layout{display:block!important}
+  .shop-booking-intro,.shop-booking-form,.shop-booking-payment{position:static!important;box-shadow:none!important;break-inside:avoid;margin:12px 0!important}
+  .shop-booking-section :is(h2,h3,h4,p,li,label,span,strong){color:#12345d!important}
+  .shop-booking-section :is(button,.booking-map-tools){display:none!important}
+  .quick-service-grid{grid-template-columns:repeat(4,1fr)!important}
+}
+.topbar .brand-mark{font-size:0!important;width:48px;min-width:48px}
+.topbar .brand-mark::after{content:"CSC";font:800 15px/1 system-ui,sans-serif;letter-spacing:-1px;color:#fff}
+.hero .button-lime{background:#123b73!important;color:#fff!important;border-color:#123b73!important;box-shadow:0 3px 0 #0b2b55!important}
+.hero .button-lime:hover{background:#19558f!important}
+.hero h1 em{font-style:normal;color:#b76300!important}
+.hero .hero-actions .button{border-radius:24px}
+.topbar .nav-group-links a{display:block}
+@media(max-width:1150px){
+  .topbar #main-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:70;margin:0;padding:12px 18px;background:#fff;border-bottom:1px solid #bdd8ec;box-shadow:0 12px 24px #123b7322;flex-direction:column;align-items:stretch;gap:0}
+  .topbar #main-nav.is-open{display:flex}
+  .topbar #main-nav>a{padding:11px 3px}
+  .topbar .nav-group summary{padding:11px 3px}
+  .topbar .nav-group-links{position:static;margin:0 0 5px 10px;box-shadow:none;background:#f3f8fd}
+  .topbar .mobile-menu{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid #bdd8ec;border-radius:9px;background:#e6f4ff!important;color:#123b73!important;font-weight:700}
+}
+@media(max-width:600px){
+  body:has(#main-nav) .topbar .customer-care-link{display:none}
+  body:has(#main-nav) .topbar{padding-inline:12px;gap:6px}
+  body:has(#main-nav) .topbar .brand{margin-right:auto}
+}
