@@ -1,0 +1,105 @@
+/* Punjab CSC • blue, white and orange */
+:root{
+  color-scheme:light;
+  --ink:#12345d;--deep:#123b73;--deep2:#194a86;--teal:#0879bd;--mint:#e6f4ff;
+  --lime:#f2a900;--paper:#f3f8fd;--line:#c7deef;--muted:#45627e;--white:#fff;
+  --plum:#f3f8fd;--plum-raised:#fff;--plum-card:#e6f4ff;--plum-glass:#fffffff2;
+  --ember:#e78c00;--ember-light:#b76300;--text-main:#12345d;--text-soft:#385570;--line-soft:#c5dced;
+  --shadow:0 12px 32px #163e6c16;
+}
+html{background:#f3f8fd!important;color-scheme:light;scrollbar-color:#90b7d8 #eaf4fc}
+body{background:#f3f8fd!important;color:#12345d!important}
+body::before{display:none!important}
+body :is(h1,h2,h3,h4,h5,h6,strong,b,summary,dt,dd,th,td,legend,label,button,a,output,figcaption){color:#12345d!important}
+body :is(p,small,li,figcaption,.fineprint,.password-note,.preview-note,.checkout-trust,.checkout-method-note){color:#385570!important}
+body :is(a:not(.button):not(.brand):hover){color:#075ca0!important}
+:focus-visible{outline:2px solid #b76300!important;outline-offset:3px}
+.utility-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px clamp(16px,5vw,76px);background:#123b73;color:white;font:600 12px/1.4 system-ui,sans-serif}
+.utility-strip span,.utility-strip a,.utility-strip a:hover{color:#fff!important}
+.utility-strip .utility-contacts{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.utility-strip a{text-decoration:none}.utility-strip a:hover{text-decoration:underline}
+.topbar,.branch-directory-page .topbar{background:#fff!important;border-color:#c8dfee!important;box-shadow:0 4px 18px #174a7a12!important}
+.topbar nav,.topbar nav a,.topbar .brand,.brand small,.topbar .brand small{color:#123b73!important}
+.topbar nav a:after{background:#f2a900!important}
+.brand-mark,.auth-mark,.owner-brand-mark,.customer-account-brand .auth-mark,.otp-brand-mark{background:linear-gradient(145deg,#2887d3,#123b73)!important;color:#fff!important;box-shadow:0 4px 0 #0b2c58,0 8px 16px #185d9b30!important}
+.button,.owner-tool-button,.auth-submit,.csc-chat-launch{box-shadow:0 3px 0 #a6c8e3,0 7px 16px #164c7920!important}
+.button-dark,.button-lime,.auth-submit,.otp-verify,.owner-tool-button.owner-tool-primary,.checkout-v2 .button-lime,.contact-dock a,.contact-dock button,.csc-chat-form button{background:linear-gradient(145deg,#ffbf43,#f2a900)!important;color:#182c43!important;border:1px solid #e69a00!important;box-shadow:0 3px 0 #c88400,0 7px 16px #cf89002b!important}
+.button-dark:hover,.button-lime:hover,.auth-submit:hover{background:#ffc24d!important;box-shadow:0 2px 0 #c88400,0 8px 18px #cf890033!important}
+.button-quiet,.button-outline,.auth-switch,.otp-link,.customer-secondary-button,.owner-signout,.owner-dashboard-toolbar .auth-switch{background:#fff!important;border:1px solid #9dc5e2!important;color:#123b73!important}
+.button-quiet:hover,.button-outline:hover,.customer-secondary-button:hover{background:#e6f4ff!important;border-color:#3788c3!important}
+.hero{background:radial-gradient(ellipse at 82% 28%,#fff 0,#e6f4ff 42%,#d6ebfb 100%)!important;color:#12345d!important;position:relative;overflow:hidden;border-bottom:4px solid #f2a900}
+.hero::after{content:"";position:absolute;bottom:0;right:-9%;width:43%;height:14px;border-radius:90% 0 0 0;background:#f2a900;pointer-events:none}
+.hero .eyebrow,.booking .eyebrow{color:#17558b!important}
+.hero h1,.hero-copy>p,.hero-points,.distance-note,.booking .booking-copy>p{color:#12345d!important}
+.hero h1 em,.distance-note span,.eyebrow i,.doc-letter,.steps-grid b,.opportunity-label{color:#a85300!important}
+.hero-art{position:relative;z-index:1}.hero-art img{filter:drop-shadow(0 12px 14px #1d609324)!important}
+.art-halo{background:#b1ddfa!important;box-shadow:0 0 65px #8cc7ec70!important}
+.hero-points span{color:#17558b!important}
+.customer,.steps-section,.documents,.about-faq,.opportunities,.review-section,.doorstep.booking,.shop-booking-section{background:#f3f8fd!important;border-color:#d3e5f2!important}
+.documents,.review-section,.shop-booking-section{background:#fff!important}
+.section-head h2,.about-faq h2,.booking h2{color:#123b73!important}
+.section-head>p,.hero-copy>p{color:#385570!important}
+.corner-card,.searchbar,.booking-form,.document-card,.steps-grid article,.review-form,.opportunity-card,.status-card,.required-docs,.local-file-note,.application-panel,.share-fallback,.fee-quote,.job-description-field,.no-upload-needed,.owner-chart-panel,.owner-dashboard-section,.owner-insight-panel,.owner-live-card,.owner-record-card,.owner-operation-card,.owner-settings-card,.owner-customer-count,.customer-summary-card,.customer-account-card,.customer-profile-form,.customer-password-form,.account-security-box,.customer-application-card,.customer-address-card,.customer-sidebar-privacy,.customer-account-identity,.customer-account-details>div,.customer-application-notes,.customer-file-row,.customer-account-privacy,.doorstep-steps li,.doorstep-fee-card,.doorstep-time-card,.doorstep-services,.checkout-order,.checkout-pay-panel,.checkout-card,.otp-card,.auth-shell{background:linear-gradient(145deg,#fff,#eaf5ff)!important;border-color:#bdd8ec!important;color:#12345d!important;box-shadow:0 4px 0 #d1e5f4,0 10px 24px #1b56821a!important}
+.corner-card,.document-card,.opportunity-card{border-radius:16px!important}
+.corner-card{background:linear-gradient(150deg,#f4faff,#d8edff)!important}
+.corner-card:before,.corner-card:after{opacity:.18!important}
+.corner-card:hover,.document-card:hover,.opportunity-card:hover,.steps-grid article:hover{border-color:#428fc6!important;box-shadow:0 4px 0 #bad8ef,0 12px 26px #1b568229!important}
+.corner-icon,.doc-letter,.opportunity-label,.customer-section-kicker{background:#d4ebff!important;color:#075a9b!important;border-color:#a8cce6!important}
+.corner-arrow{color:#1769a3!important}
+.document-card .button,.letter-filter button.active,.letter-filter button:hover{background:#123b73!important;color:#fff!important;border-color:#123b73!important}
+.document-card .fee-label,.fineprint,.search-feedback{color:#45627e!important}
+.searchbar input,.booking-form input,.booking-form select,.booking-form textarea,.modal-form input,.modal-form select,.auth-form input,.review-form input,.review-form textarea,.applicant-grid label input,.customer-profile-form input,.customer-profile-form select,.customer-password-form input{background:#fff!important;color:#12345d!important;border-color:#a9cce4!important}
+body input::placeholder,body textarea::placeholder{color:#58748e!important;opacity:1}
+body select option{background:#fff!important;color:#12345d!important}
+input[type=checkbox],input[type=radio]{accent-color:#0879bd}
+.footer{background:#123b73!important;color:#fff!important}
+.footer :is(h1,h2,h3,strong,b,p,small,span,summary,a),.footer .brand,.footer>a:not(.brand){color:#fff!important}
+.footer-owner,.contact-dock{background:#194a86!important;border-color:#6294bd!important}
+.footer-owner :is(strong,small,span),.footer-owner>#owner-open,.contact-dock span{color:#fff!important}
+.global-search{background:#e3f2ff!important;color:#123b73!important;border-color:#b6d7ef!important}
+.global-search-form label,.global-search-caption{color:#123b73!important}
+.global-search-input-wrap,.global-search-popover{background:#fff!important;border-color:#91bcdd!important;color:#12345d!important}
+.global-search-input-wrap input{color:#12345d!important}.global-search-input-wrap input::placeholder{color:#58748e!important}
+.global-search-input-wrap>span,.global-search-type{color:#0879bd!important}
+.global-search-input-wrap button{background:#f2a900!important;color:#182c43!important}
+.global-search-option{border-color:#d4e5f2!important}.global-search-option:hover,.global-search-option[aria-selected=true]{background:#e6f4ff!important}
+.global-search-option strong,.global-search-option small,.global-search-status{color:#12345d!important}
+.global-search-type{border-color:#b3d5eb!important}
+dialog,.auth-dialog[open],dialog.auth-dialog[open],dialog.checkout-dialog[open],#modal.whatsapp-consent-dialog[open]{background:#f4f9ff!important;color:#12345d!important;border-color:#bdd8ec!important}
+.auth-welcome,.owner-sidebar,.owner-topbar,.owner-workspace .owner-sidebar{background:linear-gradient(145deg,#123b73,#195c98)!important;border-color:#2869a4!important;color:#fff!important}
+.auth-welcome :is(h1,h2,h3,p,small,span,strong),.owner-sidebar :is(h1,h2,h3,p,small,span,strong,button,a),.owner-topbar :is(h1,h2,h3,p,small,span,strong,button,a){color:#fff!important}
+.owner-main,.owner-dashboard-content,.customer-account-main{background:#f3f8fd!important}
+.owner-sidebar-nav button.active,.auth-tabs button.active,.pay-options button.active{background:#d8edff!important;color:#123b73!important;border-color:#6da9d4!important}
+.booking-header,.branch-directory-page .topbar{background:#fff!important;border-color:#c7deef!important}
+.booking-brand,.booking-back,.booking-kicker,.booking-icon{color:#123b73!important}
+.booking-brand span,.booking-icon{background:#d9edff!important}
+.booking-card,.booking-form,.booking-provider,.booking-fee,.booking-note,.branch-directory-content,.branch-directory-pills span{background:linear-gradient(145deg,#fff,#eaf5ff)!important;border-color:#bdd8ec!important;color:#12345d!important;box-shadow:0 6px 20px #1b56821a!important}
+.booking-button,.branch-directory-controls .button{background:#f2a900!important;color:#182c43!important}
+.booking-button.secondary{background:#fff!important;color:#123b73!important;border-color:#9dc5e2!important}
+.booking-location-list,.branch-directory-controls input,.branch-directory-controls select,.booking-form input:not([type=checkbox]),.booking-form select,.booking-form textarea{background:#fff!important;border-color:#a9cce4!important;color:#12345d!important}
+.booking-location-list li:hover,.booking-location-list li[aria-selected=true]{background:#e1f1ff!important}
+.branch-directory-page,.branch-directory-page .branch-directory-hero{background:#f3f8fd!important}
+.branch-directory-hero h1,.branch-directory-heading h2,.verified-branch-section h2,.branch-directory-page .eyebrow,.branch-directory-controls label{color:#123b73!important}
+.branch-directory-hero>p,.branch-directory-note,.verified-branch-section>p{color:#385570!important}
+.quick-services{padding:36px clamp(16px,5vw,76px) 42px;background:#f7fbff;border-bottom:1px solid #c7deef}
+.quick-services h2{margin:0 0 22px;text-align:center;font:750 clamp(25px,3vw,36px)/1.2 system-ui,sans-serif;color:#123b73!important}
+.quick-service-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;max-width:1440px;margin:auto}
+.quick-service-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;padding:13px 7px;border:1px solid #bddcf2;border-radius:15px;background:linear-gradient(145deg,#eaf6ff,#d3eaff);text-align:center;text-decoration:none;font:700 13px/1.3 system-ui,sans-serif;color:#123b73!important;box-shadow:0 3px 0 #c2dcf0}
+.quick-service-grid a:hover{background:#cce7ff;border-color:#4c9bd1;transform:translateY(-2px)}
+.quick-service-grid svg{width:30px;height:30px;fill:none;stroke:#0874b7;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.doorstep-hero,.doorstep-hero-card{background:linear-gradient(145deg,#e8f5ff,#cce7fa)!important;border-color:#a7cce6!important;box-shadow:0 5px 0 #c3dff1,0 16px 32px #1b56821a!important}
+.doorstep.booking,.doorstep .booking-copy h2,.doorstep-section-heading h3,.doorstep-steps h4,.doorstep-fee-card>strong,.doorstep-time-card h4,.booking-form-heading h3{color:#123b73!important}
+.doorstep .booking-copy>p,.doorstep-local-note,.doorstep-card-location,.doorstep-steps p,.doorstep-fee-card>p,.doorstep-time-card p,.doorstep-services li,.doorstep-independent,.booking-form-heading p,.doorstep .booking-form label,.doorstep .booking-form .form-consent,.modal-form p,.modal-form ul,.modal-form small,.required-docs small{color:#385570!important}
+.doorstep-house-icon,.doorstep-step-icon,.doorstep-detail-icon{background:#d5ebfc!important;color:#075a9b!important;border-color:#a7cce6!important}
+.doorstep .booking-form,.doorstep-steps li,.doorstep-fee-card,.doorstep-time-card,.doorstep-services{background:#f4faff!important;border-color:#bdd8ec!important}
+.csc-chat-panel,.csc-chat-form,.csc-chat-privacy{background:#f4faff!important;border-color:#bdd8ec!important}
+.csc-chat-header{background:#123b73!important;color:#fff!important}
+.csc-chat-title-wrap small,.csc-chat-header :is(h2,span,button){color:#fff!important}
+.csc-chat-message p,.csc-chat-quick button,.csc-chat-action{background:#e0f0ff!important;color:#12345d!important;border-color:#b8d7ee!important}
+.csc-chat-message.is-user p{background:#ffe7ad!important;color:#342a1a!important;border-color:#e9c266!important}
+.csc-chat-launch,.csc-chat-mark{background:#f2a900!important;color:#182c43!important;border-color:#e69a00!important}
+.customer-dashboard-header,.customer-section-heading,.customer-files-heading,.owner-page-title,.owner-top-title,.required-docs>b,.payment-success-service,.payment-success-amount{color:#123b73!important}
+.cookie-banner,.toast{background:#123b73!important;color:#fff!important;border-color:#5a93bd!important}
+.cookie-banner :is(h2,p,span),.toast{color:#fff!important}
+@media(max-width:1000px){.quick-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:540px){.utility-strip{font-size:11px;gap:5px;padding:7px 14px}.utility-strip .utility-contacts{gap:9px}.quick-services{padding:26px 14px}.quick-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quick-service-grid a{min-height:88px}.hero::after{width:60%}}
