@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request Punjab CSC booking assistance.">
+  <title>Flight tickets | Punjab CSC</title>
+  <link rel="stylesheet" href="booking-services.css?v=20261230a">
+  <script defer src="runtime-config.js"></script>
+  <script defer src="supabase-live.js?v=20261225a"></script>
+  <script defer src="booking-services.js?v=20261230a"></script>
+</head>
+<body>
+  <header class="booking-header">
+    <a class="booking-brand" href="/"><span>P</span> Punjab CSC</a>
+    <a class="booking-back" href="booking.html">&#8592; All booking services</a>
+  </header>
+  <main class="booking-main" data-booking-service="flight">
+    <p class="booking-kicker">PUNJAB CSC &middot; BOOKING ASSISTANCE</p>
+    <h1>Flight tickets</h1>
+    <p class="booking-lead">Enter your preferences to request assistance. Punjab CSC will review the request before any booking is confirmed.</p>
+    <div class="booking-fee"><strong>&#8377;50</strong><span>Assistance charge per completed booking. The provider fare or cylinder price is separate.</span></div>
+    <div class="booking-layout">
+      <form class="booking-form" id="booking-form">
+        <h2>Booking request</h2>
+        <div class="booking-fields" id="booking-fields"></div>
+        <p class="booking-note">The &#8377;50 assistance charge is non-refundable once assistance has been provided, subject to applicable law. Provider cancellations and refunds follow the provider's rules. No payment is taken on this page.</p>
+        <label class="booking-check"><input type="checkbox" name="feeConsent" required><span>I understand the assistance charge and agree to save this request in my website account.</span></label>
+        <p class="booking-status" id="booking-session-status" aria-live="polite">Checking your website account...</p>
+        <div class="booking-actions">
+          <a class="booking-button secondary" href="/#customer" target="_blank" rel="noopener">Sign in on website home &#8599;</a>
+          <button class="booking-button secondary" id="booking-check-account" type="button">Check sign-in</button>
+          <button class="booking-button" id="booking-submit" type="submit">Save booking request</button>
+        </div>
+        <p class="booking-status" id="booking-status" role="status" aria-live="polite"></p>
+        <noscript>Please enable JavaScript to use the booking form.</noscript>
+      </form>
+      <aside class="booking-provider">
+        <h2>Provider websites</h2>
+        <p class="booking-lead">You can also open a provider's website to check availability and book directly. A direct booking does not create a Punjab CSC request.</p>
+        <div class="booking-provider-links" id="booking-providers"></div>
+        <p class="booking-note">Only the provider can confirm availability and issue a ticket or refill confirmation.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="booking-footer"><a href="/">Punjab CSC home</a> &middot; Independent booking assistance</footer>
+</body>
+</html>
