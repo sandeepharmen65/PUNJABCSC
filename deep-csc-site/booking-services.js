@@ -27,6 +27,12 @@
   ];
   const root = document.querySelector('[data-booking-service]');
   if (!root) return;
+  const footer = document.querySelector('.booking-footer');
+  if (footer) {
+    const source = document.createElement('a');
+    source.href = 'booking-location-sources.txt'; source.textContent = 'Location data sources';
+    footer.append(document.createTextNode(' · '),source);
+  }
   const make = (tag, cls, text) => {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -77,6 +83,9 @@
       if (type === 'text') input.maxLength = 160;
     }
     wrap.append(input); fields.append(wrap);
+    if (type === 'text' && ['from','to','area'].includes(name)) {
+      window.PunjabBookingLocations?.attach(input,id);
+    }
   });
   if (id === 'flight') {
     const trip = form.elements.trip;
@@ -122,7 +131,10 @@
     if (data.get('from') && data.get('to') && String(data.get('from')).trim().toLowerCase() === String(data.get('to')).trim().toLowerCase()) {
       status.textContent = 'Please enter different starting and ending locations.'; status.classList.add('error'); return;
     }
-    const details = service.fields.map(([name,label]) => label + ': ' + String(data.get(name) || '').trim()).join('\n');
+    const details = service.fields.map(([name,label]) => {
+      const region = form.elements[name]?.dataset.locationDetail;
+      return label + ': ' + String(data.get(name) || '').trim() + (region ? ' · ' + region : '');
+    }).join('\n');
     submit.disabled = true;
     status.textContent = 'Saving your request…';
     try {

@@ -33,6 +33,14 @@ h2,h3{line-height:1.25}
 .booking-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 .booking-check{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:var(--muted);font-size:.94rem}
 .booking-check input{margin-top:5px;accent-color:var(--accent)}
+.booking-location-field{position:relative;min-width:0}
+.booking-location-field label:not(.booking-check){margin-bottom:3px}
+.booking-location-hint{display:block;color:var(--muted);font-size:.75rem;margin:0 0 13px}
+.booking-location-list{position:absolute;z-index:5;top:calc(100% - 19px);left:0;right:0;max-height:245px;overflow:auto;list-style:none;margin:0;padding:5px;background:#241724;border:1px solid #79536a;border-radius:11px;box-shadow:0 9px 24px #0007}
+.booking-location-list li{padding:8px 10px;border-radius:7px;cursor:pointer;overflow-wrap:anywhere}
+.booking-location-list li:hover,.booking-location-list li[aria-selected=true]{background:#593126}
+.booking-location-list strong,.booking-location-list small{display:block}
+.booking-location-list small{color:var(--muted);font-size:.75rem}
 .booking-actions,.booking-provider-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .booking-provider-links{flex-direction:column;align-items:stretch}
 .booking-status{min-height:1.5em;margin:12px 0;color:var(--muted)}
