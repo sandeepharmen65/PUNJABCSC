@@ -338,6 +338,34 @@ html body #mobile-menu:focus-visible{outline:3px solid #b76300!important;outline
 .verified-branch-contact,.verified-branch-map,.branch-directory-footer a{color:#075a9b!important}
 .branch-directory-status{color:#075a9b!important}
 
+/* Isometric home hero with light CSS-only service cards. */
+.hero-art{perspective:1200px!important;transform-style:preserve-3d!important;overflow:visible!important}
+.hero-art img,.hero-art img:hover{position:relative;z-index:1;transform:rotateY(-5deg) rotateX(2deg) translateZ(12px)!important;transform-origin:center center;transition:transform .35s ease,filter .35s ease;box-shadow:0 19px 0 -11px #0b2c5840,0 30px 52px #123b7322!important}
+.hero-art:hover img{transform:rotateY(-2deg) rotateX(1deg) translateY(-5px) translateZ(24px)!important;filter:drop-shadow(0 14px 17px #123b7333)!important}
+.hero-service-floats{position:absolute;inset:0;z-index:3;pointer-events:none;perspective:700px}
+.hero-float-card{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #fff;border-radius:12px;background:linear-gradient(145deg,#fff,#e3f2ff);color:#123b73;font:800 10px/1.1 system-ui,sans-serif;box-shadow:0 4px 0 #9fc8e6,0 13px 24px #123b7333;transform-style:preserve-3d;animation:hero-card-float 5s ease-in-out infinite}
+.hero-float-card b{display:grid;width:25px;height:25px;place-items:center;border-radius:8px;background:linear-gradient(145deg,#268bd0,#123b73);color:#fff;font-size:14px;box-shadow:0 3px 0 #0b2c58}
+.hero-float-one{right:6%;top:13%;transform:translateZ(38px) rotate(4deg)}.hero-float-two{left:3%;top:47%;animation-delay:-1.8s;transform:translateZ(48px) rotate(-4deg)}.hero-float-three{right:5%;bottom:9%;animation-delay:-3.1s;transform:translateZ(30px) rotate(3deg)}
+@keyframes hero-card-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.quick-service-grid{perspective:1200px}
+.quick-service-grid a,.quick-service-grid a:nth-child(8){position:relative;transform:translateZ(0);transform-style:preserve-3d;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;box-shadow:0 4px 0 #b9d6eb,0 10px 20px #123b7312!important}
+.quick-service-grid a svg{filter:drop-shadow(0 4px 3px #0879bd28);transform:translateZ(12px);transition:transform .22s ease,filter .22s ease}
+.quick-service-grid a span{transform:translateZ(7px)}
+.quick-service-grid a:hover,.quick-service-grid a:nth-child(8):hover{transform:translateY(-5px) rotateX(4deg) rotateY(-3deg) translateZ(10px)!important;box-shadow:0 7px 0 #a9cce5,0 18px 27px #123b7325!important}
+.quick-service-grid a:hover svg{transform:translateZ(20px) scale(1.08);filter:drop-shadow(0 7px 5px #0879bd3b)}
+.corner-card{box-shadow:0 5px 0 #b8d5e8,0 15px 30px #123b7318!important}
+.corner-card:hover{transform:translateY(-5px) rotateX(2deg) rotateY(-1deg) translateZ(8px)!important;box-shadow:0 8px 0 #a9cce5,0 21px 36px #123b7327!important}
+
+/* Frosted blue cards for owner and customer workspaces. */
+.owner-dashboard-content .owner-stat,.owner-dashboard-content .owner-dashboard-section,.owner-dashboard-content .owner-chart-panel,.owner-dashboard-content .owner-insight-panel,.owner-dashboard-content .owner-live-card,.owner-dashboard-content .owner-record-card,.owner-dashboard-content .owner-operation-card,.owner-dashboard-content .owner-settings-card,.customer-account-portal .customer-summary-card,.customer-account-portal .customer-account-card,.customer-account-portal .customer-address-card,.customer-account-portal .customer-application-card,.customer-account-portal .customer-sidebar-privacy,.customer-account-portal .account-security-box{
+  background:linear-gradient(145deg,#fffffff2,#e8f5ffe8)!important;border-color:#bdd8ec!important;box-shadow:0 4px 0 #d0e4f3,0 13px 27px #123b7314,inset 0 1px #fff!important;backdrop-filter:blur(13px) saturate(130%)
+}
+.owner-dashboard-content .owner-stat,.owner-dashboard-content .owner-dashboard-section,.owner-dashboard-content .owner-chart-panel,.owner-dashboard-content .owner-insight-panel,.owner-dashboard-content .owner-live-card,.owner-dashboard-content .owner-record-card,.owner-dashboard-content .owner-operation-card,.owner-dashboard-content .owner-settings-card,.customer-account-portal .customer-summary-card,.customer-account-portal .customer-account-card,.customer-account-portal .customer-address-card,.customer-account-portal .customer-application-card{transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
+.owner-dashboard-content :is(.owner-stat,.owner-dashboard-section,.owner-chart-panel,.owner-insight-panel,.owner-live-card,.owner-record-card,.owner-operation-card,.owner-settings-card):hover,.customer-account-portal :is(.customer-summary-card,.customer-account-card,.customer-address-card,.customer-application-card):hover{border-color:#8cbadd!important;box-shadow:0 6px 0 #c2dced,0 18px 32px #123b731d,inset 0 1px #fff!important}
+@media(hover:none){.hero-art img,.hero-art:hover img{transform:none!important}.hero-float-card{animation:none}.quick-service-grid a:hover,.corner-card:hover{transform:translateY(-2px)!important}}
+@media(max-width:760px){.hero-art img,.hero-art img:hover,.hero-art:hover img{transform:none!important;box-shadow:0 10px 22px #123b731c!important}.hero-float-card{padding:7px 9px;font-size:9px}.hero-float-one{right:2%;top:9%}.hero-float-two{left:1%;top:43%}.hero-float-three{right:2%;bottom:4%}}
+@media(prefers-reduced-motion:reduce){.hero-art img,.hero-float-card,.quick-service-grid a,.quick-service-grid a svg,.quick-service-grid a span,.corner-card,.owner-dashboard-content :is(.owner-stat,.owner-dashboard-section,.owner-chart-panel,.owner-insight-panel,.owner-live-card,.owner-record-card,.owner-operation-card,.owner-settings-card),.customer-account-portal :is(.customer-summary-card,.customer-account-card,.customer-address-card,.customer-application-card){animation:none!important;transition:none!important;transform:none!important}}
+
 .auth-dialog[open],dialog.auth-dialog[open],#modal.auth-dialog[open]{background:#f3f8fd!important;color:#12345d!important;border-color:#bdd8ec!important}
 .auth-shell,.auth-form,.modal-form.auth-form{
   background:linear-gradient(145deg,#fff,#eaf5ff)!important;
