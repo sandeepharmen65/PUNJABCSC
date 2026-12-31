@@ -321,3 +321,71 @@ html body #mobile-menu:focus-visible{outline:3px solid #b76300!important;outline
 .footer .brand{gap:10px}
 .hero-art img,.hero-art img:hover{border:1px solid #b6d6ee!important;border-radius:18px!important;background:#e8f5ff!important;box-shadow:0 16px 38px #123b7325!important;filter:drop-shadow(0 12px 14px #1d609324)!important}
 @media(max-width:760px){.brand-logo{width:39px;height:39px}}
+
+/* Accessible final surfaces for the branch, account, review and consent controls. */
+.branch-area-card,.verified-branch-card{
+  background:linear-gradient(145deg,#fff,#eaf5ff)!important;
+  border:1px solid #bdd8ec!important;
+  color:#12345d!important;
+  box-shadow:0 4px 0 #d1e5f4,0 10px 24px #1b56821a!important
+}
+.branch-area-card :is(h3,p,span),.verified-branch-card :is(h3,p){color:#12345d!important}
+.branch-count{color:#075a9b!important}
+.branch-area-label{color:#45627e!important}
+.branch-block-chip{background:#e3f2ff!important;border-color:#b7d4ea!important;color:#123b73!important}
+.branch-block-chip:hover,.branch-block-chip:focus-visible{background:#d2eaff!important;border-color:#3788c3!important;outline-color:#0879bd!important}
+.branch-empty,.verified-branch-area,.verified-branch-address,.verified-branch-manager{color:#385570!important}
+.verified-branch-contact,.verified-branch-map,.branch-directory-footer a{color:#075a9b!important}
+.branch-directory-status{color:#075a9b!important}
+
+.auth-dialog[open],dialog.auth-dialog[open],#modal.auth-dialog[open]{background:#f3f8fd!important;color:#12345d!important;border-color:#bdd8ec!important}
+.auth-shell,.auth-form,.modal-form.auth-form{
+  background:linear-gradient(145deg,#fff,#eaf5ff)!important;
+  border-color:#bdd8ec!important;color:#12345d!important
+}
+.auth-form :is(label,h2,h3,strong,b,legend,.auth-brand,.auth-heading,.auth-heading>span){color:#12345d!important}
+.auth-form :is(.auth-brand small,.auth-heading p,.auth-form label small,.auth-preview-note,.password-note){color:#45627e!important}
+.auth-form .auth-tabs{border-color:#b7d4ea!important}
+.auth-form .auth-tabs button,.auth-form .auth-switch,.auth-return-button{
+  background:#fff!important;border:1px solid #9dc5e2!important;color:#123b73!important
+}
+.auth-form .auth-tabs button.active{background:#d8edff!important;border-color:#6da9d4!important;color:#123b73!important}
+.auth-form .password-toggle{background:#e3f2ff!important;border:1px solid #9dc5e2!important;color:#123b73!important}
+.auth-form .password-toggle:hover,.auth-form .password-toggle:focus-visible{background:#d2eaff!important;border-color:#3788c3!important}
+.auth-form .form-consent{background:#eaf5ff!important;border-color:#bdd8ec!important;color:#385570!important}
+.auth-form .form-consent a{color:#075a9b!important}
+.auth-form .auth-submit{background:linear-gradient(145deg,#ffbf43,#f2a900)!important;border-color:#e69a00!important;color:#182c43!important}
+
+.review-form{background:linear-gradient(145deg,#fff,#eaf5ff)!important;border-color:#bdd8ec!important;color:#12345d!important}
+.review-form :is(label,legend,small,.review-consent span){color:#385570!important}
+.review-form label small,.review-form>small{color:#58748e!important}
+.review-form .rating-picker{background:transparent!important;border:0!important}
+.review-form .rating-stars label{background:#fff!important;border:1px solid #a9cce4!important;color:#123b73!important}
+.review-form .rating-stars label span{color:#58748e!important}
+.review-form .rating-stars label:hover span,.review-form .rating-stars label.is-selected span,.review-form .rating-stars label:has(input:checked) span{color:#d88700!important}
+.review-form .rating-stars label:has(input:focus-visible){outline:2px solid #0879bd!important}
+.review-form .review-consent{background:#eaf5ff!important;border:1px solid #bdd8ec!important;color:#385570!important}
+.review-form .review-consent a{color:#075a9b!important}
+.review-form .button-dark{background:linear-gradient(145deg,#ffbf43,#f2a900)!important;border:1px solid #e69a00!important;color:#182c43!important}
+
+.legal-links a,.legal-links button{
+  background:#e6f4ff!important;border:1px solid #8db7d6!important;border-radius:8px!important;
+  color:#123b73!important;box-shadow:0 2px 0 #b7d4ea!important
+}
+.legal-links a:hover,.legal-links button:hover,.legal-links a:focus-visible,.legal-links button:focus-visible{
+  background:#f2a900!important;border-color:#d88700!important;color:#182c43!important
+}
+.cookie-banner{background:#fff!important;border-color:#bdd8ec!important;color:#12345d!important}
+.cookie-banner :is(b,p,span,a){color:#12345d!important}
+.cookie-banner a{text-decoration-color:#075a9b!important}
+.cookie-banner .button-quiet{background:#e6f4ff!important;border-color:#9dc5e2!important;color:#123b73!important}
+.cookie-banner .button-dark{background:#f2a900!important;border-color:#e69a00!important;color:#182c43!important}
+.csc-chat-launch{background:linear-gradient(145deg,#ffbf43,#f2a900)!important;border-color:#e69a00!important;color:#182c43!important}
+.csc-chat-launch :is(.csc-chat-mark,.csc-chat-launch-copy strong,.csc-chat-launch-copy small,.csc-chat-launch-icon){color:#182c43!important}
+
+.doorstep .booking-form .form-consent,.shop-booking-form .form-consent,.checkout-v2 .form-consent{
+  background:#eaf5ff!important;border-color:#bdd8ec!important;color:#385570!important
+}
+.doorstep .booking-form .form-consent a,.shop-booking-form .form-consent a,.checkout-v2 .form-consent a{color:#075a9b!important}
+.doorstep .booking-form .form-consent input,.shop-booking-form .form-consent input,.review-consent input{accent-color:#0879bd!important}
+.doorstep .booking-form .send-button,.shop-booking-form .send-button{background:linear-gradient(145deg,#ffbf43,#f2a900)!important;border-color:#e69a00!important;color:#182c43!important}
