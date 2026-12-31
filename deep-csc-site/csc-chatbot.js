@@ -21,8 +21,9 @@
 
   const copy = {
     en: {
-      subtitle: 'Website guide · mood to emoji', placeholder: 'Ask a question or share how you feel…', send: 'Send message', clear: 'Clear chat',
-      privacy: 'Public service guidance only. Chat and mood matching stay on this page and are not saved or sent to WhatsApp. Never share OTPs or ID numbers.',
+      subtitle: 'Website guide · mood to emoji', placeholder: 'Ask a question or share how you feel…', send: 'Send message', clear: 'Clear chat', thinking: 'Thinking…',
+      aiError: 'I could not get an AI reply right now. Please try again in a moment.',
+      privacy: 'Your question is sent to OpenAI to generate a reply. This website does not save the chat or send it to WhatsApp. Never share passwords, OTPs, ID numbers, contact details or private documents.',
       greeting: 'Hi! I’m Punjab. I can guide you around this website and turn feeling words into emojis. I cannot see your account or files.',
       emotionQuestion: 'Help me turn a feeling into emojis.',
       emotionHelp: 'Tell me how you feel in a few words, like “I’m happy,” “I feel worried,” or “I’m tired,” and I’ll match it with emojis.',
@@ -45,11 +46,13 @@
       contact: 'Punjab CSC is in Sangrur, Punjab. For general questions, use the Customer Care section. Keep applications, documents and personal details on this website.',
       fallback: 'I can help with services, checklists, fee estimates, home visits, Punjab notices and account basics. Do not share OTPs, passwords or identity numbers. For a private account issue, sign in or contact Punjab CSC.',
       quick: [['Find a service', 'service'], ['Home visit', 'home'], ['Fees', 'fees'], ['My account', 'account'], ['Mood → emoji', 'emotion']],
+      quickQuestions: { service: 'How do I find a service and check its document checklist?', home: 'How can I request a doorstep visit?', fees: 'Where can I check the current service fee and payment details?', account: 'How do I sign in and manage my customer account?' },
       actions: { documents: 'Browse services', home: 'Request a home visit', account: 'Open My account', news: 'Open Punjab News' }
     },
     pa: {
-      subtitle: 'ਵੈੱਬਸਾਈਟ ਗਾਈਡ · ਭਾਵਨਾ ਤੋਂ emoji', placeholder: 'ਸਵਾਲ ਪੁੱਛੋ ਜਾਂ ਆਪਣਾ ਹਾਲ ਦੱਸੋ…', send: 'ਸੁਨੇਹਾ ਭੇਜੋ', clear: 'ਚੈਟ ਸਾਫ਼ ਕਰੋ',
-      privacy: 'ਜਨਤਕ ਸੇਵਾ ਜਾਣਕਾਰੀ। ਚੈਟ ਅਤੇ ਭਾਵਨਾ ਦੀ ਪਛਾਣ ਇਸੇ ਪੇਜ ਉੱਤੇ ਹੁੰਦੀ ਹੈ; ਸੇਵ ਜਾਂ WhatsApp ਤੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ। OTP ਜਾਂ ID ਨੰਬਰ ਨਾ ਲਿਖੋ।',
+      subtitle: 'ਵੈੱਬਸਾਈਟ ਗਾਈਡ · ਭਾਵਨਾ ਤੋਂ emoji', placeholder: 'ਸਵਾਲ ਪੁੱਛੋ ਜਾਂ ਆਪਣਾ ਹਾਲ ਦੱਸੋ…', send: 'ਸੁਨੇਹਾ ਭੇਜੋ', clear: 'ਚੈਟ ਸਾਫ਼ ਕਰੋ', thinking: 'ਜਵਾਬ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ…',
+      aiError: 'ਇਸ ਵੇਲੇ AI ਜਵਾਬ ਨਹੀਂ ਮਿਲਿਆ। ਕੁਝ ਦੇਰ ਬਾਅਦ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+      privacy: 'ਜਵਾਬ ਬਣਾਉਣ ਲਈ ਤੁਹਾਡਾ ਸਵਾਲ OpenAI ਨੂੰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਇਹ ਵੈੱਬਸਾਈਟ ਚੈਟ ਸੇਵ ਜਾਂ WhatsApp ਤੇ ਨਹੀਂ ਭੇਜਦੀ। ਪਾਸਵਰਡ, OTP, ID ਨੰਬਰ, ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਜਾਂ ਨਿੱਜੀ ਦਸਤਾਵੇਜ਼ ਨਾ ਲਿਖੋ।',
       greeting: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਪੰਜਾਬ ਹਾਂ। ਮੈਂ ਵੈੱਬਸਾਈਟ ਵਰਤਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ ਅਤੇ ਤੁਹਾਡੀ ਭਾਵਨਾ ਲਈ emoji ਦੱਸ ਸਕਦਾ ਹਾਂ। ਮੈਨੂੰ ਤੁਹਾਡਾ ਖਾਤਾ ਜਾਂ ਫਾਈਲਾਂ ਨਹੀਂ ਦਿਖਦੀਆਂ।',
       emotionQuestion: 'ਮੇਰੀ ਭਾਵਨਾ ਲਈ emoji ਦੱਸੋ।',
       emotionHelp: 'ਕੁਝ ਸ਼ਬਦਾਂ ਵਿੱਚ ਦੱਸੋ ਕਿ ਕਿਵੇਂ ਮਹਿਸੂਸ ਕਰਦੇ ਹੋ—ਜਿਵੇਂ “ਮੈਂ ਖੁਸ਼ ਹਾਂ”, “ਮਨ ਉਦਾਸ ਹੈ” ਜਾਂ “ਮੈਂ ਥੱਕਿਆ ਹਾਂ”; ਮੈਂ ਉਸ ਲਈ emoji ਦੱਸਾਂਗਾ।',
@@ -72,11 +75,13 @@
       contact: 'Punjab CSC ਸੰਗਰੂਰ, ਪੰਜਾਬ ਵਿੱਚ ਹੈ। ਆਮ ਪੁੱਛਗਿੱਛ ਲਈ Customer Care ਭਾਗ ਵਰਤੋ। ਅਰਜ਼ੀਆਂ, ਦਸਤਾਵੇਜ਼ ਅਤੇ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਇਸ ਵੈੱਬਸਾਈਟ ਤੇ ਹੀ ਰੱਖੋ।',
       fallback: 'ਮੈਂ ਸੇਵਾਵਾਂ, ਚੈੱਕਲਿਸਟ, ਫੀਸ ਅੰਦਾਜ਼ੇ, ਘਰ ਸੇਵਾ, ਪੰਜਾਬ ਨੋਟਿਸ ਅਤੇ ਖਾਤੇ ਬਾਰੇ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ। OTP, ਪਾਸਵਰਡ ਜਾਂ ID ਨੰਬਰ ਨਾ ਲਿਖੋ। ਨਿੱਜੀ ਖਾਤੇ ਦੀ ਮਦਦ ਲਈ ਲਾਗਇਨ ਕਰੋ ਜਾਂ Punjab CSC ਨਾਲ ਸੰਪਰਕ ਕਰੋ।',
       quick: [['ਸੇਵਾ ਲੱਭੋ', 'service'], ['ਘਰ ਸੇਵਾ', 'home'], ['ਫੀਸ', 'fees'], ['ਮੇਰਾ ਖਾਤਾ', 'account'], ['ਭਾਵਨਾ → emoji', 'emotion']],
+      quickQuestions: { service: 'ਵੈੱਬਸਾਈਟ ਤੇ ਸੇਵਾ ਅਤੇ ਉਸ ਦੀ ਦਸਤਾਵੇਜ਼ ਚੈੱਕਲਿਸਟ ਕਿਵੇਂ ਲੱਭਾਂ?', home: 'ਘਰ ਆਉਣ ਦੀ ਸੇਵਾ ਲਈ ਬੇਨਤੀ ਕਿਵੇਂ ਕਰਾਂ?', fees: 'ਮੌਜੂਦਾ ਸੇਵਾ ਫੀਸ ਅਤੇ ਭੁਗਤਾਨ ਦੀ ਜਾਣਕਾਰੀ ਕਿੱਥੇ ਵੇਖਾਂ?', account: 'ਗਾਹਕ ਖਾਤੇ ਵਿੱਚ ਲਾਗਇਨ ਕਰਕੇ ਉਸ ਨੂੰ ਕਿਵੇਂ ਸੰਭਾਲਾਂ?' },
       actions: { documents: 'ਸੇਵਾਵਾਂ ਵੇਖੋ', home: 'ਘਰ ਸੇਵਾ ਮੰਗੋ', account: 'ਮੇਰਾ ਖਾਤਾ ਖੋਲ੍ਹੋ', news: 'ਪੰਜਾਬ ਨਿਊਜ਼' }
     },
     hi: {
-      subtitle: 'वेबसाइट गाइड · भावना से emoji', placeholder: 'सवाल पूछें या अपना हाल बताएं…', send: 'संदेश भेजें', clear: 'चैट साफ़ करें',
-      privacy: 'सार्वजनिक सेवा जानकारी। चैट और भावना पहचान इसी पेज पर रहती है; सेव या WhatsApp पर नहीं भेजी जाती। OTP या ID नंबर न लिखें।',
+      subtitle: 'वेबसाइट गाइड · भावना से emoji', placeholder: 'सवाल पूछें या अपना हाल बताएं…', send: 'संदेश भेजें', clear: 'चैट साफ़ करें', thinking: 'जवाब तैयार हो रहा है…',
+      aiError: 'अभी AI से जवाब नहीं मिल पाया। कृपया थोड़ी देर बाद फिर कोशिश करें।',
+      privacy: 'जवाब बनाने के लिए आपका सवाल OpenAI को भेजा जाता है। यह वेबसाइट चैट सेव या WhatsApp पर नहीं भेजती। पासवर्ड, OTP, ID नंबर, संपर्क विवरण या निजी दस्तावेज़ न लिखें।',
       greeting: 'नमस्ते! मैं पंजाब हूँ। मैं वेबसाइट इस्तेमाल करने में मदद कर सकता हूँ और आपके महसूस किए भाव को emoji में बता सकता हूँ। मुझे आपका खाता या फ़ाइलें नहीं दिखतीं।',
       emotionQuestion: 'मेरी भावना के लिए emoji बताओ।',
       emotionHelp: 'कुछ शब्दों में बताएं कि आप कैसा महसूस कर रहे हैं—जैसे “मैं खुश हूँ”, “मैं परेशान हूँ” या “मैं थका हूँ”; मैं उससे मेल खाते emoji बताऊँगा।',
@@ -99,10 +104,28 @@
       contact: 'Punjab CSC संगरूर, पंजाब में है। सामान्य सवालों के लिए Customer Care देखें। आवेदन, दस्तावेज़ और निजी जानकारी इसी वेबसाइट पर रखें।',
       fallback: 'मैं सेवाओं, चेकलिस्ट, शुल्क अनुमान, होम विज़िट, पंजाब नोटिस और खाते की जानकारी दे सकता हूँ। OTP, पासवर्ड या ID नंबर न लिखें। निजी खाते की मदद के लिए लॉगिन करें या Punjab CSC से संपर्क करें।',
       quick: [['सेवा खोजें', 'service'], ['होम विज़िट', 'home'], ['शुल्क', 'fees'], ['मेरा खाता', 'account'], ['भावना → emoji', 'emotion']],
+      quickQuestions: { service: 'वेबसाइट पर कोई सेवा और उसकी दस्तावेज़ चेकलिस्ट कैसे खोजें?', home: 'होम विज़िट के लिए अनुरोध कैसे भेजूँ?', fees: 'वर्तमान सेवा शुल्क और भुगतान की जानकारी कहाँ देखें?', account: 'ग्राहक खाते में साइन इन करके उसे कैसे प्रबंधित करें?' },
       actions: { documents: 'सेवाएँ देखें', home: 'होम विज़िट अनुरोध', account: 'My account खोलें', news: 'Punjab News खोलें' }
     }
   };
 
+  const botMoodImages = {
+    greeting: '/assets/punjab-bot-wave.webp',
+    neutral: '/assets/punjab-bot-neutral.webp',
+    happy: '/assets/punjab-bot-happy.webp',
+    tablet: '/assets/punjab-bot-tablet.webp',
+    gift: '/assets/punjab-bot-gift.webp',
+    briefcase: '/assets/punjab-bot-briefcase.webp',
+    waiting: '/assets/punjab-bot-stage.webp'
+  };
+  const botMoodVersion = '?v=bot-moods-20270104b';
+  const botImages = Array.from(document.querySelectorAll('.csc-chat-launch-bot, .csc-chat-header-bot'));
+  const setBotMood = (mood) => {
+    const path = botMoodImages[mood] || botMoodImages.neutral;
+    botImages.forEach((image) => {
+      if (!image.getAttribute('src')?.startsWith(path)) image.src = `${path}${botMoodVersion}`;
+    });
+  };
   let greeted = false;
   const currentCopy = () => copy[language?.value] || copy.en;
   const addMessage = (text, role, action) => {
@@ -127,11 +150,18 @@
     }
     messages.append(row);
     messages.scrollTop = messages.scrollHeight;
+    return bubble;
   };
-  const greet = () => addMessage(currentCopy().greeting, 'bot');
-  const isSensitive = (text) => /\b\d{12}\b/.test(text)
+  const greet = () => {
+    setBotMood('greeting');
+    addMessage(currentCopy().greeting, 'bot');
+  };
+  const isSensitive = (text) => /(?:^|\D)\d(?:[\s-]?\d){11}(?:\D|$)/.test(text)
     || /\b[A-Z]{5}[0-9]{4}[A-Z]\b/i.test(text)
-    || /\b(?:otp|one.time.password|password|aadhaar|aadhar|pan card|account number)\b.{0,50}\b[\w@#*+-]{3,}/i.test(text);
+    || /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(text)
+    || /(?:^|\D)(?:\+?91[\s-]?)?[6-9]\d{9}(?:\D|$)/.test(text)
+    || /\b(?:otp|one[- ]time password)\b\s*(?:is|:|=)?\s*\d{4,8}\b/i.test(text)
+    || /\bpassword\s*(?:is|:|=)\s*\S{4,}/i.test(text);
   const detectEmotion = (value) => {
     const text = String(value || '').normalize('NFC').toLocaleLowerCase();
     const hasAny = (words) => words.some((word) => text.includes(word));
@@ -166,14 +196,79 @@
     if (/\b(hi|hello|hey|sat sri akal|namaste)\b|ਸਤ ਸ੍ਰੀ ਅਕਾਲ|ਨਮਸਤੇ|नमस्ते/.test(text)) return { text: currentCopy().greeting };
     return { text: currentCopy().fallback };
   };
-  const replyTo = (question) => {
+  const responseMood = (question, action) => {
+    const emotion = detectEmotion(question);
+    if (emotion === 'happy') return 'happy';
+    if (emotion === 'love') return 'gift';
+    if (emotion) return 'neutral';
+    if (action === 'documents' || action === 'news') return 'tablet';
+    if (action === 'home' || action === 'account') return 'briefcase';
+    return 'neutral';
+  };
+  let requestInFlight = false;
+  let replySequence = 0;
+  const getAssistantReply = async (question) => {
+    const projectUrl = window.DEEP_CSC_SUPABASE_URL || '';
+    const publishableKey = window.DEEP_CSC_SUPABASE_PUBLISHABLE_KEY || '';
+    if (!projectUrl || !publishableKey) throw new Error('Assistant service is not configured.');
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 25000);
+    try {
+      const response = await fetch(`${projectUrl.replace(/\/$/, '')}/functions/v1/csc-chat-assistant`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: publishableKey,
+          Authorization: `Bearer ${publishableKey}`
+        },
+        body: JSON.stringify({ message: question, language: language?.value || 'en' }),
+        signal: controller.signal,
+        cache: 'no-store'
+      });
+      let payload = {};
+      try { payload = await response.json(); } catch { /* use a generic error below */ }
+      if (!response.ok || typeof payload.reply !== 'string' || !payload.reply.trim()) throw new Error('Assistant service did not return a reply.');
+      return payload.reply.trim().slice(0, 1800);
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  };
+  const replyTo = async (question) => {
     if (isSensitive(question)) {
       addMessage(currentCopy().sensitive, 'bot');
       return;
     }
+    if (requestInFlight) return;
     addMessage(question, 'user');
-    const result = answer(question);
-    addMessage(result.text, 'bot', result.action);
+    const suggested = answer(question);
+    const finalMood = responseMood(question, suggested.action);
+    requestInFlight = true;
+    const thisReply = ++replySequence;
+    const send = document.querySelector('#csc-chat-send');
+    send.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    const pending = addMessage(currentCopy().thinking, 'bot');
+    pending.setAttribute('aria-busy', 'true');
+    setBotMood('waiting');
+    try {
+      const reply = await getAssistantReply(question);
+      if (thisReply !== replySequence) return;
+      pending.closest('.csc-chat-message')?.remove();
+      setBotMood(finalMood);
+      addMessage(reply, 'bot', suggested.action);
+    } catch {
+      if (thisReply === replySequence) {
+        pending.closest('.csc-chat-message')?.remove();
+        setBotMood('neutral');
+        addMessage(currentCopy().aiError, 'bot');
+      }
+    } finally {
+      if (thisReply === replySequence) {
+        requestInFlight = false;
+        send.disabled = false;
+        form.removeAttribute('aria-busy');
+      }
+    }
   };
   const renderQuick = () => {
     quick.replaceChildren();
@@ -184,12 +279,13 @@
       button.dataset.intent = intent;
       button.addEventListener('click', () => {
         if (intent === 'emotion') {
+          setBotMood('neutral');
           addMessage(currentCopy().emotionQuestion, 'user');
           addMessage(currentCopy().emotionHelp, 'bot');
           input.focus();
           return;
         }
-        replyTo(intent);
+        replyTo(currentCopy().quickQuestions[intent] || intent);
       });
       quick.append(button);
     });
@@ -220,6 +316,10 @@
   });
   document.querySelector('#csc-chat-close').addEventListener('click', close);
   document.querySelector('#csc-chat-clear').addEventListener('click', () => {
+    replySequence += 1;
+    requestInFlight = false;
+    document.querySelector('#csc-chat-send').disabled = false;
+    form.removeAttribute('aria-busy');
     messages.replaceChildren();
     greet();
   });
@@ -231,7 +331,7 @@
     const question = String(input.value || '').trim().slice(0, 500);
     if (!question) return;
     input.value = '';
-    replyTo(question);
+    void replyTo(question);
   });
   language?.addEventListener('change', renderLanguage);
   renderLanguage();

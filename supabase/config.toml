@@ -1,5 +1,9 @@
 project_id = "ntipueilqrcmpekpazhf"
 
+[functions.csc-chat-assistant]
+# Browser calls use a publishable key; this public function validates origin and limits requests.
+verify_jwt = false
+
 [functions.notify-new-website-customer]
 verify_jwt = true
 

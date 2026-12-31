@@ -21,9 +21,9 @@
   <link id="app-touch-icon" rel="apple-touch-icon" href="/app-icons/01-digital-seva-192.png?v=icons-20270102a">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://ntipueilqrcmpekpazhf.supabase.co https://photon.komoot.io; frame-src 'none'; form-action 'self'">
   <title>Punjab CSC — Punjab-wide services</title>
-  <link rel="stylesheet" href="styles.css?v=chatbot-20270102a">
+  <link rel="stylesheet" href="styles.css?v=bot-moods-ai-20270104b">
   <link rel="stylesheet" href="theme-plum.css?v=20261231a">
-  <link rel="stylesheet" href="site-customization.css?v=20261231a">
+  <link rel="stylesheet" href="site-customization.css?v=bot-icon-ai-20270104a">
   <script defer src="runtime-config.js"></script>
   <script defer src="loading-indicator.js?v=20261225a"></script>
   <script defer src="supabase-live.js?v=20261225a"></script>
@@ -194,17 +194,17 @@
 
   <aside class="csc-chat-widget" aria-label="Punjab">
     <button class="csc-chat-launch" id="csc-chat-launch" type="button" aria-label="Open Punjab" aria-expanded="false" aria-controls="csc-chat-panel">
-      <span class="csc-chat-mark" aria-hidden="true"><img src="/assets/punjab-csc-3d-bot.jpg" alt="" width="43" height="43" decoding="async"></span><span class="csc-chat-launch-copy"><strong>Punjab</strong><small>Ask about services</small></span><span class="csc-chat-launch-icon" aria-hidden="true">✦</span>
+      <img class="csc-chat-launch-bot" src="/assets/punjab-bot-neutral.webp?v=bot-moods-20270104b" alt="" width="76" height="76" decoding="async">
     </button>
     <section class="csc-chat-panel" id="csc-chat-panel" role="dialog" aria-labelledby="csc-chat-title" aria-modal="false" hidden>
-      <header class="csc-chat-header"><span class="csc-chat-mark" aria-hidden="true"><img src="/assets/punjab-csc-3d-bot.jpg" alt="" width="39" height="39" decoding="async"></span><span class="csc-chat-title-wrap"><strong id="csc-chat-title">Punjab</strong><small id="csc-chat-subtitle">Punjab CSC website guide</small></span><button class="csc-chat-clear" id="csc-chat-clear" type="button" aria-label="Clear chat">↻</button><button class="csc-chat-close" id="csc-chat-close" type="button" aria-label="Close Punjab">×</button></header>
+      <header class="csc-chat-header"><img class="csc-chat-header-bot" src="/assets/punjab-bot-neutral.webp?v=bot-moods-20270104b" alt="" width="44" height="44" decoding="async"><span class="csc-chat-title-wrap"><strong id="csc-chat-title">Punjab</strong><small id="csc-chat-subtitle">Punjab CSC website guide</small></span><button class="csc-chat-clear" id="csc-chat-clear" type="button" aria-label="Clear chat">↻</button><button class="csc-chat-close" id="csc-chat-close" type="button" aria-label="Close Punjab">×</button></header>
       <div class="csc-chat-messages" id="csc-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
       <div class="csc-chat-quick" id="csc-chat-quick" aria-label="Suggested questions"></div>
       <form class="csc-chat-form" id="csc-chat-form"><label class="visually-hidden" for="csc-chat-input">Ask Punjab</label><input id="csc-chat-input" name="question" type="text" maxlength="500" autocomplete="off" placeholder="Ask about a service…"><button id="csc-chat-send" type="submit" aria-label="Send message">➤</button></form>
-      <p class="csc-chat-privacy" id="csc-chat-privacy">Public service guidance only. Chat stays on this page and is not saved or sent to WhatsApp. Never share OTPs or ID numbers.</p>
+      <p class="csc-chat-privacy" id="csc-chat-privacy">Your question is sent to OpenAI to generate a reply. This website does not save the chat. Never share passwords, OTPs, ID numbers or private documents.</p>
     </section>
   </aside>
-  <script defer src="csc-chatbot.js?v=chatbot-20270102a"></script>
+  <script defer src="csc-chatbot.js?v=bot-moods-ai-20270104b"></script>
 <section class="application-panel" id="application-panel" hidden aria-live="polite"></section>
 </body>
 </html>

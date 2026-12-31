@@ -19,6 +19,7 @@ body :is(.button-lime,.button-primary,.send-button,#csc-chat-send) {
   background-color: var(--site-accent, #f2a900) !important;
   color: var(--site-base, #0b2c58) !important;
 }
+
 body :is(#booking,#our-services,#opportunities,#active-offer,#reviews,.about-faq,.csc-chat-widget)[hidden] { display: none !important; }
 body[data-site-layout="single-column"] :is(.quick-service-grid,.opportunity-grid,.steps-grid,.review-grid,.about-faq) {
   grid-template-columns: minmax(0, 1fr) !important;
@@ -61,3 +62,28 @@ body[data-site-layout="single-column"] :is(.quick-service-grid,.opportunity-grid
 .owner-change-approval-card { margin: .75rem 0; padding: 1rem; border: 1px solid var(--line-soft, #503d53); border-radius: .85rem; }
 .owner-change-approval-card .customer-data-actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: .8rem; }
 .owner-change-approval-value { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+/* Keep the floating assistant as the supplied cartoon alone, without a button/photo tile. */
+.csc-chat-widget .csc-chat-launch {
+  display: grid !important;
+  place-items: center !important;
+  width: 82px !important;
+  height: 82px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+.csc-chat-widget .csc-chat-launch:hover { transform: translateY(-3px) !important; background: transparent !important; box-shadow: none !important; }
+.csc-chat-widget .csc-chat-launch:focus-visible { outline: 3px solid #f2a900 !important; outline-offset: 3px !important; }
+.csc-chat-widget .csc-chat-launch-bot { display: block; width: 100%; height: 100%; object-fit: contain; background: transparent; filter: drop-shadow(0 9px 12px #14203a44); animation: csc-chat-bot-float 3.6s ease-in-out infinite; }
+.csc-chat-widget .csc-chat-launch::before,
+.csc-chat-widget .csc-chat-launch::after { display: none !important; content: none !important; }
+.csc-chat-header-bot { display: block; width: 44px; height: 44px; flex: 0 0 44px; object-fit: contain; background: transparent; }
+@media (max-width: 680px) { .csc-chat-widget .csc-chat-launch { width: 72px !important; height: 72px !important; } }
+@media (prefers-reduced-motion: reduce) { .csc-chat-widget .csc-chat-launch-bot { animation: none; } }
