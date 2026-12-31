@@ -305,7 +305,7 @@ html body #mobile-menu:focus-visible{outline:3px solid #b76300!important;outline
 
 /* Clear and consistent service tiles, distinct icons and accessible back button. */
 .footer-owner{display:none!important}
-.site-side-back{top:118px!important;bottom:auto!important;left:12px!important;z-index:130!important;background:#123b73!important;color:#fff!important;border:1px solid #4f88b3!important;border-left:0!important;box-shadow:0 3px 0 #0b2b55,0 10px 24px #123b7330!important}
+.site-side-back{position:fixed!important;top:118px!important;bottom:auto!important;left:12px!important;z-index:130!important;display:flex;align-items:center;gap:5px;padding:9px 12px;border-radius:0 12px 12px 0;background:#123b73!important;color:#fff!important;border:1px solid #4f88b3!important;border-left:0!important;font:800 12px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 #0b2b55,0 10px 24px #123b7330!important}
 .site-side-back span:first-child{color:#ffbd40!important}
 .site-side-back:focus-visible{outline:3px solid #b76300!important;outline-offset:3px}
 .quick-service-grid a,.quick-service-grid a:nth-child(8){background:linear-gradient(145deg,#eaf6ff,#d6ebfb)!important;border:1px solid #b7d7ee!important;color:#123b73!important;box-shadow:0 3px 0 #c2dcf0!important}
