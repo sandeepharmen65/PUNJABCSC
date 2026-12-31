@@ -499,3 +499,14 @@ html body #mobile-menu:focus-visible{outline:3px solid #b76300!important;outline
 .doorstep .booking-form .form-consent a,.shop-booking-form .form-consent a,.checkout-v2 .form-consent a{color:#075a9b!important}
 .doorstep .booking-form .form-consent input,.shop-booking-form .form-consent input,.review-consent input{accent-color:#0879bd!important}
 .doorstep .booking-form .send-button,.shop-booking-form .send-button{background:linear-gradient(145deg,#ffbf43,#f2a900)!important;border-color:#e69a00!important;color:#182c43!important}
+
+/* Pointer-driven tilt for cards; the visual fallback remains CSS-only. */
+html body [data-tilt]{transform-style:preserve-3d}
+html body [data-tilt][data-tilt-active]{
+  transform:perspective(850px) rotateX(var(--card-tilt-x,0deg)) rotateY(var(--card-tilt-y,0deg)) translateY(-4px) translateZ(5px)!important;
+  box-shadow:inset 0 1px #fff,0 7px 0 #b7d5ea,0 22px 36px #123b7328!important;
+  will-change:transform
+}
+@media(prefers-reduced-motion:reduce){
+  html body [data-tilt],html body [data-tilt][data-tilt-active]{transform:none!important;transition:none!important;will-change:auto}
+}
