@@ -302,3 +302,15 @@ html body #account-open,html body .topbar #mobile-menu[aria-expanded=true]{
 html body #account-open:hover{background:#ffc04a!important;color:#182c43!important}
 html body :is(.button,.booking-button,.owner-tool-button,.auth-submit,.otp-verify):focus-visible,
 html body #mobile-menu:focus-visible{outline:3px solid #b76300!important;outline-offset:3px}
+
+/* Clear and consistent service tiles, distinct icons and accessible back button. */
+.footer-owner{display:none!important}
+.site-side-back{top:118px!important;bottom:auto!important;left:12px!important;z-index:130!important;background:#123b73!important;color:#fff!important;border:1px solid #4f88b3!important;border-left:0!important;box-shadow:0 3px 0 #0b2b55,0 10px 24px #123b7330!important}
+.site-side-back span:first-child{color:#ffbd40!important}
+.site-side-back:focus-visible{outline:3px solid #b76300!important;outline-offset:3px}
+.quick-service-grid a,.quick-service-grid a:nth-child(8){background:linear-gradient(145deg,#eaf6ff,#d6ebfb)!important;border:1px solid #b7d7ee!important;color:#123b73!important;box-shadow:0 3px 0 #c2dcf0!important}
+.quick-service-grid a span,.quick-service-grid a:nth-child(8) span{color:#123b73!important}
+.quick-service-grid a svg,.quick-service-grid a:nth-child(8) svg{stroke:#0867a8!important}
+.quick-service-grid a svg .icon-accent,.quick-service-grid a:nth-child(8) svg .icon-accent{stroke:#d98f00!important}
+.quick-service-grid a:hover,.quick-service-grid a:nth-child(8):hover{background:#cce7fb!important;border-color:#6ba9d4!important}
+@media(max-width:760px){.site-side-back{top:105px!important;left:8px!important;padding:8px 10px!important}}
