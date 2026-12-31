@@ -116,10 +116,6 @@ dialog,.auth-dialog[open],dialog.auth-dialog[open],dialog.checkout-dialog[open],
 .catalogue-more{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
 .catalogue-more a,.directory-back{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #b7d4ea;border-radius:10px;background:#e6f4ff;color:#123b73!important;text-decoration:none;font-weight:700}
 .catalogue-more a:hover,.directory-back:hover{background:#d2eaff}
-#documents .document-grid,#documents .letter-filter{display:none}
-#documents:has(#service-search:not(:placeholder-shown)) .document-grid,
-#documents:has(#letters button.active:not([data-letter=""])) .document-grid{display:grid}
-#documents .letter-filter{display:flex}
 .service-directory{width:min(1180px,calc(100% - 32px));margin:30px auto 65px}
 .directory-intro{padding:clamp(20px,4vw,40px);border:1px solid #bddcf2;border-radius:20px;background:linear-gradient(120deg,#e0f1ff,#fff);margin-bottom:22px}
 .directory-intro h1{font:750 clamp(30px,5vw,52px)/1.12 system-ui,sans-serif;color:#123b73!important;margin:10px 0}

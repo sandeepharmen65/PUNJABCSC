@@ -19,8 +19,8 @@ body :is(.button-lime,.button-primary,.send-button,#csc-chat-send) {
   background-color: var(--site-accent, #ff6a35) !important;
   color: var(--site-base, #160e19) !important;
 }
-body :is(#booking,#documents,#opportunities,#active-offer,#reviews,.about-faq,.csc-chat-widget)[hidden] { display: none !important; }
-body[data-site-layout="single-column"] :is(.document-grid,.opportunity-grid,.steps-grid,.review-grid,.about-faq) {
+body :is(#booking,#our-services,#opportunities,#active-offer,#reviews,.about-faq,.csc-chat-widget)[hidden] { display: none !important; }
+body[data-site-layout="single-column"] :is(.quick-service-grid,.opportunity-grid,.steps-grid,.review-grid,.about-faq) {
   grid-template-columns: minmax(0, 1fr) !important;
 }
 .doorstep-location-share {

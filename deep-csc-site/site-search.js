@@ -2,7 +2,7 @@
   const header = document.querySelector('header');
   if (!header) return;
   const pages = [
-    ['All services', 'Service checklist and applications', '/#documents', 'documents forms checklist'],
+    ['All services', 'Service checklist and applications', '/#our-services', 'documents forms checklist'],
     ['Other Services', 'Browse additional service checklists', '/other-services.html', 'more directory documents'],
     ['Ticket & gas booking', 'Train, bus, flight, LPG and ride assistance', '/booking.html', 'travel airport station rapido cylinder'],
     ['Train booking', 'Railway ticket assistance', '/booking-train.html', 'rail station train'],
@@ -52,19 +52,12 @@
     if (item.type === 'Service') {
       const url = new URL('/', location.origin);
       url.searchParams.set('find-service', item.name);
-      url.hash = 'documents';
       if (location.pathname === '/' || location.pathname === '/index.html') openService(item.name);
       else location.assign(url.href);
     } else location.assign(item.href);
   };
   function openService(name) {
-    const field = document.querySelector('#service-search');
-    if (!field) { location.assign('/?find-service=' + encodeURIComponent(name) + '#documents'); return; }
-    field.value = name;
-    field.dispatchEvent(new Event('input', {bubbles:true}));
-    const card = [...document.querySelectorAll('#document-grid .document-card')].find(element => element.querySelector('h3')?.textContent === name);
-    if (card) { document.querySelector('#documents').scrollIntoView({block:'start'}); card.querySelector('button.button')?.click(); }
-    else { field.scrollIntoView({block:'center'}); field.focus(); }
+    window.dispatchEvent(new CustomEvent('punjab-open-service',{detail:name}));
   }
   function highlight(index) {
     active = index;

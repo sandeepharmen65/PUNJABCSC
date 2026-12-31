@@ -25,7 +25,7 @@
       privacy: 'Public service guidance only. Chat stays on this page and is not saved or sent to WhatsApp. Never share OTPs or ID numbers.',
       greeting: 'Hi! I’m CSC Chatbot. I can guide you through public service information, document checklists, fee estimates, home visits and account basics. I cannot see your account or files.',
       sensitive: 'For your safety, I did not display that message. Please do not enter Aadhaar/PAN numbers, passwords, OTPs or private document details here.',
-      service: 'Browse the A–Z services, select one, and read its checklist before submitting a private request. Official requirements and final fees are confirmed before work starts.',
+      service: 'Use the service cards on the home page or search at the top. Select a service to open its checklist before submitting a private request. Official requirements and final fees are confirmed before work starts.',
       fees: 'The website shows service estimates where available. Government portal charges can change, so Punjab CSC confirms the current official fee and service charge before paid work begins.',
       home: 'Doorstep visits are available only in the Sangrur area, Budhlada and Moonak. Choose your area and share the full address in the website form. Punjab CSC will verify the address and confirm the requested time before the visit.',
       account: 'Sign in or create your customer account from Login / Register. After sign-in, open My account to edit your profile, track requests and manage your own documents.',
@@ -42,7 +42,7 @@
       privacy: 'ਸਿਰਫ਼ ਜਨਤਕ ਸੇਵਾ ਜਾਣਕਾਰੀ। ਚੈਟ ਇਸ ਪੇਜ ਉੱਤੇ ਰਹਿੰਦੀ ਹੈ; ਸੇਵ ਜਾਂ WhatsApp ਤੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ। OTP ਜਾਂ ID ਨੰਬਰ ਨਾ ਲਿਖੋ।',
       greeting: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ CSC Chatbot ਹਾਂ। ਮੈਂ ਜਨਤਕ ਸੇਵਾਵਾਂ, ਦਸਤਾਵੇਜ਼ ਚੈੱਕਲਿਸਟ, ਫੀਸ ਅੰਦਾਜ਼ੇ, ਘਰ ਸੇਵਾ ਅਤੇ ਖਾਤੇ ਬਾਰੇ ਰਾਹਨੁਮਾਈ ਕਰ ਸਕਦਾ ਹਾਂ। ਮੈਨੂੰ ਤੁਹਾਡਾ ਖਾਤਾ ਜਾਂ ਫਾਈਲਾਂ ਨਹੀਂ ਦਿਖਦੀਆਂ।',
       sensitive: 'ਤੁਹਾਡੀ ਸੁਰੱਖਿਆ ਲਈ ਇਹ ਸੁਨੇਹਾ ਨਹੀਂ ਦਿਖਾਇਆ। ਇੱਥੇ ਆਧਾਰ/PAN ਨੰਬਰ, ਪਾਸਵਰਡ, OTP ਜਾਂ ਨਿੱਜੀ ਦਸਤਾਵੇਜ਼ ਦੀ ਜਾਣਕਾਰੀ ਨਾ ਲਿਖੋ।',
-      service: 'A–Z ਸੇਵਾਵਾਂ ਵੇਖੋ, ਸੇਵਾ ਚੁਣੋ ਅਤੇ ਨਿੱਜੀ ਬੇਨਤੀ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਚੈੱਕਲਿਸਟ ਪੜ੍ਹੋ। ਸਰਕਾਰੀ ਲੋੜਾਂ ਅਤੇ ਅੰਤਿਮ ਫੀਸ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੱਕੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।',
+      service: 'ਹੋਮ ਪੇਜ ਉੱਤੇ ਸੇਵਾ ਵਾਲੇ ਕਾਰਡ ਜਾਂ ਉੱਪਰਲੀ ਖੋਜ ਵਰਤੋ। ਸੇਵਾ ਚੁਣ ਕੇ ਨਿੱਜੀ ਬੇਨਤੀ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਚੈੱਕਲਿਸਟ ਵੇਖੋ। ਸਰਕਾਰੀ ਲੋੜਾਂ ਅਤੇ ਅੰਤਿਮ ਫੀਸ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੱਕੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।',
       fees: 'ਜਿੱਥੇ ਉਪਲਬਧ ਹੋਵੇ, ਵੈੱਬਸਾਈਟ ਸੇਵਾ ਦਾ ਅੰਦਾਜ਼ਾ ਦਿਖਾਉਂਦੀ ਹੈ। ਸਰਕਾਰੀ ਪੋਰਟਲ ਫੀਸ ਬਦਲ ਸਕਦੀ ਹੈ; ਭੁਗਤਾਨ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਫੀਸ ਦੱਸੀ ਜਾਵੇਗੀ।',
       home: 'ਘਰ ਆਉਣ ਦੀ ਸੇਵਾ ਸਿਰਫ਼ ਸੰਗਰੂਰ ਇਲਾਕੇ, ਬੁਢਲਾਡਾ ਅਤੇ ਮੂਨਕ ਵਿੱਚ ਹੈ। ਵੈੱਬਸਾਈਟ ਫਾਰਮ ਵਿੱਚ ਇਲਾਕਾ ਅਤੇ ਪੂਰਾ ਪਤਾ ਦਿਓ। Punjab CSC ਪਤੇ ਦੀ ਜਾਂਚ ਕਰਕੇ ਮੁਲਾਕਾਤ ਦਾ ਸਮਾਂ ਪੱਕਾ ਕਰੇਗਾ।',
       account: 'Login / Register ਰਾਹੀਂ ਗਾਹਕ ਖਾਤਾ ਖੋਲ੍ਹੋ। ਲਾਗਇਨ ਤੋਂ ਬਾਅਦ My account ਵਿੱਚ ਆਪਣੀ ਪ੍ਰੋਫ਼ਾਈਲ, ਬੇਨਤੀਆਂ ਅਤੇ ਆਪਣੇ ਦਸਤਾਵੇਜ਼ ਸੰਭਾਲੋ।',
@@ -59,7 +59,7 @@
       privacy: 'केवल सार्वजनिक सेवा जानकारी। चैट इसी पेज पर रहती है; सेव या WhatsApp पर नहीं भेजी जाती। OTP या ID नंबर न लिखें।',
       greeting: 'नमस्ते! मैं CSC Chatbot हूँ। मैं सार्वजनिक सेवाओं, दस्तावेज़ चेकलिस्ट, शुल्क अनुमान, होम विज़िट और खाते के बारे में मार्गदर्शन कर सकता हूँ। मुझे आपका खाता या फाइलें नहीं दिखतीं।',
       sensitive: 'आपकी सुरक्षा के लिए यह संदेश नहीं दिखाया। यहाँ आधार/PAN नंबर, पासवर्ड, OTP या निजी दस्तावेज़ की जानकारी न लिखें।',
-      service: 'A–Z सेवाएँ देखें, सेवा चुनें और निजी अनुरोध भेजने से पहले चेकलिस्ट पढ़ें। सरकारी आवश्यकताएँ और अंतिम शुल्क काम शुरू होने से पहले पक्के किए जाते हैं।',
+      service: 'होम पेज पर सेवा कार्ड या ऊपर की खोज इस्तेमाल करें। सेवा चुनकर निजी अनुरोध भेजने से पहले चेकलिस्ट देखें। सरकारी आवश्यकताएँ और अंतिम शुल्क काम शुरू होने से पहले तय किए जाते हैं।',
       fees: 'जहाँ उपलब्ध हो, वेबसाइट सेवा का अनुमान दिखाती है। सरकारी पोर्टल शुल्क बदल सकता है; भुगतान से पहले मौजूदा शुल्क बताया जाएगा।',
       home: 'होम विज़िट केवल संगरूर क्षेत्र, बुढलाडा और मूनक में उपलब्ध है। वेबसाइट फ़ॉर्म में क्षेत्र और पूरा पता दें। Punjab CSC पते की जाँच करके आने का समय पक्का करेगा।',
       account: 'Login / Register से ग्राहक खाता बनाएँ। लॉगिन के बाद My account में अपनी प्रोफ़ाइल, अनुरोध और अपने दस्तावेज़ प्रबंधित करें।',
@@ -91,7 +91,7 @@
         launch.setAttribute('aria-expanded', 'false');
         if (action === 'account') document.querySelector('#account-open')?.click();
 
-        else document.querySelector(action === 'documents' ? '#documents' : action === 'home' ? '#booking' : '#opportunities')?.scrollIntoView({ behavior: 'smooth' });
+        else document.querySelector(action === 'documents' ? '#our-services' : action === 'home' ? '#booking' : '#opportunities')?.scrollIntoView({ behavior: 'smooth' });
       });
       row.append(button);
     }

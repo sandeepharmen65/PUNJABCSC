@@ -6,7 +6,7 @@
   };
   const sectionTargets = {
     homeVisit: ['#booking'],
-    documents: ['#documents'],
+    documents: ['#our-services'],
     news: ['#opportunities', '#active-offer'],
     reviews: ['#reviews'],
     about: ['.about-faq'],
@@ -14,7 +14,7 @@
   };
   const sectionLinks = {
     homeVisit: ['a[href="#booking"]', 'a[href="#booking-form"]'],
-    documents: ['a[href="#documents"]'],
+    documents: ['a[href="#our-services"]'],
     news: ['a[href="#opportunities"]'],
     reviews: ['a[href="#reviews"]']
   };

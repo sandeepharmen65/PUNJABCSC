@@ -249,7 +249,7 @@
     return [];
   };
   const tr = {
-    en:{corner:'What do you need help with?',docs:'Find the service you need.',apply:'Apply for a service',track:'Track application',complaint:'Register a complaint',verify:'Certificate verification',reapply:'Apply again',download:'Download / print',search:'Search any service: Aadhaar, PAN, voter card…',booking:'Punjab CSC can come to you.',applyButton:'View checklist & apply'},
+    en:{corner:'What do you need help with?',docs:'Our services.',apply:'Apply for a service',track:'Track application',complaint:'Register a complaint',verify:'Certificate verification',reapply:'Apply again',download:'Download / print',search:'Search any service: Aadhaar, PAN, voter card…',booking:'Punjab CSC can come to you.',applyButton:'View checklist & apply'},
     pa:{corner:'ਤੁਹਾਨੂੰ ਕਿਸ ਕੰਮ ਵਿੱਚ ਮਦਦ ਚਾਹੀਦੀ ਹੈ?',docs:'ਆਪਣੀ ਸੇਵਾ ਲੱਭੋ।',apply:'ਸੇਵਾ ਲਈ ਅਰਜ਼ੀ',track:'ਅਰਜ਼ੀ ਦੀ ਸਥਿਤੀ',complaint:'ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰੋ',verify:'ਸਰਟੀਫਿਕੇਟ ਦੀ ਜਾਂਚ',reapply:'ਦੁਬਾਰਾ ਅਰਜ਼ੀ',download:'ਡਾਊਨਲੋਡ / ਪ੍ਰਿੰਟ',search:'ਕੋਈ ਵੀ ਸੇਵਾ ਲੱਭੋ: ਆਧਾਰ, ਪੈਨ, ਵੋਟਰ ਕਾਰਡ…',booking:'Punjab CSC ਤੁਹਾਡੇ ਘਰ ਆ ਸਕਦਾ ਹੈ।',applyButton:'ਚੈਕਲਿਸਟ ਵੇਖੋ ਅਤੇ ਅਰਜ਼ੀ ਦਿਓ'},
     hi:{corner:'आपको किस काम में मदद चाहिए?',docs:'अपनी सेवा खोजें।',apply:'सेवा के लिए आवेदन',track:'आवेदन की स्थिति',complaint:'शिकायत दर्ज करें',verify:'प्रमाणपत्र सत्यापन',reapply:'दोबारा आवेदन',download:'डाउनलोड / प्रिंट',search:'कोई भी सेवा खोजें: आधार, पैन, वोटर कार्ड…',booking:'Punjab CSC आपके घर आ सकता है।',applyButton:'चेकलिस्ट देखें और आवेदन करें'},
   };
@@ -296,52 +296,13 @@ async function loadOffers(){const target=document.querySelector('#active-offer')
     const mobileMenu=document.querySelector('#mobile-menu'),mainNav=document.querySelector('#main-nav');
     mobileMenu.onclick=()=>{const expanded=mobileMenu.getAttribute('aria-expanded')==='true';mobileMenu.setAttribute('aria-expanded',String(!expanded));mainNav.classList.toggle('is-open',!expanded)};
     mainNav.querySelectorAll('a').forEach((link)=>link.onclick=()=>{mainNav.classList.remove('is-open');mobileMenu.setAttribute('aria-expanded','false')});
-    const grid=document.querySelector('#document-grid'),letters=document.querySelector('#letters');let currentLanguage='en',activeLetter='',serviceQuery='';
-    const serviceSearch=document.querySelector('#service-search'),searchFeedback=document.querySelector('#service-search-feedback');
-    const searchCopy={en:{found:(count)=>`${count} service${count===1?'':'s'} found.`,none:'No matching service found. Try another search.',letter:(count,letter)=>`${count} service${count===1?'':'s'} under ${letter}.`},pa:{found:(count)=>`${count} ਸੇਵਾਵਾਂ ਮਿਲੀਆਂ।`,none:'ਕੋਈ ਮਿਲਦੀ ਸੇਵਾ ਨਹੀਂ ਲੱਭੀ। ਹੋਰ ਸ਼ਬਦ ਨਾਲ ਖੋਜੋ।',letter:(count,letter)=>`${letter} ਹੇਠ ${count} ਸੇਵਾਵਾਂ ਦਿਖਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ।`},hi:{found:(count)=>`${count} सेवाएँ मिलीं।`,none:'कोई मिलती सेवा नहीं मिली। दूसरा शब्द खोजें।',letter:(count,letter)=>`${letter} के अंतर्गत ${count} सेवाएँ दिखाई जा रही हैं।`}};
-    const favoriteIsSaved=(name)=>{try{return localStorage.getItem(`deep-fav-${name}`)==='1'}catch{return false}};
-    const saveFavorite=(name,saved)=>{try{localStorage.setItem(`deep-fav-${name}`,saved?'1':'0')}catch{}};
-    const draw=()=>{
-      const query=serviceQuery.normalize('NFKC').toLocaleLowerCase();
-      const found=services.filter(([key,name,description])=>(!activeLetter||key===activeLetter)&&(!query||`${key} ${name} ${description}`.normalize('NFKC').toLocaleLowerCase().includes(query))).sort((a,b)=>a[1].localeCompare(b[1]));
-      grid.replaceChildren();
-      const messages=searchCopy[currentLanguage]||searchCopy.en;
-      searchFeedback.textContent=serviceQuery?(found.length?messages.found(found.length):messages.none):(activeLetter?messages.letter(found.length,activeLetter):'');
-      found.forEach(([key,name,desc],index)=>{
-        const card=document.createElement('article');card.className='document-card';card.style.animationDelay=`${Math.min(index,8)*30}ms`;
-        const favorite=document.createElement('button');favorite.className='doc-favourite';favorite.type='button';favorite.textContent=favoriteIsSaved(name)?'♥':'♡';if(favorite.textContent==='♥')favorite.classList.add('active');favorite.setAttribute('aria-label',`Save ${name}`);favorite.onclick=()=>{const saved=favorite.classList.toggle('active');favorite.textContent=saved?'♥':'♡';saveFavorite(name,saved)};
-        const letterTag=document.createElement('span');letterTag.className='doc-letter';letterTag.textContent=key;
-        const title=document.createElement('h3');title.textContent=name;
-        const description=document.createElement('p');description.textContent=desc;
-        const fee=document.createElement('p');fee.className='fee-label';fee.textContent='Final fee confirmed after review';
-        const openService=()=>{
-          try{apply(name,desc)}catch(error){
-            console.error('Punjab CSC service checklist could not render.',error);
-            const panel=document.querySelector('#application-panel'),trigger=document.activeElement;
-            if(!panel){notify('The service panel is unavailable. Reload the page and try again.');return}
-            const heading=document.createElement('h3');heading.id='application-service-heading';heading.tabIndex=-1;heading.textContent=name;
-            const description=document.createElement('p');description.id='application-service-description';description.textContent=desc;
-            const header=document.createElement('div');header.className='application-panel-head';const headingWrap=document.createElement('div'),eyebrow=document.createElement('div');eyebrow.className='eyebrow';eyebrow.textContent='SELECTED SERVICE';headingWrap.append(eyebrow,heading,description);
-            const close=document.createElement('button');close.type='button';close.className='panel-dismiss';close.setAttribute('aria-label','Close service checklist');close.textContent='×';header.append(headingWrap,close);
-            const content=document.createElement('div');content.className='apply-flow';const title=document.createElement('h4');title.textContent='Checklist and criteria';const note=document.createElement('p');note.className='application-incomplete-note';note.textContent='The service is selected. Confirm the exact eligibility, accepted proofs, deadline and fee on the official form or portal before applying. Upload only the documents that form asks for.';
-            const listBox=document.createElement('section');listBox.className='required-docs';const listHeading=document.createElement('b');listHeading.textContent='Preparation checklist — confirm for your case';const list=document.createElement('ul');
-            for(const text of ['Exact service form, scheme or recruitment notice','Applicant identity and address proof, if requested','Eligibility or category proof, if requested','Current contact details and any service-specific records']){const item=document.createElement('li');const label=document.createElement('span');label.textContent=text;const status=document.createElement('b');status.className='doc-status is-conditional';status.textContent='Confirm';item.append(label,status);list.append(item)}
-            const source=document.createElement('a');source.href='https://punjab.gov.in/forms/';source.target='_blank';source.rel='noopener';source.textContent='Open Punjab government forms index';listBox.append(listHeading,list,source);content.append(title,note,listBox);panel.replaceChildren(header,content);panel.hidden=false;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-labelledby','application-service-heading');panel.setAttribute('aria-describedby','application-service-description');document.body.classList.add('application-open');
-            close.onclick=()=>{panel.hidden=true;panel.replaceChildren();document.body.classList.remove('application-open');panel.removeAttribute('aria-modal');if(trigger?.isConnected)trigger.focus({preventScroll:true})};
-            heading.focus({preventScroll:true});panel.scrollIntoView({behavior:'smooth',block:'start'});notify('The service is open. Check the general criteria shown and confirm the exact list with the official portal.');
-          }
-        };
-        const button=document.createElement('button');button.className='button';button.type='button';button.textContent=tr[currentLanguage].applyButton;button.setAttribute('aria-label',`${tr[currentLanguage].applyButton}: ${name}`);button.onclick=openService;
-        card.style.cursor='pointer';card.addEventListener('click',event=>{if(!event.target.closest('button,a,input'))openService()});
-        card.append(favorite,letterTag,title,description,fee,button);grid.append(card);
-      });
-      if(!found.length){const empty=document.createElement('p');empty.className='fineprint';empty.textContent=serviceQuery?messages.none:'No services under this letter yet. Visit Customer Care for general questions.';grid.append(empty)}
-    };
-    const filterByLetter=(letter)=>{activeLetter=letter;document.querySelectorAll('#letters button').forEach((button)=>button.classList.toggle('active',button.dataset.letter===letter));draw()};
-    letters.innerHTML='<button type="button" data-letter="">All</button>'+Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ',letter=>`<button type="button" data-letter="${letter}">${letter}</button>`).join('');
-    letters.querySelectorAll('button').forEach((button)=>button.onclick=()=>filterByLetter(button.dataset.letter));letters.firstElementChild.classList.add('active');
-    serviceSearch.addEventListener('input',()=>{serviceQuery=serviceSearch.value.trim();if(serviceQuery){activeLetter='';letters.querySelectorAll('button').forEach((button)=>button.classList.toggle('active',button.dataset.letter===''))}draw()});
-    draw();
+    let currentLanguage='en';
+    window.addEventListener('punjab-open-service', event => {
+      const name=String(event.detail || '');
+      const service=services.find(([,title])=>title.toLowerCase()===name.toLowerCase());
+      if(service) apply(service[1],service[2]);
+      else notify('Service not found. Please choose another service.');
+    });
     function apply(name,description){
       const openTrigger=document.activeElement;
       const variantOptions=requirementVariantOptions(name);let selectedVariant=variantOptions[0]?.[0]||'';let requirements=requirementsFor(name,selectedVariant);const currentVariantLabel=()=>variantOptions.find(([value])=>value===selectedVariant)?.[1]||'Not applicable';
@@ -434,7 +395,7 @@ const saveApplication=async(button,saveIncomplete=false)=>{const files=[...form.
       appPanel.scrollIntoView({behavior:'smooth',block:'start'});
     }
     document.querySelectorAll('[data-action]').forEach((button)=>button.onclick=()=>{
-      const action=button.dataset.action;if(action==='apply'){document.querySelector('#documents').scrollIntoView({behavior:'smooth'});document.querySelector('#document-grid .document-card .button')?.focus();return}
+      const action=button.dataset.action;if(action==='apply'){document.querySelector('#our-services')?.scrollIntoView({behavior:'smooth'});return}
       if(action==='track'){
         open('<form class="modal-form" id="track-form"><h2>Track application</h2><p>Saved request updates are available in your private Punjab CSC account. Sign in to view your own application list.</p><label class="form-consent"><input name="consent" type="checkbox" required><span>I agree to the <a href="legal.html#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label><button class="button button-dark" id="open-my-account" type="submit">Open my account</button><p class="fineprint">No sample or government approval status is shown here. Punjab CSC will update the request after review.</p></form>');
         document.querySelector('#track-form').onsubmit=(event)=>{event.preventDefault();currentAccount?showAccount():auth('login')};return;
@@ -448,7 +409,7 @@ const saveApplication=async(button,saveIncomplete=false)=>{const files=[...form.
       modal.classList.add('checkout-dialog');body.querySelector('#payment-close').onclick=()=>modal.close();
     }
     const paymentQuoteId=new URLSearchParams(window.location.hash.slice(1)).get('pay');if(paymentQuoteId){history.replaceState(null,'',window.location.pathname+window.location.search);checkout()}
-    document.querySelectorAll('[data-action="apply"]').forEach((button)=>button.onclick=()=>{document.querySelector('#documents').scrollIntoView({behavior:'smooth'});document.querySelector('#document-grid .document-card .button')?.focus()});
+    document.querySelectorAll('[data-action="apply"]').forEach((button)=>button.onclick=()=>{document.querySelector('#our-services')?.scrollIntoView({behavior:'smooth'})});
     document.querySelector('#distance').oninput=(event)=>{const km=Number(event.target.value)||0;document.querySelector('#charge').innerHTML=`${pageCopy[currentLanguage].charge} <b>₹${Math.ceil(Math.max(0,km-10))*20}</b>`};
     document.querySelector('#booking-form').onsubmit=async(event)=>{event.preventDefault();const values=new FormData(event.currentTarget),serviceTehsil=String(values.get('serviceTehsil')||''),serviceArea=String(values.get('serviceArea')||'').trim(),tehsil=(window.PunjabDoorstepAreas||[]).find(item=>item.id===serviceTehsil),normaliseArea=value=>String(value||'').normalize('NFKC').trim().toLocaleLowerCase('en-IN'),locality=tehsil&&[...new Set([...tehsil.towns,...tehsil.villages])].find(name=>normaliseArea(name)===normaliseArea(serviceArea));if(!locality){notify((doorstepAreaCopy[currentLanguage]||doorstepAreaCopy.en).error);document.querySelector('#doorstep-locality')?.focus();return}const areaLabel=locality+', '+tehsil.name+' tehsil, Sangrur district, Punjab',distance=Number(values.get('distance'))||0,travel=Math.ceil(Math.max(0,distance-10))*20;const gps=values.get('locationConsent')==='on'&&values.get('locationLatitude')&&values.get('locationLongitude')?{latitude:Number(values.get('locationLatitude')),longitude:Number(values.get('locationLongitude')),accuracy:Number(values.get('locationAccuracy')),consented:true}:null;const saved=await createWebsiteRequest('Home visit request','Doorstep service area: '+areaLabel+'\nCustomer-provided name: '+String(values.get('name')||'').trim()+'\nContact mobile: '+String(values.get('mobile')||'').trim()+'\nService: '+values.get('service')+'\nAddress: '+String(values.get('address')||'').trim()+'\nPreferred visit date: '+String(values.get('visitDate')||'').trim()+'\nPreferred visit time: '+String(values.get('visitTime')||'').trim()+'\nDistance from Sangrur: '+distance+' km\nEstimated travel charge: ₹'+travel,gps);if(saved)notify('Home visit request '+saved.applicationNumber+' is saved in your account. Punjab CSC will confirm the time there; Your address, requested date/time and notes stay on the website. The owner receives only a generic alert; your address, date and documents stay on the website.')};
     const shopBookingForm=document.querySelector('#shop-booking-form'),shopPayment=document.querySelector('#shop-booking-payment');
@@ -1228,7 +1189,7 @@ const saveApplication=async(button,saveIncomplete=false)=>{const files=[...form.
       renderDoorstepCopy(language.value);renderDoorstepArea(language.value);
       document.querySelectorAll('.topbar nav a').forEach((el,index)=>{const label=page.nav[index]||(index===4?({en:'Shop booking',pa:'ਦੁਕਾਨ ਬੁਕਿੰਗ',hi:'दुकान बुकिंग'}[language.value]):'');if(label)el.textContent=label});document.querySelector('#account-open').textContent=page.login;const customerCareButton=document.querySelector('.topbar .customer-care-link');if(customerCareButton)customerCareButton.firstChild.textContent=page.wa+' ';
       document.querySelector('.hero .eyebrow').firstChild.textContent=page.heroTag+' ';document.querySelector('.hero h1').innerHTML=`${page.heroA}<br><em>${page.heroB}</em>`;document.querySelector('.hero-copy>p').textContent=page.heroText;document.querySelector('.hero-actions .button-lime').innerHTML=`${page.heroCta} <span>→</span>`;document.querySelectorAll('.hero-points span').forEach((el,index)=>el.textContent=page.points[index]);
-      document.querySelector('#customer h2').textContent=copy.corner;document.querySelector('#customer .section-head>p').textContent=page.cornerIntro;document.querySelectorAll('.corner-card small').forEach((el,index)=>el.textContent=page.cornerSubs[index]);document.querySelector('#documents h2').textContent=copy.docs;document.querySelector('#documents .section-head>p').textContent=page.docIntro;serviceSearch.placeholder=copy.search;serviceSearch.setAttribute('aria-label',copy.search);
+      document.querySelector('#customer h2').textContent=copy.corner;document.querySelector('#customer .section-head>p').textContent=page.cornerIntro;document.querySelectorAll('.corner-card small').forEach((el,index)=>el.textContent=page.cornerSubs[index]);
       document.querySelector('.steps-section .eyebrow').firstChild.textContent=page.processTag+' ';document.querySelector('.steps-section h2').textContent=page.processHead;document.querySelectorAll('.steps-grid h3').forEach((el,index)=>el.textContent=page.steps[index]);document.querySelectorAll('.steps-grid p').forEach((el,index)=>el.textContent=page.stepText[index]);
       document.querySelector('#booking .eyebrow').firstChild.textContent=page.homeTag+' ';document.querySelector('#booking h2').textContent=copy.booking;document.querySelector('.booking-copy>p').textContent=page.homeText;document.querySelectorAll('.distance-note span').forEach((el,index)=>el.textContent=page.distance[index]);document.querySelector('.booking-form h3').textContent=page.formTitle;const formLabels=document.querySelectorAll('.booking-form label');formLabels[0].childNodes[0].textContent=page.name;formLabels[1].childNodes[0].textContent=page.service;formLabels[2].childNodes[0].textContent=page.distanceLabel;document.querySelector('.booking-form .send-button').innerHTML=`${page.book} <span>↗</span>`;
       const about=document.querySelector('.about-faq article:first-child');about.querySelector('.eyebrow').firstChild.textContent=page.aboutTag+' ';about.querySelector('h2').textContent=page.aboutHead;about.querySelector('p').textContent=page.aboutText;const faq=document.querySelector('.about-faq article:last-child');faq.querySelector('.eyebrow').firstChild.textContent=page.faqTag+' ';faq.querySelector('h2').textContent=page.faqHead;faq.querySelectorAll('details').forEach((item,index)=>{item.querySelector('summary').textContent=page.faq[index][0];item.querySelector('p').textContent=page.faq[index][1]});document.querySelector('.footer>p').textContent=page.footer;
