@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">Punjab CSC help support icon</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#041E32"/><stop offset="1" stop-color="#075F67"/></linearGradient>
+  <radialGradient id="well" cx="50%" cy="40%" r="70%"><stop stop-color="#0A4A5A"/><stop offset="1" stop-color="#052B42"/></radialGradient>
+  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2DE2C4"/><stop offset="1" stop-color="#C7F36B"/></linearGradient>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="256" r="198" fill="url(#well)" stroke="url(#ring)" stroke-width="7"/>
+<circle cx="256" cy="256" r="180" fill="none" stroke="#A4EFE2" stroke-opacity=".2" stroke-width="2"/>
+<circle cx="256" cy="256" r="118" fill="#2DE2C4" opacity=".045" filter="url(#softGlow)"/>
+<path d="M87 256h28m282 0h28M256 87v28m0 282v28" stroke="#C7F36B" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+<g stroke-linecap="round" stroke-linejoin="round">  <path d="M142 265v-34a114 114 0 0 1 228 0v34" fill="none" stroke="#4AF0D2" stroke-width="18" stroke-linecap="round"/>
+  <rect x="121" y="247" width="58" height="112" rx="26" fill="#0B7180" stroke="#C7F36B" stroke-width="10"/>
+  <rect x="333" y="247" width="58" height="112" rx="26" fill="#0B7180" stroke="#C7F36B" stroke-width="10"/>
+  <path d="M363 349c-9 38-38 57-81 57h-35" fill="none" stroke="#2DE2C4" stroke-width="12" stroke-linecap="round"/>
+  <rect x="204" y="370" width="64" height="28" rx="14" fill="#C7F36B"/>
+  <path d="M210 175h92a30 30 0 0 1 30 30v27a30 30 0 0 1-30 30h-51l-34 25v-25h-7a30 30 0 0 1-30-30v-27a30 30 0 0 1 30-30z" fill="#0A5260" stroke="#D6FFF7" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="231" cy="219" r="7" fill="#C7F36B"/><circle cx="256" cy="219" r="7" fill="#2DE2C4"/><circle cx="281" cy="219" r="7" fill="#C7F36B"/></g>
+</svg>

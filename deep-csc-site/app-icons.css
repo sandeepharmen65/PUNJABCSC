@@ -1,0 +1,11 @@
+.customer-app-icon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.customer-app-icon-choice{display:grid;justify-items:center;align-content:start;gap:8px;min-width:0;padding:10px 7px;border:1px solid #bdd8ec;border-radius:14px;background:linear-gradient(150deg,#fff,#eaf5ff);color:#123b73;text-align:center;cursor:pointer;box-shadow:0 3px 0 #d1e5f4,0 8px 20px #123b7310;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.customer-app-icon-choice:hover{transform:translateY(-2px);border-color:#3788c3;box-shadow:0 5px 0 #d1e5f4,0 13px 22px #123b7318}
+.customer-app-icon-choice:focus-visible{outline:3px solid #f2a900;outline-offset:3px}
+.customer-app-icon-choice[aria-pressed=true]{border-color:#f2a900;box-shadow:0 0 0 2px #f2a90040,0 5px 0 #d1e5f4,0 13px 22px #123b7318}
+.customer-app-icon-choice img{width:min(100%,76px);aspect-ratio:1;object-fit:contain;border-radius:16px}
+.customer-app-icon-choice strong{font-size:10px;line-height:1.35}
+.customer-app-icon-status{display:block;margin-top:10px;color:#466279;font-size:10px;line-height:1.55}
+@media(max-width:760px){.customer-app-icon-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.customer-app-icon-choice{padding:8px 5px}.customer-app-icon-choice img{width:min(100%,64px)}}
+@media(max-width:420px){.customer-app-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.customer-app-icon-choice{transition:none}}

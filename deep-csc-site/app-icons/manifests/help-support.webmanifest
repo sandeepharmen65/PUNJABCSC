@@ -1,0 +1,79 @@
+{
+  "background_color": "#f3f8fd",
+  "name": "Punjab CSC",
+  "shortcuts": [
+    {
+      "name": "Browse services",
+      "short_name": "Services",
+      "url": "/#our-services",
+      "icons": [
+        {
+          "type": "image/png",
+          "sizes": "192x192",
+          "src": "/app-icons/07-help-support-192.png"
+        }
+      ]
+    },
+    {
+      "name": "Customer account",
+      "short_name": "Account",
+      "url": "/#customer",
+      "icons": [
+        {
+          "type": "image/png",
+          "sizes": "192x192",
+          "src": "/app-icons/07-help-support-192.png"
+        }
+      ]
+    },
+    {
+      "name": "Request a home visit",
+      "short_name": "Home visit",
+      "url": "/#booking",
+      "icons": [
+        {
+          "type": "image/png",
+          "sizes": "192x192",
+          "src": "/app-icons/07-help-support-192.png"
+        }
+      ]
+    }
+  ],
+  "short_name": "Punjab CSC",
+  "lang": "en-IN",
+  "theme_color": "#123b73",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "description": "Punjab CSC digital services and customer requests across Punjab.",
+  "icons": [
+    {
+      "type": "image/png",
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/app-icons/07-help-support-192.png"
+    },
+    {
+      "type": "image/png",
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/app-icons/07-help-support-512.png"
+    },
+    {
+      "type": "image/svg+xml",
+      "purpose": "any",
+      "sizes": "any",
+      "src": "/app-icons/07-help-support.svg"
+    }
+  ],
+  "scope": "/",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "orientation": "any",
+  "start_url": "/",
+  "display": "standalone",
+  "id": "/"
+}

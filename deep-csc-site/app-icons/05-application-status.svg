@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">Punjab CSC application status icon</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#041E32"/><stop offset="1" stop-color="#075F67"/></linearGradient>
+  <radialGradient id="well" cx="50%" cy="40%" r="70%"><stop stop-color="#0A4A5A"/><stop offset="1" stop-color="#052B42"/></radialGradient>
+  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2DE2C4"/><stop offset="1" stop-color="#C7F36B"/></linearGradient>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="256" r="198" fill="url(#well)" stroke="url(#ring)" stroke-width="7"/>
+<circle cx="256" cy="256" r="180" fill="none" stroke="#A4EFE2" stroke-opacity=".2" stroke-width="2"/>
+<circle cx="256" cy="256" r="118" fill="#2DE2C4" opacity=".045" filter="url(#softGlow)"/>
+<path d="M87 256h28m282 0h28M256 87v28m0 282v28" stroke="#C7F36B" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+<g stroke-linecap="round" stroke-linejoin="round">  <rect x="140" y="126" width="232" height="282" rx="28" fill="#0A5260" stroke="#4AF0D2" stroke-width="12"/>
+  <rect x="208" y="107" width="96" height="40" rx="16" fill="#07384B" stroke="#C7F36B" stroke-width="10"/>
+  <path d="M183 201v134" stroke="#2DE2C4" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="183" cy="209" r="15" fill="#C7F36B"/><circle cx="183" cy="268" r="15" fill="#2DE2C4"/><circle cx="183" cy="328" r="15" fill="#C7F36B"/>
+  <path d="M220 209h108M220 268h86M220 328h108" stroke="#D6FFF7" stroke-width="12" stroke-linecap="round"/>
+  <path d="m268 369 17 17 38-42" fill="none" stroke="#C7F36B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
