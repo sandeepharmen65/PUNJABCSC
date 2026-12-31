@@ -314,3 +314,10 @@ html body #mobile-menu:focus-visible{outline:3px solid #b76300!important;outline
 .quick-service-grid a svg .icon-accent,.quick-service-grid a:nth-child(8) svg .icon-accent{stroke:#d98f00!important}
 .quick-service-grid a:hover,.quick-service-grid a:nth-child(8):hover{background:#cce7fb!important;border-color:#6ba9d4!important}
 @media(max-width:760px){.site-side-back{top:105px!important;left:8px!important;padding:8px 10px!important}}
+
+/* Restore the raised brand mark in both home page headers and frame the hero artwork. */
+.brand-logo{display:block;flex:0 0 auto;width:46px;height:46px;filter:drop-shadow(0 4px 5px #123b7326)}
+.topbar .brand{gap:10px}
+.footer .brand{gap:10px}
+.hero-art img,.hero-art img:hover{border:1px solid #b6d6ee!important;border-radius:18px!important;background:#e8f5ff!important;box-shadow:0 16px 38px #123b7325!important;filter:drop-shadow(0 12px 14px #1d609324)!important}
+@media(max-width:760px){.brand-logo{width:39px;height:39px}}
