@@ -366,6 +366,88 @@ html body #mobile-menu:focus-visible{outline:3px solid #b76300!important;outline
 @media(max-width:760px){.hero-art img,.hero-art img:hover,.hero-art:hover img{transform:none!important;box-shadow:0 10px 22px #123b731c!important}.hero-float-card{padding:7px 9px;font-size:9px}.hero-float-one{right:2%;top:9%}.hero-float-two{left:1%;top:43%}.hero-float-three{right:2%;bottom:4%}}
 @media(prefers-reduced-motion:reduce){.hero-art img,.hero-float-card,.quick-service-grid a,.quick-service-grid a svg,.quick-service-grid a span,.corner-card,.owner-dashboard-content :is(.owner-stat,.owner-dashboard-section,.owner-chart-panel,.owner-insight-panel,.owner-live-card,.owner-record-card,.owner-operation-card,.owner-settings-card),.customer-account-portal :is(.customer-summary-card,.customer-account-card,.customer-address-card,.customer-application-card){animation:none!important;transition:none!important;transform:none!important}}
 
+/* One lightweight digital depth system for the home page and every standalone page. */
+.topbar,.booking-header{
+  background:linear-gradient(180deg,#fffffff5,#f2f8fdec)!important;
+  box-shadow:0 5px 0 #d5e8f5,0 14px 30px #123b7312!important;
+  backdrop-filter:blur(16px) saturate(145%)
+}
+.hero{isolation:isolate;perspective:1400px}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(135deg,#ffffff1c 1px,transparent 1px),linear-gradient(45deg,#0879bd0b 1px,transparent 1px);
+  background-size:30px 30px,52px 52px;mask-image:linear-gradient(100deg,#000,transparent 82%)
+}
+.hero-copy,.hero-art{position:relative;z-index:1}
+.hero-copy{transform:translateZ(18px)}
+.hero-actions .button{transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important}
+.hero-actions .button:hover{transform:translateY(-3px)!important;box-shadow:0 6px 0 #c88400,0 14px 24px #123b7326!important}
+.booking-main{perspective:1200px}
+.booking-main>.booking-kicker,.booking-main>h1,.booking-main>.booking-lead{position:relative;z-index:1}
+.booking-card,.booking-form,.booking-provider,.booking-fee,.booking-note,
+.branch-directory-content,.branch-directory-pills span,.directory-intro,.directory-card,
+.legal-hero,.legal-nav,.legal-card,.legal-notice,.legal-links a,.legal-links button,
+.customer-account-portal .customer-account-card,.customer-account-portal .customer-summary-card,
+.customer-account-portal .customer-address-card,.customer-account-portal .customer-application-card,
+.owner-dashboard-content .owner-stat,.owner-dashboard-content .owner-dashboard-section,
+.owner-dashboard-content .owner-chart-panel,.owner-dashboard-content .owner-insight-panel,
+.owner-dashboard-content .owner-live-card,.owner-dashboard-content .owner-record-card,
+.owner-dashboard-content .owner-operation-card,.owner-dashboard-content .owner-settings-card{
+  border-radius:16px!important;
+  box-shadow:inset 0 1px #ffffffd9,0 4px 0 #c7deef,0 15px 30px #123b7314!important;
+  backdrop-filter:blur(14px) saturate(135%)
+}
+.booking-card,.directory-card,.branch-area-card,.verified-branch-card,
+.corner-card,.document-card,.opportunity-card,.quick-service-grid a{
+  transform-style:preserve-3d;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important
+}
+.booking-card:hover,.directory-card:hover,.branch-area-card:hover,.verified-branch-card:hover{
+  transform:translateY(-5px) rotateX(2deg) rotateY(-1deg)!important;
+  border-color:#78b1d8!important;
+  box-shadow:inset 0 1px #fff,0 7px 0 #b7d5ea,0 22px 36px #123b7324!important
+}
+.booking-icon,.booking-card .booking-button,.directory-card>a,.branch-block-chip,
+.corner-icon,.doc-letter,.opportunity-label{
+  box-shadow:inset 0 1px #ffffffad,0 4px 0 #b4d3e9,0 8px 16px #123b7316!important
+}
+.booking-layout{perspective:1200px}
+.booking-form,.booking-provider{transform:translateZ(8px)}
+.booking-form:focus-within{box-shadow:inset 0 1px #fff,0 5px 0 #b7d5ea,0 20px 40px #123b7320!important}
+.branch-directory-page .branch-directory-hero{position:relative;isolation:isolate}
+.branch-directory-page .branch-directory-hero::before{
+  content:"";position:absolute;inset:24px -4vw 12px;z-index:-1;pointer-events:none;
+  border-radius:34px;background:radial-gradient(ellipse at 78% 18%,#b9e0ff80,transparent 38%),linear-gradient(145deg,#e7f4ff,#f3f8fd 70%);
+  box-shadow:inset 0 1px #fff,0 10px 30px #123b730d
+}
+.legal-hero{position:relative;overflow:hidden;border:1px solid #bdd8ec;background:radial-gradient(ellipse at 90% 0,#d5ebfc,#fff 56%)!important}
+.legal-hero::after{content:"";position:absolute;right:-42px;bottom:-75px;width:220px;height:150px;border:18px solid #0879bd12;border-radius:50%;transform:rotate(-18deg);pointer-events:none}
+.legal-card,.legal-notice,.legal-nav{background:linear-gradient(145deg,#ffffffed,#eaf5ffdf)!important}
+.owner-dashboard-content,.customer-account-portal{perspective:1400px}
+.owner-dashboard-content :is(.owner-stat,.owner-dashboard-section,.owner-chart-panel,.owner-insight-panel,.owner-live-card,.owner-record-card,.owner-operation-card,.owner-settings-card),
+.customer-account-portal :is(.customer-summary-card,.customer-account-card,.customer-address-card,.customer-application-card){
+  background:linear-gradient(145deg,#ffffffdf,#e7f4ffcf)!important;
+  transform-style:preserve-3d
+}
+.owner-dashboard-content :is(.owner-stat,.owner-dashboard-section,.owner-chart-panel,.owner-insight-panel,.owner-live-card,.owner-record-card,.owner-operation-card,.owner-settings-card):hover,
+.customer-account-portal :is(.customer-summary-card,.customer-account-card,.customer-address-card,.customer-application-card):hover{
+  transform:translateY(-2px) translateZ(4px);
+  box-shadow:inset 0 1px #fff,0 6px 0 #bdd9ed,0 20px 34px #123b7320!important
+}
+.footer{background:linear-gradient(135deg,#0b2c58,#164f89 70%,#0b2c58)!important;box-shadow:inset 0 1px #ffffff24}
+.footer::before{content:"";display:block;height:3px;background:linear-gradient(90deg,transparent,#ffbd40 28%,#0879bd 72%,transparent)}
+@media(hover:none){.booking-card:hover,.directory-card:hover,.branch-area-card:hover,.verified-branch-card:hover{transform:none!important}}
+@media(max-width:760px){
+  .hero-copy{transform:none}
+  .booking-form,.booking-provider{transform:none}
+  .branch-directory-page .branch-directory-hero::before{inset:14px -12px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-copy,.hero-actions .button,.booking-card,.directory-card,.branch-area-card,.verified-branch-card,
+  .owner-dashboard-content :is(.owner-stat,.owner-dashboard-section,.owner-chart-panel,.owner-insight-panel,.owner-live-card,.owner-record-card,.owner-operation-card,.owner-settings-card),
+  .customer-account-portal :is(.customer-summary-card,.customer-account-card,.customer-address-card,.customer-application-card){animation:none!important;transition:none!important;transform:none!important}
+}
+
 .auth-dialog[open],dialog.auth-dialog[open],#modal.auth-dialog[open]{background:#f3f8fd!important;color:#12345d!important;border-color:#bdd8ec!important}
 .auth-shell,.auth-form,.modal-form.auth-form{
   background:linear-gradient(145deg,#fff,#eaf5ff)!important;
