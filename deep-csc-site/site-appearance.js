@@ -19,9 +19,9 @@
     reviews: ['a[href="#reviews"]']
   };
   const sectionLabels = {
-    en: { homeVisit: 'Home visit request', documents: 'Services and document guides', news: 'Jobs, scholarships and news', reviews: 'Customer reviews', about: 'About and common questions', chatbot: 'Punjab CSC Chatbot' },
-    pa: { homeVisit: 'ਘਰ-ਮੁਲਾਕਾਤ ਬੇਨਤੀ', documents: 'ਸੇਵਾਵਾਂ ਅਤੇ ਦਸਤਾਵੇਜ਼ ਗਾਈਡ', news: 'ਨੌਕਰੀਆਂ, ਵਜ਼ੀਫ਼ੇ ਅਤੇ ਖ਼ਬਰਾਂ', reviews: 'ਗਾਹਕ ਰਾਏ', about: 'Punjab CSC ਬਾਰੇ ਅਤੇ ਸਵਾਲ', chatbot: 'Punjab CSC Chatbot' },
-    hi: { homeVisit: 'होम विज़िट अनुरोध', documents: 'सेवाएँ और दस्तावेज़ गाइड', news: 'नौकरियाँ, छात्रवृत्तियाँ और समाचार', reviews: 'ग्राहक समीक्षाएँ', about: 'Punjab CSC के बारे में और सवाल', chatbot: 'Punjab CSC Chatbot' }
+    en: { homeVisit: 'Home visit request', documents: 'Services and document guides', news: 'Jobs, scholarships and news', reviews: 'Customer reviews', about: 'About and common questions', chatbot: 'Punjab' },
+    pa: { homeVisit: 'ਘਰ-ਮੁਲਾਕਾਤ ਬੇਨਤੀ', documents: 'ਸੇਵਾਵਾਂ ਅਤੇ ਦਸਤਾਵੇਜ਼ ਗਾਈਡ', news: 'ਨੌਕਰੀਆਂ, ਵਜ਼ੀਫ਼ੇ ਅਤੇ ਖ਼ਬਰਾਂ', reviews: 'ਗਾਹਕ ਰਾਏ', about: 'Punjab CSC ਬਾਰੇ ਅਤੇ ਸਵਾਲ', chatbot: 'Punjab' },
+    hi: { homeVisit: 'होम विज़िट अनुरोध', documents: 'सेवाएँ और दस्तावेज़ गाइड', news: 'नौकरियाँ, छात्रवृत्तियाँ और समाचार', reviews: 'ग्राहक समीक्षाएँ', about: 'Punjab CSC के बारे में और सवाल', chatbot: 'Punjab' }
   };
   const keys = Object.keys(defaults.sections);
 

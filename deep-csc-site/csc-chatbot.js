@@ -23,7 +23,7 @@
     en: {
       subtitle: 'Punjab CSC website guide', placeholder: 'Ask about a service…', send: 'Send message', clear: 'Clear chat',
       privacy: 'Public service guidance only. Chat stays on this page and is not saved or sent to WhatsApp. Never share OTPs or ID numbers.',
-      greeting: 'Hi! I’m CSC Chatbot. I can guide you through public service information, document checklists, fee estimates, home visits and account basics. I cannot see your account or files.',
+      greeting: 'Hi! I’m Punjab, your digital service guide. I can help with public service information, document checklists, fee estimates, home visits and account basics. I cannot see your account or files.',
       sensitive: 'For your safety, I did not display that message. Please do not enter Aadhaar/PAN numbers, passwords, OTPs or private document details here.',
       service: 'Use the service cards on the home page or search at the top. Select a service to open its checklist before submitting a private request. Official requirements and final fees are confirmed before work starts.',
       fees: 'The website shows service estimates where available. Government portal charges can change, so Punjab CSC confirms the current official fee and service charge before paid work begins.',
@@ -40,7 +40,7 @@
     pa: {
       subtitle: 'ਪੰਜਾਬ CSC ਵੈੱਬਸਾਈਟ ਗਾਈਡ', placeholder: 'ਸੇਵਾ ਬਾਰੇ ਪੁੱਛੋ…', send: 'ਸੁਨੇਹਾ ਭੇਜੋ', clear: 'ਚੈਟ ਸਾਫ਼ ਕਰੋ',
       privacy: 'ਸਿਰਫ਼ ਜਨਤਕ ਸੇਵਾ ਜਾਣਕਾਰੀ। ਚੈਟ ਇਸ ਪੇਜ ਉੱਤੇ ਰਹਿੰਦੀ ਹੈ; ਸੇਵ ਜਾਂ WhatsApp ਤੇ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ। OTP ਜਾਂ ID ਨੰਬਰ ਨਾ ਲਿਖੋ।',
-      greeting: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ CSC Chatbot ਹਾਂ। ਮੈਂ ਜਨਤਕ ਸੇਵਾਵਾਂ, ਦਸਤਾਵੇਜ਼ ਚੈੱਕਲਿਸਟ, ਫੀਸ ਅੰਦਾਜ਼ੇ, ਘਰ ਸੇਵਾ ਅਤੇ ਖਾਤੇ ਬਾਰੇ ਰਾਹਨੁਮਾਈ ਕਰ ਸਕਦਾ ਹਾਂ। ਮੈਨੂੰ ਤੁਹਾਡਾ ਖਾਤਾ ਜਾਂ ਫਾਈਲਾਂ ਨਹੀਂ ਦਿਖਦੀਆਂ।',
+      greeting: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਪੰਜਾਬ ਹਾਂ, ਤੁਹਾਡਾ ਡਿਜ਼ਿਟਲ ਸੇਵਾ ਸਹਾਇਕ। ਮੈਂ ਜਨਤਕ ਸੇਵਾਵਾਂ, ਦਸਤਾਵੇਜ਼ ਚੈੱਕਲਿਸਟ, ਫੀਸ ਅੰਦਾਜ਼ੇ, ਘਰ ਸੇਵਾ ਅਤੇ ਖਾਤੇ ਬਾਰੇ ਰਾਹਨੁਮਾਈ ਕਰ ਸਕਦਾ ਹਾਂ। ਮੈਨੂੰ ਤੁਹਾਡਾ ਖਾਤਾ ਜਾਂ ਫਾਈਲਾਂ ਨਹੀਂ ਦਿਖਦੀਆਂ।',
       sensitive: 'ਤੁਹਾਡੀ ਸੁਰੱਖਿਆ ਲਈ ਇਹ ਸੁਨੇਹਾ ਨਹੀਂ ਦਿਖਾਇਆ। ਇੱਥੇ ਆਧਾਰ/PAN ਨੰਬਰ, ਪਾਸਵਰਡ, OTP ਜਾਂ ਨਿੱਜੀ ਦਸਤਾਵੇਜ਼ ਦੀ ਜਾਣਕਾਰੀ ਨਾ ਲਿਖੋ।',
       service: 'ਹੋਮ ਪੇਜ ਉੱਤੇ ਸੇਵਾ ਵਾਲੇ ਕਾਰਡ ਜਾਂ ਉੱਪਰਲੀ ਖੋਜ ਵਰਤੋ। ਸੇਵਾ ਚੁਣ ਕੇ ਨਿੱਜੀ ਬੇਨਤੀ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਚੈੱਕਲਿਸਟ ਵੇਖੋ। ਸਰਕਾਰੀ ਲੋੜਾਂ ਅਤੇ ਅੰਤਿਮ ਫੀਸ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪੱਕੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।',
       fees: 'ਜਿੱਥੇ ਉਪਲਬਧ ਹੋਵੇ, ਵੈੱਬਸਾਈਟ ਸੇਵਾ ਦਾ ਅੰਦਾਜ਼ਾ ਦਿਖਾਉਂਦੀ ਹੈ। ਸਰਕਾਰੀ ਪੋਰਟਲ ਫੀਸ ਬਦਲ ਸਕਦੀ ਹੈ; ਭੁਗਤਾਨ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਫੀਸ ਦੱਸੀ ਜਾਵੇਗੀ।',
@@ -57,7 +57,7 @@
     hi: {
       subtitle: 'पंजाब CSC वेबसाइट गाइड', placeholder: 'सेवा के बारे में पूछें…', send: 'संदेश भेजें', clear: 'चैट साफ़ करें',
       privacy: 'केवल सार्वजनिक सेवा जानकारी। चैट इसी पेज पर रहती है; सेव या WhatsApp पर नहीं भेजी जाती। OTP या ID नंबर न लिखें।',
-      greeting: 'नमस्ते! मैं CSC Chatbot हूँ। मैं सार्वजनिक सेवाओं, दस्तावेज़ चेकलिस्ट, शुल्क अनुमान, होम विज़िट और खाते के बारे में मार्गदर्शन कर सकता हूँ। मुझे आपका खाता या फाइलें नहीं दिखतीं।',
+      greeting: 'नमस्ते! मैं पंजाब हूँ, आपका डिजिटल सेवा सहायक। मैं सार्वजनिक सेवाओं, दस्तावेज़ चेकलिस्ट, शुल्क अनुमान, होम विज़िट और खाते के बारे में मार्गदर्शन कर सकता हूँ। मुझे आपका खाता या फाइलें नहीं दिखतीं।',
       sensitive: 'आपकी सुरक्षा के लिए यह संदेश नहीं दिखाया। यहाँ आधार/PAN नंबर, पासवर्ड, OTP या निजी दस्तावेज़ की जानकारी न लिखें।',
       service: 'होम पेज पर सेवा कार्ड या ऊपर की खोज इस्तेमाल करें। सेवा चुनकर निजी अनुरोध भेजने से पहले चेकलिस्ट देखें। सरकारी आवश्यकताएँ और अंतिम शुल्क काम शुरू होने से पहले तय किए जाते हैं।',
       fees: 'जहाँ उपलब्ध हो, वेबसाइट सेवा का अनुमान दिखाती है। सरकारी पोर्टल शुल्क बदल सकता है; भुगतान से पहले मौजूदा शुल्क बताया जाएगा।',
