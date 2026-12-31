@@ -693,7 +693,7 @@
       const publish = async () => {
         const publicBranches = records.filter(record => record.kind === 'physical' && record.isActive === true && record.verified === true && record.showPublic === true && record.isMain !== true && record.address);
         const current = await backend.getPublicAppearance().catch(() => null);
-        const base = current || settings.appearance || { colors: { base: '#160e19', surface: '#2a1c30', text: '#fff9fc', accent: '#ff784f' }, sections: { homeVisit: true, documents: true, news: true, reviews: true, about: true, chatbot: true }, layout: 'responsive', publicFees: {} };
+        const base = current || settings.appearance || { colors: { base: '#f3f8fd', surface: '#ffffff', text: '#12345d', accent: '#f2a900' }, sections: { homeVisit: true, documents: true, news: true, reviews: true, about: true, chatbot: true }, layout: 'responsive', publicFees: {} };
         await backend.publishSiteAppearance({ ...base, branches: publicBranches });
       };
       try {

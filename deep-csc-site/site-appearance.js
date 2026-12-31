@@ -1,6 +1,6 @@
 (() => {
   const defaults = {
-    colors: { base: '#160e19', surface: '#291b2e', text: '#fff9fc', accent: '#ff6a35' },
+    colors: { base: '#f3f8fd', surface: '#ffffff', text: '#12345d', accent: '#f2a900' },
     layout: 'responsive',
     sections: { homeVisit: true, documents: true, news: true, reviews: true, about: true, chatbot: true }
   };
@@ -26,6 +26,20 @@
   const keys = Object.keys(defaults.sections);
 
   function validColor(value) { return /^#[0-9a-f]{6}$/i.test(String(value || '')); }
+  function colorMetrics(value) {
+    const channels = String(value).slice(1).match(/.{2}/g).map(channel => parseInt(channel, 16) / 255);
+    const [red, green, blue] = channels;
+    const max = Math.max(...channels), min = Math.min(...channels), delta = max - min;
+    let hue = 0;
+    if (delta) {
+      if (max === red) hue = 60 * (((green - blue) / delta) % 6);
+      else if (max === green) hue = 60 * (((blue - red) / delta) + 2);
+      else hue = 60 * (((red - green) / delta) + 4);
+      if (hue < 0) hue += 360;
+    }
+    const lightness = (max + min) / 2;
+    return { hue, saturation: delta ? delta / (1 - Math.abs(2 * lightness - 1)) : 0, lightness };
+  }
   function normalize(value) {
     const result = {
       colors: { ...defaults.colors, ...(value?.colors || {}) },
@@ -33,6 +47,12 @@
       sections: { ...defaults.sections, ...(value?.sections || {}) }
     };
     for (const key of Object.keys(result.colors)) if (!validColor(result.colors[key])) result.colors[key] = defaults.colors[key];
+    const base = colorMetrics(result.colors.base), surface = colorMetrics(result.colors.surface);
+    const text = colorMetrics(result.colors.text), accent = colorMetrics(result.colors.accent);
+    const isDarkPlum = color => color.lightness < .25 && color.saturation > .18 && color.hue >= 260 && color.hue < 330;
+    const isOldPlumTheme = isDarkPlum(base) && isDarkPlum(surface) && text.lightness > .85
+      && accent.saturation > .35 && (accent.hue <= 24 || accent.hue >= 330);
+    if (isOldPlumTheme) result.colors = { ...defaults.colors };
     for (const key of keys) result.sections[key] = result.sections[key] !== false;
     return result;
   }

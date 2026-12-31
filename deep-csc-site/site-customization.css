@@ -1,23 +1,23 @@
 /* Owner-controlled public palette and layout. Values are sanitized in the app. */
-html { background: var(--site-base, #160e19) !important; }
+html { background: var(--site-base, #0b2c58) !important; }
 body {
-  background: linear-gradient(145deg, var(--site-base, #160e19), var(--site-surface, #291b2e)) !important;
-  color: var(--site-text, #fff9fc) !important;
+  background: linear-gradient(145deg, var(--site-base, #0b2c58), var(--site-surface, #291b2e)) !important;
+  color: var(--site-text, #e6f4ff) !important;
 }
-body :is(p,li,small,span) { color: var(--site-text, #fff9fc) !important; }
+body :is(p,li,small,span) { color: var(--site-text, #e6f4ff) !important; }
 body :is(h1,h2,h3,h4,h5,h6,strong,b,summary,dt,dd,th,td,legend,label,button,a,output,figcaption) {
-  color: var(--site-text, #fff9fc) !important;
+  color: var(--site-text, #e6f4ff) !important;
 }
 body :is(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible) {
-  outline-color: var(--site-accent, #ff6a35) !important;
+  outline-color: var(--site-accent, #f2a900) !important;
 }
 body :is(.searchbar,.booking-form,.document-card,.steps-grid article,.review-form,.opportunity-card,.owner-dashboard-section,.owner-settings-card,.customer-account-card,.customer-application-card,.doorstep-steps li,.doorstep-fee-card,.doorstep-time-card,.checkout-card,.otp-card) {
-  background: linear-gradient(145deg, var(--site-surface, #291b2e), var(--site-base, #160e19)) !important;
-  border-color: color-mix(in srgb, var(--site-text, #fff9fc) 24%, var(--site-base, #160e19)) !important;
+  background: linear-gradient(145deg, var(--site-surface, #291b2e), var(--site-base, #0b2c58)) !important;
+  border-color: color-mix(in srgb, var(--site-text, #e6f4ff) 24%, var(--site-base, #0b2c58)) !important;
 }
 body :is(.button-lime,.button-primary,.send-button,#csc-chat-send) {
-  background-color: var(--site-accent, #ff6a35) !important;
-  color: var(--site-base, #160e19) !important;
+  background-color: var(--site-accent, #f2a900) !important;
+  color: var(--site-base, #0b2c58) !important;
 }
 body :is(#booking,#our-services,#opportunities,#active-offer,#reviews,.about-faq,.csc-chat-widget)[hidden] { display: none !important; }
 body[data-site-layout="single-column"] :is(.quick-service-grid,.opportunity-grid,.steps-grid,.review-grid,.about-faq) {
@@ -34,7 +34,7 @@ body[data-site-layout="single-column"] :is(.quick-service-grid,.opportunity-grid
 }
 .doorstep-location-share legend { padding: 0 .35rem; font-weight: 700; }
 .doorstep-location-consent { display: flex; align-items: flex-start; gap: .7rem; line-height: 1.5; }
-.doorstep-location-consent input { flex: 0 0 auto; margin-top: .25rem; accent-color: var(--site-accent, #ff6a35); }
+.doorstep-location-consent input { flex: 0 0 auto; margin-top: .25rem; accent-color: var(--site-accent, #f2a900); }
 .doorstep-location-status { display: block; min-height: 1.4em; line-height: 1.45; }
 .doorstep-location-button { justify-self: start; }
 .customer-data-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
@@ -51,13 +51,13 @@ body[data-site-layout="single-column"] :is(.quick-service-grid,.opportunity-grid
 .owner-appearance-grid input[type="color"] { width: 100%; min-height: 2.75rem; padding: .2rem; }
 .owner-appearance-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .5rem 1rem; }
 .owner-appearance-sections label { display: flex; align-items: flex-start; gap: .55rem; line-height: 1.4; }
-.owner-appearance-sections input { margin-top: .25rem; accent-color: var(--site-accent, #ff6a35); }
+.owner-appearance-sections input { margin-top: .25rem; accent-color: var(--site-accent, #f2a900); }
 .appearance-feedback { display: block; min-height: 1.4em; }
 .customer-change-requests { margin: 0 0 1.25rem; padding: 1rem; border: 1px solid var(--line-soft, #503d53); border-radius: 1rem; background: color-mix(in srgb, var(--surface, #231a27) 84%, transparent); }
 .customer-change-requests h3 { margin-top: 0; }
-.customer-change-pending, .customer-change-reviewed { padding: .55rem .7rem; border-left: 3px solid var(--site-accent, #ff6a35); background: color-mix(in srgb, var(--site-accent, #ff6a35) 10%, transparent); }
+.customer-change-pending, .customer-change-reviewed { padding: .55rem .7rem; border-left: 3px solid var(--site-accent, #f2a900); background: color-mix(in srgb, var(--site-accent, #f2a900) 10%, transparent); }
 .customer-change-reviewed { border-left-color: #6abf87; }
-.owner-change-approval-count { display: block; margin: .75rem 0; color: var(--site-accent, #ff6a35); }
+.owner-change-approval-count { display: block; margin: .75rem 0; color: var(--site-accent, #f2a900); }
 .owner-change-approval-card { margin: .75rem 0; padding: 1rem; border: 1px solid var(--line-soft, #503d53); border-radius: .85rem; }
 .owner-change-approval-card .customer-data-actions { display: flex; gap: .65rem; flex-wrap: wrap; margin-top: .8rem; }
 .owner-change-approval-value { overflow-wrap: anywhere; white-space: pre-wrap; }
