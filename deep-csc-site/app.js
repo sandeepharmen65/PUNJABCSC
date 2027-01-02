@@ -759,7 +759,10 @@ const saveApplication=async(button,saveIncomplete=false)=>{
         const requestSection=document.createElement('section');requestSection.className='owner-dashboard-section';
         requestSection.id='owner-applications';
         const requestHeading=document.createElement('h4');requestHeading.textContent='New form applications and requests';
-        const list=document.createElement('div');list.className='owner-request-list';list.textContent='Loading private requests…';requestSection.append(requestHeading,list);
+        const list=document.createElement('div');list.className='owner-request-list';list.textContent='Loading private requests…';
+        const followupFilter=document.createElement('button');followupFilter.type='button';followupFilter.className='auth-switch';followupFilter.textContent='Show pending follow-ups';followupFilter.setAttribute('aria-pressed','false');
+        followupFilter.onclick=()=>{const active=followupFilter.getAttribute('aria-pressed')!=='true';followupFilter.setAttribute('aria-pressed',String(active));followupFilter.textContent=active?'Show all applications':'Show pending follow-ups';list.querySelectorAll('.owner-request-card').forEach(card=>{card.hidden=active&&card.dataset.followupPending!=='true'})};
+        requestSection.append(requestHeading,followupFilter,list);
         const reviewSection=document.createElement('section');reviewSection.className='owner-dashboard-section';reviewSection.id='owner-reviews';
         const reviewHeading=document.createElement('h4');reviewHeading.textContent='Customer reviews · approval queue';
         const reviewHint=document.createElement('p');reviewHint.className='password-note';reviewHint.textContent='Only customers who consented to public display are listed. Approved 4- and 5-star reviews appear on the public website.';
@@ -929,11 +932,16 @@ const saveApplication=async(button,saveIncomplete=false)=>{
           weekDays.forEach((date,index)=>{const group=document.createElement('div');group.className='owner-bar-group';const count=document.createElement('small');count.textContent=String(dailyCounts[index]);const track=document.createElement('div');track.className='owner-bar-track';const bar=document.createElement('span');bar.style.height=Math.max(7,Math.round((dailyCounts[index]/maxDaily)*100))+'%';if(index===6)bar.classList.add('is-today');bar.title=dailyCounts[index]+' request'+(dailyCounts[index]===1?'':'s');track.append(bar);const label=document.createElement('small');label.textContent=new Intl.DateTimeFormat('en',{weekday:'short'}).format(date);group.append(count,track,label);chart.append(group)});
           const statusNames=['new','in_review','waiting_customer','completed','cancelled'];const statusColors=['#123b73','#f1a443','#4387ef','#22b58b','#9ba8b7'];const statusCounts=statusNames.map(status=>requests.filter(item=>item.status===status).length);statusTotal.textContent=String(requests.length);const totalForDonut=Math.max(1,requests.length);let cursor=0;const stops=statusCounts.map((count,index)=>{const start=cursor;cursor+=count/totalForDonut*100;return `${statusColors[index]} ${start}% ${cursor}%`});statusDonut.style.background=`conic-gradient(${stops.join(',')})`;statusNames.forEach((name,index)=>{const row=document.createElement('div');row.className='owner-status-row';const label=document.createElement('span');label.innerHTML=`<i style="--status-color:${statusColors[index]}"></i>${name.replaceAll('_',' ')}`;const value=document.createElement('strong');value.textContent=String(statusCounts[index]);row.append(label,value);statusLegend.append(row)});
            exportButton.onclick=()=>{const fields=['Reference','Service','Applicant','Mobile','Email','Status','Created','Notes'];const cell=value=>'"'+String(value??'').replace(/"/g,'""')+'"';const rows=requests.map(item=>[String(item.id).slice(0,8).toUpperCase(),item.service,item.applicant_name,item.mobile,item.contact_email,item.status,item.created_at,item.notes].map(cell).join(','));const csv='\uFEFF'+[fields.map(cell).join(','),...rows].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const anchor=document.createElement('a');anchor.href=URL.createObjectURL(blob);anchor.download='punjab-csc-applications.csv';anchor.click();URL.revokeObjectURL(anchor.href)};backupButton.onclick=()=>exportButton.click();backupButton.disabled=false;
+          const followups=await backend.listOwnerServiceFollowups().catch(error=>{notify('Follow-ups could not load: '+error.message);return []});
+          const followupMap=new Map(followups.map(row=>[row.application_id,row]));
           list.replaceChildren();
           if(!requests.length){list.textContent='No customer requests have arrived yet.'}
           const statuses=['new','in_review','waiting_customer','completed','cancelled'];
           for(const request of requests){
             const card=document.createElement('article');card.className='owner-request-card';
+            const followup=followupMap.get(request.id);
+            card.dataset.followupPending=String(!!followup&&(['pending','retry'].includes(followup.callback_status)||['pending','arranged'].includes(followup.esign_status)));
+            card.hidden=followupFilter.getAttribute('aria-pressed')==='true'&&card.dataset.followupPending!=='true';
             card.dataset.search=[request.service,request.applicant_name,request.mobile,request.contact_email,request.id,(request.customer_documents||[]).map(doc=>doc.original_name)].filter(Boolean).join(' ').toLocaleLowerCase();
             const title=document.createElement('h4');title.textContent=request.service||'Service request';
             const customer=document.createElement('p');customer.textContent=(request.applicant_name||'Customer')+' · '+(request.mobile||'')+(request.contact_email?' · '+request.contact_email:'');
@@ -943,7 +951,22 @@ const saveApplication=async(button,saveIncomplete=false)=>{
             statuses.forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value.replaceAll('_',' ');status.append(option)});
             status.value=request.status;
             status.onchange=async()=>{const previous=request.status;status.disabled=true;try{await backend.updateApplicationStatus(request.id,status.value);request.status=status.value;notify('Application status updated.');await renderDashboard()}catch(error){notify(error.message);status.value=previous;status.disabled=false}};
-            card.append(title,customer,meta,notes,status);if(request.location_sharing_consented&&Number.isFinite(Number(request.location_latitude))&&Number.isFinite(Number(request.location_longitude))){const point=document.createElement('p');point.className='owner-request-location';point.textContent='One-time GPS location, shared with consent: '+Number(request.location_latitude).toFixed(6)+', '+Number(request.location_longitude).toFixed(6)+' · accuracy ±'+Math.round(Number(request.location_accuracy_m))+' m';card.append(point)}
+            card.append(title,customer,meta,notes,status);
+            if(followup){
+              const controls=document.createElement('section');controls.className='owner-record-card';
+              const heading=document.createElement('strong');heading.textContent='Customer follow-up';controls.append(heading);
+              const callback=document.createElement('select');callback.setAttribute('aria-label','Call follow-up status');
+              [['pending','Call pending'],['retry','Call again'],['contacted','Customer contacted'],['closed','Follow-up closed']].forEach(([value,label])=>callback.add(new Option(label,value)));callback.value=followup.callback_status;
+              const esign=document.createElement('select');esign.setAttribute('aria-label','Official e-sign follow-up status');
+              const signOptions=followup.esign_requested?[['pending','E-sign pending'],['arranged','Official e-sign arranged'],['completed_external','Official e-sign completed externally']]:[['not_requested','E-sign not requested']];
+              signOptions.forEach(([value,label])=>esign.add(new Option(label,value)));esign.value=followup.esign_status;esign.disabled=!followup.esign_requested;
+              if(/^[6-9][0-9]{9}$/.test(request.mobile||'')){const call=document.createElement('a');call.className='auth-switch';call.href='tel:+91'+request.mobile;call.textContent='Call customer';controls.append(call)}
+              const note=document.createElement('small');note.textContent='Record e-sign completion only after the official signing process is verified.';
+              const save=document.createElement('button');save.type='button';save.className='auth-switch';save.textContent='Save follow-up';
+              save.onclick=async()=>{save.disabled=true;try{if(esign.value==='completed_external'&&followup.esign_status!=='completed_external'&&!window.confirm('Has the official e-sign been completed and verified externally?'))return;const updated=await backend.updateOwnerServiceFollowup(request.id,callback.value,esign.value);Object.assign(followup,updated);card.dataset.followupPending=String(['pending','retry'].includes(updated.callback_status)||['pending','arranged'].includes(updated.esign_status));card.hidden=followupFilter.getAttribute('aria-pressed')==='true'&&card.dataset.followupPending!=='true';notify('Follow-up saved.')}catch(error){notify(error.message)}finally{save.disabled=false}};
+              controls.append(callback,esign,note,save);card.append(controls);
+            }
+            if(request.location_sharing_consented&&Number.isFinite(Number(request.location_latitude))&&Number.isFinite(Number(request.location_longitude))){const point=document.createElement('p');point.className='owner-request-location';point.textContent='One-time GPS location, shared with consent: '+Number(request.location_latitude).toFixed(6)+', '+Number(request.location_longitude).toFixed(6)+' · accuracy ±'+Math.round(Number(request.location_accuracy_m))+' m';card.append(point)}
             const docs=request.customer_documents||[];
             if(docs.length){
               const fileHeading=document.createElement('p');fileHeading.className='owner-file-heading';fileHeading.textContent='Private customer files ('+docs.length+')';card.append(fileHeading);

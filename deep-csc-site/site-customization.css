@@ -188,3 +188,6 @@ body.application-open::after { background: #123b735e !important; backdrop-filter
   outline: 3px solid #b76300 !important; outline-offset: 2px;
 }
 #application-panel :is(.field-invalid,[aria-invalid="true"]) { border-color: #b42318 !important; }
+
+.owner-request-card[hidden] { display: none !important; }
+.owner-request-card .owner-record-card { display: grid; gap: .6rem; }

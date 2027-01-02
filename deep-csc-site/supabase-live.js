@@ -809,6 +809,21 @@
     return request('/rest/v1/customer_applications?select=id,application_number,service,applicant_name,mobile,contact_email,notes,status,created_at,deleted_at,location_latitude,location_longitude,location_accuracy_m,location_sharing_consented,location_captured_at,customer_documents(id,original_name,object_path,media_type,file_size_bytes,deleted_at)&order=created_at.desc');
   }
 
+  async function listOwnerServiceFollowups() {
+    requireOwnerAal2();
+    return request('/rest/v1/owner_service_followups?select=application_id,callback_status,esign_status,esign_requested,updated_at&order=updated_at.desc');
+  }
+
+  async function updateOwnerServiceFollowup(applicationId, callbackStatus, esignStatus) {
+    requireOwnerAal2();
+    if (!/^[0-9a-f-]{36}$/i.test(String(applicationId)) || !['pending','retry','contacted','closed'].includes(callbackStatus) || !['not_requested','pending','arranged','completed_external'].includes(esignStatus)) throw new Error('Invalid follow-up details.');
+    const rows = await request('/rest/v1/owner_service_followups?application_id=eq.' + encodeURIComponent(applicationId), {
+      method:'PATCH', headers:{Prefer:'return=representation'}, body:{callback_status:callbackStatus, esign_status:esignStatus}
+    });
+    if (!Array.isArray(rows) || rows.length !== 1) throw new Error('Follow-up could not be updated. Refresh and try again.');
+    return rows[0];
+  }
+
   async function listPublicOffers() {
     const now = encodeURIComponent(new Date().toISOString());
     return request('/rest/v1/site_offers?select=id,title,message,button_label,starts_at,ends_at&active=eq.true&starts_at=lte.' + now + '&ends_at=gt.' + now + '&order=starts_at.desc&limit=1', { auth: false });
@@ -1394,6 +1409,8 @@
     removeAuthenticator,
     getAssuranceLevel: () => tokenClaims().aal || 'aal1',
     listOwnerApplications,
+    listOwnerServiceFollowups,
+    updateOwnerServiceFollowup,
     listPublicOffers,
     listOwnerCustomersSince,
     listOwnerCustomerDirectory,
