@@ -153,9 +153,15 @@ Deno.serve(async (request) => {
     });
 
     if (!response.ok) {
-      console.warn("OpenAI response request failed", response.status);
-      const status = response.status === 429 ? 429 : response.status >= 500 ? 502 : 503;
-      return json({ error: "AI reply is temporarily unavailable" }, status, requestOrigin);
+      const failure = await response.json().catch(() => ({}));
+      const code = typeof failure?.error?.code === "string" ? failure.error.code : "";
+      const type = typeof failure?.error?.type === "string" ? failure.error.type : "";
+      const billingCodes = new Set(["credit_balance_exhausted", "insufficient_quota", "organization_spend_limit_exceeded", "project_spend_limit_exceeded", "api_key_spend_limit_exceeded", "organization_usage_limit_exceeded"]);
+      const category = billingCodes.has(code) || type === "insufficient_quota" ? "AI_BILLING_LIMIT"
+        : response.status === 429 ? "AI_RATE_LIMIT" : response.status === 401 || response.status === 403 ? "AI_ACCESS_DENIED" : "AI_PROVIDER_ERROR";
+      console.warn("OpenAI response request failed", response.status, category);
+      const status = category === "AI_RATE_LIMIT" ? 429 : response.status >= 500 ? 502 : 503;
+      return json({ error: "AI reply is temporarily unavailable", code: category }, status, requestOrigin);
     }
 
     const result = await response.json();
