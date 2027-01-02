@@ -139,3 +139,52 @@ html body .csc-chat-widget .csc-chat-panel {
   .csc-chat-widget .csc-chat-privacy { padding: 3px 12px 6px; }
   .csc-chat-widget .csc-chat-header-bot { width: 32px; height: 32px; flex-basis: 32px; }
 }
+
+/* Match the service checklist and every application step to the site palette. */
+body.application-open::after { background: #123b735e !important; backdrop-filter: blur(4px); }
+#application-panel:not([hidden]) {
+  background: #f4f9ff !important; color: #12345d !important;
+  border: 1px solid #a9cce4 !important; scrollbar-color: #83b4d8 #e7f2fc;
+  box-shadow: 0 22px 70px #123b7340 !important;
+}
+#application-panel .application-panel-head {
+  border-bottom: 1px solid #c8dfee; padding-bottom: 14px; margin-bottom: 4px;
+}
+#application-panel :is(h3,h4,h5,b,strong,legend,label,span,summary,output,.eyebrow) { color: #123b73 !important; }
+#application-panel :is(p,small,li,.application-page-hint,.local-file-note) { color: #385570 !important; }
+#application-panel :is(.required-docs,.fee-quote,.payment-stage-note,.local-file-note,.no-upload-needed,.form-consent,.upload-zone,.application-incomplete-note) {
+  background: #e6f3ff !important; border-color: #b6d5ea !important;
+  color: #12345d !important; box-shadow: none !important;
+}
+#application-panel .required-docs #requirement-list li {
+  background: #fff !important; border-color: #c8dfee !important; color: #12345d !important;
+  box-shadow: none !important;
+}
+#application-panel :is(.doc-status,.flow-steps span) {
+  background: #e4f1fc !important; color: #214f78 !important; border-color: #b6d5ea !important;
+}
+#application-panel :is(.doc-status.is-required,.flow-steps span.active) {
+  background: #123b73 !important; color: #fff !important; border-color: #123b73 !important;
+}
+#application-panel :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  background: #fff !important; color: #12345d !important; border-color: #9ec4e4 !important;
+}
+#application-panel :is(input,textarea)::placeholder { color: #536b81 !important; opacity: 1; }
+#application-panel input:is([type=checkbox],[type=radio]) { accent-color: #123b73; }
+#application-panel .upload-zone input[type=file]::file-selector-button {
+  background: #e1f0ff !important; color: #123b73 !important; border-color: #9ec4e4 !important;
+}
+#application-panel a { color: #075a99 !important; text-decoration: underline; text-underline-offset: 2px; }
+#application-panel :is(.button-dark,.send-button) {
+  background: #123b73 !important; color: #fff !important; border-color: #123b73 !important;
+  box-shadow: 0 3px 0 #0b2b55 !important;
+}
+#application-panel :is(.button-dark,.send-button) span { color: #fff !important; }
+#application-panel :is(.button-quiet,.panel-dismiss) {
+  background: #e1f0ff !important; color: #123b73 !important; border: 1px solid #9ec4e4 !important;
+  box-shadow: none !important;
+}
+#application-panel :is(button,input,select,textarea,a):focus-visible {
+  outline: 3px solid #b76300 !important; outline-offset: 2px;
+}
+#application-panel :is(.field-invalid,[aria-invalid="true"]) { border-color: #b42318 !important; }
