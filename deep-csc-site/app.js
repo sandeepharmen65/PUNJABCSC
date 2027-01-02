@@ -248,6 +248,21 @@
     if(name.includes('pan card'))return [['physical','Physical PAN / correction / reprint'],['instant','Instant e-PAN (eligible new PAN only)']];
     return [];
   };
+  // Public guidance only. No customer records or account information is exposed.
+  window.PunjabCSCGuide = Object.freeze({
+    services: () => services.map(([, name, description]) => ({ name, description })),
+    details: (name, variant = '') => {
+      if (!services.some(([, service]) => service === name)) return null;
+      const rules = requirementsFor(name, variant), fee = feeFor(name);
+      return {
+        documents: rules.documents.map(({ name, status }) => ({ name, status })),
+        source: rules.source, sourceLabel: rules.sourceLabel, note: rules.note,
+        variants: requirementVariantOptions(name),
+        fee: fee && ['owner', 'listed', 'estimate'].includes(fee.certainty) ? fee.total : null,
+        feeConfirmed: fee?.certainty === 'owner'
+      };
+    }
+  });
   const tr = {
     en:{corner:'What do you need help with?',docs:'Our services.',apply:'Apply for a service',track:'Track application',complaint:'Register a complaint',verify:'Certificate verification',reapply:'Apply again',download:'Download / print',search:'Search any service: Aadhaar, PAN, voter card…',booking:'Punjab CSC can come to you.',applyButton:'View checklist & apply'},
     pa:{corner:'ਤੁਹਾਨੂੰ ਕਿਸ ਕੰਮ ਵਿੱਚ ਮਦਦ ਚਾਹੀਦੀ ਹੈ?',docs:'ਆਪਣੀ ਸੇਵਾ ਲੱਭੋ।',apply:'ਸੇਵਾ ਲਈ ਅਰਜ਼ੀ',track:'ਅਰਜ਼ੀ ਦੀ ਸਥਿਤੀ',complaint:'ਸ਼ਿਕਾਇਤ ਦਰਜ ਕਰੋ',verify:'ਸਰਟੀਫਿਕੇਟ ਦੀ ਜਾਂਚ',reapply:'ਦੁਬਾਰਾ ਅਰਜ਼ੀ',download:'ਡਾਊਨਲੋਡ / ਪ੍ਰਿੰਟ',search:'ਕੋਈ ਵੀ ਸੇਵਾ ਲੱਭੋ: ਆਧਾਰ, ਪੈਨ, ਵੋਟਰ ਕਾਰਡ…',booking:'Punjab CSC ਤੁਹਾਡੇ ਘਰ ਆ ਸਕਦਾ ਹੈ।',applyButton:'ਚੈਕਲਿਸਟ ਵੇਖੋ ਅਤੇ ਅਰਜ਼ੀ ਦਿਓ'},

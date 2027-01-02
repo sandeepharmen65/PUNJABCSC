@@ -23,7 +23,7 @@
     en: {
       subtitle: 'Website guide · mood to emoji', placeholder: 'Ask a question or share how you feel…', send: 'Send message', clear: 'Clear chat', thinking: 'Thinking…',
       aiError: 'I could not get an AI reply right now. Please try again in a moment.',
-      privacy: 'Your question is sent to OpenAI to generate a reply. This website does not save the chat or send it to WhatsApp. Never share passwords, OTPs, ID numbers, contact details or private documents.',
+      privacy: 'This guide answers on your device. Chat is not sent to OpenAI or WhatsApp and is not saved by this website. Do not enter passwords, OTPs, ID numbers or private documents.',
       greeting: 'Hi! I’m Punjab. I can guide you around this website and turn feeling words into emojis. I cannot see your account or files.',
       emotionQuestion: 'Help me turn a feeling into emojis.',
       emotionHelp: 'Tell me how you feel in a few words, like “I’m happy,” “I feel worried,” or “I’m tired,” and I’ll match it with emojis.',
@@ -52,7 +52,7 @@
     pa: {
       subtitle: 'ਵੈੱਬਸਾਈਟ ਗਾਈਡ · ਭਾਵਨਾ ਤੋਂ emoji', placeholder: 'ਸਵਾਲ ਪੁੱਛੋ ਜਾਂ ਆਪਣਾ ਹਾਲ ਦੱਸੋ…', send: 'ਸੁਨੇਹਾ ਭੇਜੋ', clear: 'ਚੈਟ ਸਾਫ਼ ਕਰੋ', thinking: 'ਜਵਾਬ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ…',
       aiError: 'ਇਸ ਵੇਲੇ AI ਜਵਾਬ ਨਹੀਂ ਮਿਲਿਆ। ਕੁਝ ਦੇਰ ਬਾਅਦ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
-      privacy: 'ਜਵਾਬ ਬਣਾਉਣ ਲਈ ਤੁਹਾਡਾ ਸਵਾਲ OpenAI ਨੂੰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ। ਇਹ ਵੈੱਬਸਾਈਟ ਚੈਟ ਸੇਵ ਜਾਂ WhatsApp ਤੇ ਨਹੀਂ ਭੇਜਦੀ। ਪਾਸਵਰਡ, OTP, ID ਨੰਬਰ, ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਜਾਂ ਨਿੱਜੀ ਦਸਤਾਵੇਜ਼ ਨਾ ਲਿਖੋ।',
+      privacy: 'ਇਹ ਗਾਈਡ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਤੇ ਜਵਾਬ ਦਿੰਦੀ ਹੈ। ਚੈਟ OpenAI ਜਾਂ WhatsApp ਨੂੰ ਨਹੀਂ ਭੇਜੀ ਜਾਂਦੀ ਅਤੇ ਵੈੱਬਸਾਈਟ ਇਸ ਨੂੰ ਸੇਵ ਨਹੀਂ ਕਰਦੀ। ਪਾਸਵਰਡ, OTP ਜਾਂ ਨਿੱਜੀ ਦਸਤਾਵੇਜ਼ ਨਾ ਲਿਖੋ।',
       greeting: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਪੰਜਾਬ ਹਾਂ। ਮੈਂ ਵੈੱਬਸਾਈਟ ਵਰਤਣ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ ਅਤੇ ਤੁਹਾਡੀ ਭਾਵਨਾ ਲਈ emoji ਦੱਸ ਸਕਦਾ ਹਾਂ। ਮੈਨੂੰ ਤੁਹਾਡਾ ਖਾਤਾ ਜਾਂ ਫਾਈਲਾਂ ਨਹੀਂ ਦਿਖਦੀਆਂ।',
       emotionQuestion: 'ਮੇਰੀ ਭਾਵਨਾ ਲਈ emoji ਦੱਸੋ।',
       emotionHelp: 'ਕੁਝ ਸ਼ਬਦਾਂ ਵਿੱਚ ਦੱਸੋ ਕਿ ਕਿਵੇਂ ਮਹਿਸੂਸ ਕਰਦੇ ਹੋ—ਜਿਵੇਂ “ਮੈਂ ਖੁਸ਼ ਹਾਂ”, “ਮਨ ਉਦਾਸ ਹੈ” ਜਾਂ “ਮੈਂ ਥੱਕਿਆ ਹਾਂ”; ਮੈਂ ਉਸ ਲਈ emoji ਦੱਸਾਂਗਾ।',
@@ -81,7 +81,7 @@
     hi: {
       subtitle: 'वेबसाइट गाइड · भावना से emoji', placeholder: 'सवाल पूछें या अपना हाल बताएं…', send: 'संदेश भेजें', clear: 'चैट साफ़ करें', thinking: 'जवाब तैयार हो रहा है…',
       aiError: 'अभी AI से जवाब नहीं मिल पाया। कृपया थोड़ी देर बाद फिर कोशिश करें।',
-      privacy: 'जवाब बनाने के लिए आपका सवाल OpenAI को भेजा जाता है। यह वेबसाइट चैट सेव या WhatsApp पर नहीं भेजती। पासवर्ड, OTP, ID नंबर, संपर्क विवरण या निजी दस्तावेज़ न लिखें।',
+      privacy: 'यह गाइड आपके डिवाइस पर जवाब देती है। चैट OpenAI या WhatsApp को नहीं भेजी जाती और वेबसाइट इसे सेव नहीं करती। पासवर्ड, OTP या निजी दस्तावेज़ न लिखें।',
       greeting: 'नमस्ते! मैं पंजाब हूँ। मैं वेबसाइट इस्तेमाल करने में मदद कर सकता हूँ और आपके महसूस किए भाव को emoji में बता सकता हूँ। मुझे आपका खाता या फ़ाइलें नहीं दिखतीं।',
       emotionQuestion: 'मेरी भावना के लिए emoji बताओ।',
       emotionHelp: 'कुछ शब्दों में बताएं कि आप कैसा महसूस कर रहे हैं—जैसे “मैं खुश हूँ”, “मैं परेशान हूँ” या “मैं थका हूँ”; मैं उससे मेल खाते emoji बताऊँगा।',
@@ -109,6 +109,29 @@
     }
   };
 
+  copy.ro = {
+    ...copy.en,
+    greeting: 'Sat sri akal! Main Punjab haan. Main services, documents, fees te booking bare guide kar sakda haan.',
+    sensitive: 'Aadhaar/PAN number, password, OTP jaan private document details chat vich na likho.',
+    service: 'Our Services vich service chuno te ohdi checklist kholo. Final requirements portal te confirm karo.',
+    fees: 'Service da total website te check karo. Final fee kam shuru hon ton pehlan confirm hovegi.',
+    home: 'Doorstep service Sangrur area, Budhlada te Moonak layi hai. Booking form vich poora address deo. Punjab CSC address te time manually confirm karega.',
+    account: 'Login / Register ton sign in karo. My account vich profile, requests te documents manage karo.',
+    password: 'Sign in page te Forgot password chuno. Reset link verified recovery email te aavega.',
+    news: 'Punjab News vich jobs, scholarships te schemes de official links vekho. Last date official portal ton check karo.',
+    privacyAnswer: 'Chat guide tuhade device te chaldi hai. Private forms te files website account vich rehnde ne.',
+    contact: 'General query layi Customer Care section vich call, WhatsApp jaan email de options ne.',
+    fallback: 'Service da naam likho, jivein Income Certificate, PAN Card jaan Pension. Main checklist te fee di guidance de sakda haan.',
+    emotionHelp: 'Apna mood daso, jivein khush, udaas jaan thakk gaya.',
+    emotions: {love:'Pyaar ❤️🥰',anxious:'Chinta 😟🫶',angry:'Gussa 😤',sad:'Udaasi 😔💙',tired:'Thakaan 😴',happy:'Khushi 😊✨'},
+    actions: {documents:'Services vekho',home:'Home visit request',account:'My account kholo',news:'Punjab News kholo'}
+  };
+  const guideCopy = {
+    en: {choose:'Choose the service or application type.',docs:'Preparation checklist',fee:'Total fee',estimate:'Listed estimate',confirm:'Confirm the current total with Punjab CSC before work starts.',open:'Open service checklist',source:'Official source',more:'What would you like to check?',noMatch:'I could not identify that service. Please write its name, for example PAN Card or Income Certificate.'},
+    pa: {choose:'ਸੇਵਾ ਜਾਂ ਅਰਜ਼ੀ ਦੀ ਕਿਸਮ ਚੁਣੋ।',docs:'ਤਿਆਰੀ ਦੀ ਚੈੱਕਲਿਸਟ',fee:'ਕੁੱਲ ਫੀਸ',estimate:'ਦਰਜ ਅੰਦਾਜ਼ਾ',confirm:'ਕੰਮ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਮੌਜੂਦਾ ਕੁੱਲ ਫੀਸ ਪੱਕੀ ਕਰੋ।',open:'ਸੇਵਾ ਚੈੱਕਲਿਸਟ ਖੋਲ੍ਹੋ',source:'ਸਰਕਾਰੀ ਸਰੋਤ',more:'ਤੁਸੀਂ ਕੀ ਵੇਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?',noMatch:'ਸੇਵਾ ਦਾ ਨਾਮ ਪਛਾਣਿਆ ਨਹੀਂ ਗਿਆ। ਜਿਵੇਂ PAN Card ਜਾਂ Income Certificate ਲਿਖੋ।'},
+    hi: {choose:'सेवा या आवेदन का प्रकार चुनें।',docs:'तैयारी की चेकलिस्ट',fee:'कुल शुल्क',estimate:'दर्ज अनुमान',confirm:'काम शुरू होने से पहले मौजूदा कुल शुल्क पक्का करें।',open:'सेवा चेकलिस्ट खोलें',source:'सरकारी स्रोत',more:'आप क्या देखना चाहते हैं?',noMatch:'सेवा का नाम पहचान में नहीं आया। जैसे PAN Card या Income Certificate लिखें।'},
+    ro: {choose:'Service jaan application di kisam chuno.',docs:'Documents di checklist',fee:'Total fee',estimate:'List vich andaza',confirm:'Kam shuru hon ton pehlan current total confirm karo.',open:'Service checklist kholo',source:'Official source',more:'Tusi ki check karna chaunde ho?',noMatch:'Service da naam samajh nahi aaya. PAN Card jaan Income Certificate varga naam likho.'}
+  };
   const botMoodImages = {
     greeting: '/assets/punjab-bot-wave.webp',
     neutral: '/assets/punjab-bot-neutral.webp',
@@ -127,7 +150,8 @@
     });
   };
   let greeted = false;
-  const currentCopy = () => copy[language?.value] || copy.en;
+  let replyLanguage = null;
+  const currentCopy = () => copy[replyLanguage || language?.value] || copy.en;
   const addMessage = (text, role, action) => {
     const row = document.createElement('article');
     row.className = `csc-chat-message ${role === 'user' ? 'is-user' : 'is-bot'}`;
@@ -144,7 +168,7 @@
         launch.setAttribute('aria-expanded', 'false');
         if (action === 'account') document.querySelector('#account-open')?.click();
 
-        else document.querySelector(action === 'documents' ? '#documents' : action === 'home' ? '#booking' : '#opportunities')?.scrollIntoView({ behavior: 'smooth' });
+        else document.querySelector(action === 'documents' ? '#our-services' : action === 'home' ? '#booking' : '#opportunities')?.scrollIntoView({ behavior: 'smooth' });
       });
       row.append(button);
     }
@@ -205,71 +229,133 @@
     if (action === 'home' || action === 'account') return 'briefcase';
     return 'neutral';
   };
-  let requestInFlight = false;
-  let replySequence = 0;
-  const getAssistantReply = async (question) => {
-    const projectUrl = window.DEEP_CSC_SUPABASE_URL || '';
-    const publishableKey = window.DEEP_CSC_SUPABASE_PUBLISHABLE_KEY || '';
-    if (!projectUrl || !publishableKey) throw new Error('Assistant service is not configured.');
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 25000);
-    try {
-      const response = await fetch(`${projectUrl.replace(/\/$/, '')}/functions/v1/csc-chat-assistant`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: publishableKey,
-          Authorization: `Bearer ${publishableKey}`
-        },
-        body: JSON.stringify({ message: question, language: language?.value || 'en' }),
-        signal: controller.signal,
-        cache: 'no-store'
-      });
-      let payload = {};
-      try { payload = await response.json(); } catch { /* use a generic error below */ }
-      if (!response.ok || typeof payload.reply !== 'string' || !payload.reply.trim()) throw new Error('Assistant service did not return a reply.');
-      return payload.reply.trim().slice(0, 1800);
-    } finally {
-      window.clearTimeout(timeout);
-    }
+  const aliases = {
+    aadhar:'aadhaar', adhar:'aadhaar', 'ਆਧਾਰ':'aadhaar', 'ਅਧਾਰ':'aadhaar', 'आधार':'aadhaar',
+    'ਪੈਨ':'pan', 'पैन':'pan', 'ਪਾਸਪੋਰਟ':'passport', 'पासपोर्ट':'passport',
+    janam:'birth', janm:'birth', 'ਜਨਮ':'birth', 'जन्म':'birth',
+    maut:'death', 'ਮੌਤ':'death', 'मौत':'death', jaat:'caste', jati:'caste', 'ਜਾਤ':'caste', 'ਜਾਤੀ':'caste', 'जाति':'caste',
+    aamdani:'income', kamai:'income', 'ਆਮਦਨ':'income', 'आय':'income', 'ਆਮਦਨੀ':'income', 'आमदनी':'income',
+    'ਵੋਟਰ':'voter', 'वोटर':'voter', 'ਪੈਨਸ਼ਨ':'pension', 'पेंशन':'pension',
+    'ਰਾਸ਼ਨ':'ration', 'ਰਾਸ਼ਨ':'ration', 'राशन':'ration', 'ਸਕਾਲਰਸ਼ਿਪ':'scholarship', 'छात्रवृत्ति':'scholarship',
+    license:'licence', driving:'driving', domicile:'resident',
+    documents:'docs', document:'docs', paperwork:'docs', kagaz:'docs', kagaj:'docs', kaggaz:'docs', dastavez:'docs',
+    'ਕਾਗਜ਼':'docs', 'ਕਾਗਜ਼':'docs', 'ਦਸਤਾਵੇਜ਼':'docs', 'ਦਸਤਾਵੇਜ਼ਾਂ':'docs', 'दस्तावेज':'docs', 'कागज़':'docs',
+    fees:'fee', charges:'fee', price:'fee', cost:'fee', paise:'fee', paisa:'fee', 'ਫੀਸ':'fee', 'शुल्क':'fee', 'पैसे':'fee'
   };
-  const replyTo = async (question) => {
+  const words = value => String(value || '').normalize('NFKC').toLocaleLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu)?.map(word => aliases[word] || word) || [];
+  const ignored = new Set('a an the is are for to of my me do i how what which please need want get find show tell about and or in on can will be it this that service services certificate certificates card cards form forms application apply docs fee fees checklist required requirements update correction number much many total help online new ka ki ke koi kiya kitne kitni kitna kinne kinni kinna kede kehde kehra kehri kivein kiven kitho kithe chahida chahide chahidae lagde lagdi lagda layi lai da di de nu vich te hai hain kya kaise kitne ke liye ' .trim().split(/\s+/));
+  const meaningful = value => [...new Set(words(value).filter(word => !ignored.has(word)))];
+  const guideLanguage = question => {
+    if (/[\u0A00-\u0A7F]/.test(question)) return 'pa';
+    if (/[\u0900-\u097F]/.test(question)) return 'hi';
+    if (/\b(kiven|kivein|kithe|kitho|kinne|kinni|kinna|kehde|kede|chahide|chahida|lagdi|lagde|layi|vich|bnauna|banwana|daso|dasdo)\b/i.test(question)) return 'ro';
+    return language?.value || 'en';
+  };
+  const guideIntent = question => {
+    const tokens = words(question);
+    if (tokens.includes('fee') || /\b(how much|kinne paise|kinni fee|kitna|kitni|kitne|kharcha)\b|ਕਿੰਨੀ|ਕਿੰਨੇ|ਕੀਮਤ|ਪੈਸੇ|कितना|कितनी|कीमत/i.test(question)) return 'fee';
+    if (tokens.includes('docs') || /\b(checklist|required|requirements|proof|papers|documents|document)\b|ਲੋੜੀਂਦੇ|ਚੈੱਕਲਿਸਟ|ज़रूरी|चेकलिस्ट/i.test(question)) return 'docs';
+    return 'overview';
+  };
+  const findServices = question => {
+    const catalog = window.PunjabCSCGuide?.services() || [];
+    const query = meaningful(question);
+    if (!query.length) return [];
+    return catalog.map(item => {
+      const name = meaningful(item.name);
+      const overlap = name.filter(word => query.includes(word)).length;
+      const score = overlap ? overlap * 10 + (name.every(word => query.includes(word)) ? 4 : 0) - name.length * 0.2 : 0;
+      return { ...item, score };
+    }).filter(item => item.score > 0).sort((a,b) => b.score - a.score || a.name.localeCompare(b.name));
+  };
+  const choices = (bubble, items) => {
+    const row = bubble.parentElement;
+    const group = document.createElement('div');
+    group.className = 'csc-chat-choices';
+    items.forEach(({ label, run, href }) => {
+      const node = document.createElement(href ? 'a' : 'button');
+      node.className = 'csc-chat-action';
+      node.textContent = label;
+      if (href) {
+        node.href = href;
+        node.target = '_blank';
+        node.rel = 'noopener noreferrer';
+      } else {
+        node.type = 'button';
+        node.addEventListener('click', run);
+      }
+      group.append(node);
+    });
+    row.append(group);
+    messages.scrollTop = messages.scrollHeight;
+  };
+  let lastService = '';
+  const openService = name => {
+    panel.hidden = true;
+    launch.setAttribute('aria-expanded', 'false');
+    window.dispatchEvent(new CustomEvent('punjab-open-service', { detail: name }));
+  };
+  const showService = (name, intent = 'overview', variant = '') => {
+    const guide = window.PunjabCSCGuide;
+    const details = guide?.details(name, variant);
+    if (!details) return;
+    lastService = name;
+    const labels = guideCopy[replyLanguage || 'en'] || guideCopy.en;
+    if (intent === 'docs' && details.variants.length > 1 && !variant) {
+      const bubble = addMessage(name + '\n' + labels.choose, 'bot');
+      choices(bubble, details.variants.map(([value, label]) => ({ label, run: () => showService(name, 'docs', value) })));
+      return;
+    }
+    if (intent === 'docs') {
+      const docs = details.documents.map(doc => '• ' + doc.name + ' (' + doc.status + ')').join('\n');
+      const bubble = addMessage(name + '\n' + labels.docs + '\n' + docs + (details.note ? '\n' + details.note : ''), 'bot');
+      const links = [{ label: labels.open, run: () => openService(name) }];
+      if (/^https:\/\//i.test(details.source || '')) links.push({ label: labels.source, href: details.source });
+      choices(bubble, links);
+      return;
+    }
+    if (intent === 'fee') {
+      const amount = typeof details.fee === 'string' && /₹\s*\d/.test(details.fee) ? details.fee : '';
+      const bubble = addMessage(name + '\n' + (amount ? (details.feeConfirmed ? labels.fee : labels.estimate) + ': ' + amount + '\n' : '') + labels.confirm, 'bot');
+      choices(bubble, [{ label: labels.open, run: () => openService(name) }]);
+      return;
+    }
+    const item = guide.services().find(service => service.name === name);
+    const bubble = addMessage(name + '\n' + (item?.description || '') + '\n' + labels.more, 'bot');
+    choices(bubble, [
+      { label: labels.docs, run: () => showService(name, 'docs') },
+      { label: currentCopy().quick[2][0], run: () => showService(name, 'fee') },
+      { label: labels.open, run: () => openService(name) }
+    ]);
+  };
+  const replyTo = question => {
+    replyLanguage = guideLanguage(question);
     if (isSensitive(question)) {
       addMessage(currentCopy().sensitive, 'bot');
       return;
     }
-    if (requestInFlight) return;
     addMessage(question, 'user');
-    const suggested = answer(question);
-    const finalMood = responseMood(question, suggested.action);
-    requestInFlight = true;
-    const thisReply = ++replySequence;
-    const send = document.querySelector('#csc-chat-send');
-    send.disabled = true;
-    form.setAttribute('aria-busy', 'true');
-    const pending = addMessage(currentCopy().thinking, 'bot');
-    pending.setAttribute('aria-busy', 'true');
-    setBotMood('waiting');
-    try {
-      const reply = await getAssistantReply(question);
-      if (thisReply !== replySequence) return;
-      pending.closest('.csc-chat-message')?.remove();
-      setBotMood(finalMood);
-      addMessage(reply, 'bot', suggested.action);
-    } catch {
-      if (thisReply === replySequence) {
-        pending.closest('.csc-chat-message')?.remove();
-        setBotMood('neutral');
-        addMessage(currentCopy().aiError, 'bot');
-        addMessage(suggested.text, 'bot', suggested.action);
-      }
-    } finally {
-      if (thisReply === replySequence) {
-        requestInFlight = false;
-        send.disabled = false;
-        form.removeAttribute('aria-busy');
-      }
+    const intent = guideIntent(question);
+    const matches = findServices(question);
+    const labels = guideCopy[replyLanguage] || guideCopy.en;
+    if (matches.length) {
+      const best = matches[0];
+      const close = matches.filter(item => best.score - item.score < 3).slice(0, 5);
+      setBotMood(responseMood(question, 'documents'));
+      if (close.length > 1) {
+        const bubble = addMessage(labels.choose, 'bot');
+        choices(bubble, close.map(item => ({ label: item.name, run: () => showService(item.name, intent) })));
+      } else showService(best.name, intent);
+      return;
     }
+    if (lastService && intent !== 'overview') {
+      setBotMood('tablet');
+      showService(lastService, intent);
+      return;
+    }
+    const suggested = answer(question);
+    setBotMood(responseMood(question, suggested.action));
+    addMessage(suggested.text, 'bot', suggested.action);
   };
   const renderQuick = () => {
     quick.replaceChildren();
@@ -292,6 +378,7 @@
     });
   };
   const renderLanguage = () => {
+    replyLanguage = null;
     const content = currentCopy();
     document.querySelector('#csc-chat-subtitle').textContent = content.subtitle;
     document.querySelector('#csc-chat-privacy').textContent = content.privacy;
@@ -317,10 +404,8 @@
   });
   document.querySelector('#csc-chat-close').addEventListener('click', close);
   document.querySelector('#csc-chat-clear').addEventListener('click', () => {
-    replySequence += 1;
-    requestInFlight = false;
-    document.querySelector('#csc-chat-send').disabled = false;
-    form.removeAttribute('aria-busy');
+    lastService = '';
+    replyLanguage = null;
     messages.replaceChildren();
     greet();
   });

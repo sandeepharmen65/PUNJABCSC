@@ -87,3 +87,7 @@ body[data-site-layout="single-column"] :is(.quick-service-grid,.opportunity-grid
 .csc-chat-header-bot { display: block; width: 44px; height: 44px; flex: 0 0 44px; object-fit: contain; background: transparent; }
 @media (max-width: 680px) { .csc-chat-widget .csc-chat-launch { width: 72px !important; height: 72px !important; } }
 @media (prefers-reduced-motion: reduce) { .csc-chat-widget .csc-chat-launch-bot { animation: none; } }
+.csc-chat-message p { white-space: pre-line; }
+.csc-chat-choices { display: flex; flex-wrap: wrap; gap: .4rem; }
+.csc-chat-choices a { text-decoration: none; }
+.csc-chat-choices .csc-chat-action:focus-visible { outline: 2px solid #075985; outline-offset: 2px; }
