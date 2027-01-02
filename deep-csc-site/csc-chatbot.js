@@ -261,6 +261,7 @@
         pending.closest('.csc-chat-message')?.remove();
         setBotMood('neutral');
         addMessage(currentCopy().aiError, 'bot');
+        addMessage(suggested.text, 'bot', suggested.action);
       }
     } finally {
       if (thisReply === replySequence) {
