@@ -9,6 +9,20 @@
   if (!launch || !panel || !messages || !quick || !form || !input) return;
   const cookieBanner = document.querySelector('#cookie-banner');
   const widget = launch.closest('.csc-chat-widget');
+  const siteHeader = document.querySelector('.topbar');
+  let layoutFrame = 0;
+  const updatePanelBounds = () => {
+    layoutFrame = 0;
+    if (!widget || panel.hidden) return;
+    const headerBottom = Math.max(0, siteHeader?.getBoundingClientRect().bottom || 0);
+    widget.style.setProperty('--csc-chat-top', Math.ceil(headerBottom + 10) + 'px');
+  };
+  const schedulePanelBounds = () => {
+    if (!panel.hidden && !layoutFrame) layoutFrame = window.requestAnimationFrame(updatePanelBounds);
+  };
+  window.addEventListener('resize', schedulePanelBounds, { passive: true });
+  window.addEventListener('scroll', schedulePanelBounds, { passive: true });
+  if (siteHeader && 'ResizeObserver' in window) new ResizeObserver(schedulePanelBounds).observe(siteHeader);
   const updateCookieOffset = () => {
     const height = cookieBanner && !cookieBanner.hidden ? Math.ceil(cookieBanner.getBoundingClientRect().height) : 0;
     widget?.style.setProperty('--csc-cookie-height', `${height}px`);
@@ -430,6 +444,7 @@
   launch.addEventListener('click', () => {
     panel.hidden = !panel.hidden;
     launch.setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden) updatePanelBounds();
     if (!greeted && !panel.hidden) {
       greet();
       greeted = true;
