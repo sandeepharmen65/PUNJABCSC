@@ -151,7 +151,17 @@
   };
   let greeted = false;
   let replyLanguage = null;
-  const currentCopy = () => copy[replyLanguage || language?.value] || copy.en;
+  const chatLanguageToggle = document.querySelector('#csc-chat-language-toggle');
+  const chatLanguageOptions = document.querySelector('#csc-chat-language-options');
+  const chatLanguageButtons = Array.from(document.querySelectorAll('[data-chat-language]'));
+  const chatLanguageNames = { en: 'English', pa: 'ਪੰਜਾਬੀ', hi: 'हिन्दी' };
+  const chatLanguageLabels = { en: 'Language', pa: 'ਭਾਸ਼ਾ', hi: 'भाषा' };
+  let chatLanguage = null;
+  try {
+    const saved = sessionStorage.getItem('punjab-chat-language');
+    if (Object.hasOwn(chatLanguageNames, saved)) chatLanguage = saved;
+  } catch {}
+  const currentCopy = () => copy[replyLanguage || chatLanguage || language?.value] || copy.en;
   const addMessage = (text, role, action) => {
     const row = document.createElement('article');
     row.className = `csc-chat-message ${role === 'user' ? 'is-user' : 'is-bot'}`;
@@ -246,6 +256,7 @@
   const ignored = new Set('a an the is are for to of my me do i how what which please need want get find show tell about and or in on can will be it this that service services certificate certificates card cards form forms application apply docs fee fees checklist required requirements update correction number much many total help online new ka ki ke koi kiya kitne kitni kitna kinne kinni kinna kede kehde kehra kehri kivein kiven kitho kithe chahida chahide chahidae lagde lagdi lagda layi lai da di de nu vich te hai hain kya kaise kitne ke liye ' .trim().split(/\s+/));
   const meaningful = value => [...new Set(words(value).filter(word => !ignored.has(word)))];
   const guideLanguage = question => {
+    if (chatLanguage) return chatLanguage;
     if (/[\u0A00-\u0A7F]/.test(question)) return 'pa';
     if (/[\u0900-\u097F]/.test(question)) return 'hi';
     if (/\b(kiven|kivein|kithe|kitho|kinne|kinni|kinna|kehde|kede|chahide|chahida|lagdi|lagde|layi|vich|bnauna|banwana|daso|dasdo)\b/i.test(question)) return 'ro';
@@ -380,6 +391,9 @@
   const renderLanguage = () => {
     replyLanguage = null;
     const content = currentCopy();
+    const selected = chatLanguage || language?.value || 'en';
+    if (chatLanguageToggle) chatLanguageToggle.textContent = '🌐 ' + chatLanguageLabels[selected] + ' · ' + chatLanguageNames[selected] + ' ▾';
+    chatLanguageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chatLanguage === selected)));
     document.querySelector('#csc-chat-subtitle').textContent = content.subtitle;
     document.querySelector('#csc-chat-privacy').textContent = content.privacy;
     input.placeholder = content.placeholder;
@@ -387,6 +401,26 @@
     document.querySelector('#csc-chat-clear').setAttribute('aria-label', content.clear);
     renderQuick();
   };
+  const closeLanguageOptions = () => {
+    if (chatLanguageOptions) chatLanguageOptions.hidden = true;
+    chatLanguageToggle?.setAttribute('aria-expanded', 'false');
+  };
+  chatLanguageToggle?.addEventListener('click', () => {
+    chatLanguageOptions.hidden = !chatLanguageOptions.hidden;
+    chatLanguageToggle.setAttribute('aria-expanded', String(!chatLanguageOptions.hidden));
+  });
+  chatLanguageButtons.forEach(button => button.addEventListener('click', () => {
+    chatLanguage = button.dataset.chatLanguage;
+    try { sessionStorage.setItem('punjab-chat-language', chatLanguage); } catch {}
+    closeLanguageOptions();
+    renderLanguage();
+    const confirmation = { en: 'I will reply in English.', pa: 'ਹੁਣ ਮੈਂ ਪੰਜਾਬੀ ਵਿੱਚ ਜਵਾਬ ਦੇਵਾਂਗਾ।', hi: 'अब मैं हिन्दी में जवाब दूँगा।' };
+    if (greeted) addMessage(confirmation[chatLanguage], 'bot');
+    chatLanguageToggle?.focus();
+  }));
+  panel.addEventListener('click', event => {
+    if (!event.target.closest('.csc-chat-language')) closeLanguageOptions();
+  });
   const close = () => {
     panel.hidden = true;
     launch.setAttribute('aria-expanded', 'false');
@@ -410,6 +444,12 @@
     greet();
   });
   panel.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && chatLanguageOptions && !chatLanguageOptions.hidden) {
+      event.stopPropagation();
+      closeLanguageOptions();
+      chatLanguageToggle?.focus();
+      return;
+    }
     if (event.key === 'Escape') close();
   });
   form.addEventListener('submit', (event) => {
