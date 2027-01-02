@@ -413,6 +413,10 @@
     const email = String(input.email || '').trim();
     const notes = String(input.notes || '').trim();
     const location = input.location || null;
+    const intake = input.intake || null;
+    if (intake && (!Number.isInteger(intake.age) || intake.age < 0 || intake.age > 120 || typeof intake.esignConsent !== 'boolean')) {
+      throw new Error('Enter a valid age and e-sign consent choice.');
+    }
     if (!applicantName || applicantName.length > 100) throw new Error('Enter a name up to 100 characters.');
     if (!/^[6-9][0-9]{9}$/.test(mobile)) throw new Error('Enter a valid 10-digit Indian mobile number.');
     if (!service || service.length > 160) throw new Error('Choose a service up to 160 characters.');
@@ -439,6 +443,7 @@
         mobile,
         contact_email: input.useAccountEmail === false ? email : (email || account.email || ''),
         notes,
+        ...(intake ? { intake_version: 1, applicant_age: intake.age, esign_consent: intake.esignConsent } : {}),
         ...(location ? {
           location_latitude: Number(location.latitude),
           location_longitude: Number(location.longitude),

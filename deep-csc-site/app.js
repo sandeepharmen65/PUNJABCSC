@@ -318,17 +318,50 @@ async function loadOffers(){const target=document.querySelector('#active-offer')
       if(service) apply(service[1],service[2]);
       else notify('Service not found. Please choose another service.');
     });
+    // Additional CSC preparation items remain optional unless the service needs them.
+    // Official requirements are preserved and never inferred from a generic list.
+    function intakeRequirements(name, variant = '') {
+      const rules=requirementsFor(name,variant);
+      const documents=rules.documents.map(doc=>({...doc}));
+      const add=(title,match,required=false,extra={})=>{
+        if(documents.some(doc=>match.test(doc.name)))return;
+        documents.push({...reqDoc(title,required?'Mandatory':'Optional · CSC preparation',true,{fileRequired:required}),...extra});
+      };
+      add('Aadhaar copy, if you choose to provide it',/aadhaar|aadhar/i);
+      add('Applicant signature image, if needed',/signature/i);
+      add('Applicant photo, if needed',/photo|photograph/i);
+      add('Applicant PAN copy, if applicable',/\bpan\b/i);
+      add('Residence certificate, if applicable',/residence certificate|resident certificate|domicile certificate/i);
+      if(!/income certificate/i.test(name))add('Income certificate, if applicable',/income certificate/i);
+      const educationRequired=/\b(jobs?|recruitment|posts?|scholarships?|student|admission)\b/i.test(name);
+      const tenth=documents.find(doc=>/10th|class (?:x|10)\b|matriculation/i.test(doc.name));
+      if(tenth&&educationRequired){tenth.status='Mandatory';tenth.upload=true;tenth.fileRequired=true}
+      else add('10th class certificate',/10th|class (?:x|10)\b|matriculation/i,educationRequired);
+      if(/voter/i.test(name)){
+        add('Mother’s voter card, with her permission',/mother.*voter/i,false,{parentConsent:'mother'});
+        add('Father’s voter card, with his permission',/father.*voter/i,false,{parentConsent:'father'});
+        add('Applicant bank passbook copy, only if specifically needed',/bank.*passbook|bank.*copy/i);
+      }
+      return {...rules,documents};
+    }
+    function ageGuidance(name,variant,age){
+      if(!Number.isInteger(age)||age<0||age>120)return 'Enter your age to check the applicable eligibility guidance.';
+      if(/voter/i.test(name)&&(!variant||variant==='new'))return age>=18?'Check citizenship and the relevant qualifying date on the ECI portal.':'New voter registration uses qualifying dates at age 18. Advance applications may be possible. Punjab CSC will check the relevant date.';
+      if(/driving|\bDL\b/i.test(name))return age>=18?'For ordinary non-transport driving licences the usual minimum age is 18. Punjab CSC will verify the vehicle category and current rules.':'A non-transport licence generally requires age 18. Limited learner categories may allow age 16 with guardian consent. Punjab CSC will verify the category.';
+      if(/pan card/i.test(name)&&variant==='instant')return age>=18?'Instant e-PAN requires an eligible adult who has never been allotted a PAN. Check the official portal.':'Instant e-PAN is unavailable to minors. Punjab CSC can check the regular minor PAN route.';
+      return 'Age eligibility depends on the selected service and current official notice. Punjab CSC will verify it before applying.';
+    }
     function apply(name,description){
       const openTrigger=document.activeElement;
-      const variantOptions=requirementVariantOptions(name);let selectedVariant=variantOptions[0]?.[0]||'';let requirements=requirementsFor(name,selectedVariant);const currentVariantLabel=()=>variantOptions.find(([value])=>value===selectedVariant)?.[1]||'Not applicable';
-      const isJobApplication=/\b(job|recruitment|post)\b/i.test(name);
+      const variantOptions=requirementVariantOptions(name);let selectedVariant=variantOptions[0]?.[0]||'';let requirements=intakeRequirements(name,selectedVariant);const currentVariantLabel=()=>variantOptions.find(([value])=>value===selectedVariant)?.[1]||'Not applicable';
+      const isJobApplication=/\b(jobs?|recruitment|posts?)\b/i.test(name);
       const jobCopy={
         en:{uploadLabel:'Job / post notice, advertisement or form',detailsHeading:'Job / post details',title:'Job / post application details',note:'Write at least 150 words. Include the post, department, advertisement number, deadline and the help you need.',placeholder:'Describe the job or post you want to apply for. Add the exact post name, department, advertisement number, deadline, qualifications and any instructions (150 words minimum).',words:'words',error:(count)=>`Write at least 150 words before review. Current count: ${count}.`},
         pa:{uploadLabel:'ਨੌਕਰੀ / ਪੋਸਟ ਦਾ ਨੋਟਿਸ, ਇਸ਼ਤਿਹਾਰ ਜਾਂ ਫਾਰਮ',detailsHeading:'ਨੌਕਰੀ / ਪੋਸਟ ਦਾ ਵੇਰਵਾ',title:'ਨੌਕਰੀ / ਪੋਸਟ ਅਰਜ਼ੀ ਦਾ ਵੇਰਵਾ',note:'ਘੱਟੋ-ਘੱਟ 150 ਸ਼ਬਦ ਲਿਖੋ। ਪੋਸਟ, ਵਿਭਾਗ, ਇਸ਼ਤਿਹਾਰ ਨੰਬਰ, ਆਖ਼ਰੀ ਮਿਤੀ ਅਤੇ ਤੁਹਾਨੂੰ ਕਿਹੜੀ ਮਦਦ ਚਾਹੀਦੀ ਹੈ—ਇਹ ਦੱਸੋ।',placeholder:'ਜਿਸ ਨੌਕਰੀ ਜਾਂ ਪੋਸਟ ਲਈ ਅਰਜ਼ੀ ਦੇਣੀ ਹੈ, ਉਸਦਾ ਪੂਰਾ ਨਾਮ, ਵਿਭਾਗ, ਇਸ਼ਤਿਹਾਰ ਨੰਬਰ, ਆਖ਼ਰੀ ਮਿਤੀ, ਯੋਗਤਾ ਅਤੇ ਹਦਾਇਤਾਂ ਲਿਖੋ (ਘੱਟੋ-ਘੱਟ 150 ਸ਼ਬਦ)।',words:'ਸ਼ਬਦ',error:(count)=>`ਜਾਂਚ ਤੋਂ ਪਹਿਲਾਂ ਘੱਟੋ-ਘੱਟ 150 ਸ਼ਬਦ ਲਿਖੋ। ਹੁਣ ${count} ਸ਼ਬਦ ਹਨ।`},
         hi:{uploadLabel:'नौकरी / पोस्ट का नोटिस, विज्ञापन या फॉर्म',detailsHeading:'नौकरी / पोस्ट का विवरण',title:'नौकरी / पोस्ट आवेदन का विवरण',note:'कम से कम 150 शब्द लिखें। पोस्ट, विभाग, विज्ञापन संख्या, अंतिम तारीख और आपको किस मदद की ज़रूरत है, यह बताएं।',placeholder:'जिस नौकरी या पोस्ट के लिए आवेदन करना है उसका नाम, विभाग, विज्ञापन संख्या, अंतिम तारीख, योग्यता और निर्देश लिखें (कम से कम 150 शब्द)।',words:'शब्द',error:(count)=>`जाँच से पहले कम से कम 150 शब्द लिखें। अभी ${count} शब्द हैं।`}
       }[currentLanguage];
       const requirementCopy={
-        en:{caseLabel:'Application type',checklist:'Government document checklist',uploadTitle:'Upload each document',required:'Mandatory',conditional:'If applicable',verified:'Official service checklist',confirm:'Official source; exact case needs confirmation',noUpload:'No document file upload is listed for this step. Bring the details / original documents to Punjab CSC and follow the official portal verification.',fileHint:'Upload a clear scan from the original.',optionalHint:'Upload only if this applies to your case.',formats:'JPG, PNG or PDF',limit:'up to 10 MB'},
+        en:{caseLabel:'Application type',checklist:'Service and CSC preparation checklist',uploadTitle:'Document uploads',required:'Mandatory',conditional:'If applicable',verified:'Official service checklist',confirm:'Official source; exact case needs confirmation',noUpload:'No document file upload is listed for this step. Bring the details / original documents to Punjab CSC and follow the official portal verification.',fileHint:'Upload a clear scan from the original.',optionalHint:'Upload only if this applies to your case.',formats:'JPG, PNG or PDF',limit:'up to 10 MB'},
         pa:{caseLabel:'ਅਰਜ਼ੀ ਦੀ ਕਿਸਮ',checklist:'ਸਰਕਾਰੀ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸੂਚੀ',uploadTitle:'ਹਰ ਦਸਤਾਵੇਜ਼ ਅੱਪਲੋਡ ਕਰੋ',required:'ਲਾਜ਼ਮੀ',conditional:'ਜੇ ਲਾਗੂ ਹੋਵੇ',verified:'ਸਰਕਾਰੀ ਸੇਵਾ ਦੀ ਸੂਚੀ',confirm:'ਸਰਕਾਰੀ ਸਰੋਤ — ਕੇਸ ਅਨੁਸਾਰ ਪੁਸ਼ਟੀ ਕਰੋ',noUpload:'ਇਸ ਕਦਮ ਲਈ ਫਾਈਲ ਅੱਪਲੋਡ ਨਹੀਂ ਦਿਖਾਈ ਗਈ। ਵੇਰਵੇ / ਅਸਲ ਦਸਤਾਵੇਜ਼ Punjab CSC ਲਿਆਓ ਅਤੇ ਸਰਕਾਰੀ ਪੋਰਟਲ ਦੀ ਹਦਾਇਤ ਮੰਨੋ।',fileHint:'ਅਸਲ ਦਸਤਾਵੇਜ਼ ਦੀ ਸਾਫ਼ ਸਕੈਨ ਅੱਪਲੋਡ ਕਰੋ।',optionalHint:'ਸਿਰਫ਼ ਆਪਣੇ ਕੇਸ ਵਿੱਚ ਲਾਗੂ ਹੋਵੇ ਤਾਂ ਅੱਪਲੋਡ ਕਰੋ।',formats:'JPG, PNG ਜਾਂ PDF',limit:'ਵੱਧ ਤੋਂ ਵੱਧ 10 MB'},
         hi:{caseLabel:'आवेदन का प्रकार',checklist:'सरकारी दस्तावेज़ों की सूची',uploadTitle:'हर दस्तावेज़ अपलोड करें',required:'अनिवार्य',conditional:'यदि लागू हो',verified:'सरकारी सेवा की सूची',confirm:'सरकारी स्रोत — मामले के अनुसार पुष्टि करें',noUpload:'इस चरण के लिए फ़ाइल अपलोड नहीं दिखाई गई है। विवरण / मूल दस्तावेज़ Punjab CSC लाएँ और आधिकारिक पोर्टल के निर्देश मानें।',fileHint:'मूल दस्तावेज़ की साफ़ स्कैन अपलोड करें।',optionalHint:'केवल आपके मामले में लागू हो तो अपलोड करें।',formats:'JPG, PNG या PDF',limit:'अधिकतम 10 MB'}
       }[currentLanguage]||{caseLabel:'Application type',checklist:'Government document checklist',uploadTitle:'Upload each document',required:'Mandatory',conditional:'If applicable',verified:'Official service checklist',confirm:'Official source; exact case needs confirmation',noUpload:'No document upload is listed for this step.',fileHint:'Upload a clear scan from the original.',optionalHint:'Upload only if this applies to your case.',formats:'JPG, PNG or PDF',limit:'up to 10 MB'};
@@ -364,8 +397,38 @@ async function loadOffers(){const target=document.querySelector('#active-offer')
       const closeWizard=()=>{appPanel.hidden=true;appPanel.replaceChildren();document.body.classList.remove('application-open');appPanel.removeAttribute('aria-modal');if(openTrigger?.isConnected)openTrigger.focus({preventScroll:true})};
       const wizardActions=(page,backLabel,nextLabel,onBack,onNext)=>{const actions=document.createElement('div');actions.className='flow-actions application-wizard-actions';const back=document.createElement('button');back.type='button';back.className='button button-quiet';back.textContent=backLabel;back.onclick=onBack;const next=document.createElement('button');next.type='button';next.className='button button-dark';next.textContent=nextLabel;next.onclick=onNext;actions.append(back,next);page.append(actions)};
       servicePage.append(variantSlot,requiredDocs);
-      detailsPage.append(applicantGrid);if(jobDescription)detailsPage.append(jobDescription.closest('.job-description-field')||jobDescription);
-      uploadsPage.append(uploadList,form.querySelector('.form-consent'),localFileNote,feeQuote,paymentNote,reviewButton);
+      const intakeCopy={
+        en:{age:'Applicant age in completed years',esign:'I agree that Punjab CSC may arrange an official e-sign if this service requires it. This consent does not sign the application.',parent:'I have this parent’s permission to upload their voter card for this request.'},
+        pa:{age:'ਬਿਨੈਕਾਰ ਦੀ ਪੂਰੀ ਉਮਰ (ਸਾਲਾਂ ਵਿੱਚ)',esign:'ਜੇ ਇਸ ਸੇਵਾ ਲਈ ਲੋੜ ਹੋਵੇ ਤਾਂ ਮੈਂ Punjab CSC ਨੂੰ ਅਧਿਕਾਰਤ e-sign ਦੀ ਵਿਵਸਥਾ ਕਰਨ ਦੀ ਸਹਿਮਤੀ ਦਿੰਦਾ ਹਾਂ। ਇਸ ਨਾਲ ਅਰਜ਼ੀ ਸਾਈਨ ਨਹੀਂ ਹੁੰਦੀ।',parent:'ਇਸ ਬੇਨਤੀ ਲਈ ਮਾਤਾ ਜਾਂ ਪਿਤਾ ਦਾ ਵੋਟਰ ਕਾਰਡ ਅੱਪਲੋਡ ਕਰਨ ਦੀ ਉਨ੍ਹਾਂ ਦੀ ਇਜਾਜ਼ਤ ਹੈ।'},
+        hi:{age:'आवेदक की पूरी आयु (वर्षों में)',esign:'यदि सेवा के लिए आवश्यक हो तो मैं Punjab CSC को आधिकारिक ई-साइन की व्यवस्था करने की सहमति देता हूँ। इससे आवेदन हस्ताक्षरित नहीं होता।',parent:'इस अनुरोध के लिए माता या पिता का वोटर कार्ड अपलोड करने की उनकी अनुमति है।'}
+      }[currentLanguage]||{};
+      const ageLabel=document.createElement('label');ageLabel.textContent=intakeCopy.age;
+      const ageInput=document.createElement('input');ageInput.type='number';ageInput.name='applicantAge';ageInput.min='0';ageInput.max='120';ageInput.step='1';ageInput.required=true;ageLabel.append(ageInput);applicantGrid.append(ageLabel);
+      const ageNote=document.createElement('p');ageNote.className='application-page-hint';ageNote.setAttribute('aria-live','polite');ageNote.textContent=ageGuidance(name,selectedVariant,NaN);
+      const updateAge=()=>{
+        const age=ageInput.value===''?NaN:Number(ageInput.value);
+        ageNote.textContent=ageGuidance(name,selectedVariant,age)+(age<18?' PAN copy is optional for CSC preparation; check the official service rules.':'');
+      };
+      ageInput.addEventListener('input',updateAge);
+      const esignLabel=document.createElement('label');esignLabel.className='form-consent';
+      const esignInput=document.createElement('input');esignInput.type='checkbox';esignInput.name='esignConsent';
+      const esignText=document.createElement('span');esignText.textContent=intakeCopy.esign;esignLabel.append(esignInput,esignText);
+      function prepareParentUploads(){
+        uploadList.querySelectorAll('.parent-upload-consent').forEach(el=>el.remove());
+        uploadList.querySelectorAll('.upload-zone').forEach(zone=>{
+          const title=zone.querySelector('b')?.textContent||'';
+          const parent=/Mother’s voter card/i.test(title)?'mother':/Father’s voter card/i.test(title)?'father':'';
+          const file=zone.querySelector('.document-file');if(!parent||!file)return;
+          file.disabled=true;
+          const label=document.createElement('label');label.className='form-consent parent-upload-consent';
+          const consent=document.createElement('input');consent.type='checkbox';consent.name=parent+'VoterConsent';
+          const text=document.createElement('span');text.textContent=intakeCopy.parent;label.append(consent,text);zone.before(label);
+          consent.addEventListener('change',()=>{file.disabled=!consent.checked;if(file.disabled)file.value=''});
+        });
+      }
+      prepareParentUploads();
+      detailsPage.append(applicantGrid,ageNote);if(jobDescription)detailsPage.append(jobDescription.closest('.job-description-field')||jobDescription);
+      uploadsPage.append(uploadList,esignLabel,form.querySelector('input[name="consent"]')?.closest('label'),localFileNote,feeQuote,paymentNote,reviewButton);
       reviewPage.append(reviewPanel);reviewPanel.hidden=false;
       applicationContent.replaceChildren(...wizardPages);
       const stepList=form.querySelector('.flow-steps');stepList.innerHTML='<span>01 · Service</span><span>02 · Details</span><span>03 · Uploads</span><span>04 · Review</span>';
@@ -379,12 +442,12 @@ async function loadOffers(){const target=document.querySelector('#active-offer')
       goToPage(0);
       appPanel.querySelector('#application-service-heading')?.focus({preventScroll:true});
       if(currentAccount)window.DeepCSCBackend.getCustomerProfile().then(profile=>{if(profile){form.elements.name.value=profile.full_name||'';form.elements.mobile.value=profile.mobile||''}}).catch(()=>{});
-      const requestConsentText=form.querySelector('.form-consent span');requestConsentText.innerHTML='I agree that Punjab CSC will save this request and the files I select in my private website account. My personal data and documents stay on the website and are never sent through WhatsApp. The owner receives only a generic alert. Read the <a href="legal.html#privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="legal.html#terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>.'
+      const requestConsentText=form.querySelector('input[name="consent"]')?.parentElement.querySelector('span');requestConsentText.innerHTML='I agree that Punjab CSC will save this request and the files I select in my private website account. My personal data and documents stay on the website and are never sent through WhatsApp. The owner receives only a generic alert. Read the <a href="legal.html#privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="legal.html#terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>.'
       if(localFileNote)localFileNote.textContent='Selected files are uploaded to your private website account when you submit. You can view or delete them from My account. They are not sent through WhatsApp.';
       if(jobDescription){const counter=form.querySelector('.job-word-count');const updateWordCount=()=>{const words=jobDescription.value.trim().split(/\s+/).filter(Boolean).length;counter.textContent=`${words} / 150 ${jobCopy.words}`;jobDescription.setCustomValidity(words>0&&words<150?jobCopy.error(words):'');if(jobDescription.getAttribute('aria-invalid')==='true'){if(jobDescription.validity.valid)clearFieldValidation(jobDescription);else markFieldInvalid(jobDescription,validationText(jobDescription))}};jobDescription.addEventListener('input',updateWordCount);updateWordCount()}
        appPanel.querySelector('.panel-dismiss').onclick=closeWizard;
         const updateRequirementPanel=()=>{form.querySelector('#requirement-list').innerHTML=renderChecklist();form.querySelector('#upload-fields').innerHTML=renderUploads();const source=form.querySelector('#requirement-source');source.href=requirements.source;source.textContent=requirements.sourceLabel;form.querySelector('#requirement-status').textContent=requirements.verified?requirementCopy.verified:requirementCopy.confirm;form.querySelector('#requirement-note').textContent=requirements.note;form.querySelector('#fee-quote').hidden=true};
-       form.querySelector('#requirement-variant')?.addEventListener('change',(event)=>{selectedVariant=event.currentTarget.value;requirements=requirementsFor(name,selectedVariant);updateRequirementPanel()});
+       form.querySelector('#requirement-variant')?.addEventListener('change',(event)=>{selectedVariant=event.currentTarget.value;requirements=intakeRequirements(name,selectedVariant);updateRequirementPanel();prepareParentUploads();updateAge()});
         form.addEventListener('change',async(event)=>{const input=event.target.closest('.document-file');if(!input)return;const file=input.files[0];const result=input.parentElement.querySelector('.upload-result');input.dataset.validated='false';if(!file){result.hidden=true;const hasFiles=[...form.querySelectorAll('.document-file')].some((fileInput)=>fileInput.files.length&&fileInput.dataset.validated==='true');form.querySelector('#fee-quote').hidden=!hasFiles;return}result.hidden=false;result.textContent='Checking file type…';const minBytes=Number(input.dataset.minBytes)||1,maxBytes=Number(input.dataset.maxBytes)||10*1024*1024;let valid=false;try{valid=await isSupportedDocument(file,minBytes,maxBytes)}catch{}if(input.files[0]!==file)return;if(!valid){input.value='';markFieldInvalid(input,`Choose a valid JPG, PNG or PDF between ${Math.ceil(minBytes/1024)} KB and ${Math.floor(maxBytes/1024)} KB.`);result.textContent=`Choose a valid JPG, PNG or PDF between ${Math.ceil(minBytes/1024)} KB and ${Math.floor(maxBytes/1024)} KB.`;notify('Choose a valid JPG/PNG/PDF file within the listed size range.')}else{input.dataset.validated='true';clearFieldValidation(input);result.textContent=`Selected: ${file.name}`}const hasFiles=[...form.querySelectorAll('.document-file')].some((fileInput)=>fileInput.files.length&&fileInput.dataset.validated==='true');form.querySelector('#fee-quote').hidden=!hasFiles;if(hasFiles){clearGroupValidation(form.querySelector('#upload-fields'));form.querySelectorAll('.flow-steps span').forEach((step,index)=>step.classList.toggle('active',index===1))}});
 form.querySelector('#review-application').onclick=async()=>{
           if(!validatePage(uploadsPage,true)||!validatePage(detailsPage))return;
@@ -398,13 +461,52 @@ form.querySelector('#review-application').onclick=async()=>{
           const profile=await window.DeepCSCBackend.getCustomerProfile().catch(()=>null);
           if(!profile){notify('Create your customer profile before applying.');await showAccount();return}
           const data=new FormData(form),selected=selectedInputs.map(input=>input.files[0].name+' — '+input.parentElement.querySelector('b').textContent);
-          form.querySelector('#review-details').textContent=data.get('name')+' · '+data.get('mobile')+(data.get('email')?' · '+data.get('email'):'')+' · '+name+(selectedVariant?' · Application type: '+currentVariantLabel():'')+(missingRequired.length?' · Missing required documents: '+missingRequired.join(', '):'')+(jobDescription?' · '+jobCopy.detailsHeading+': '+jobDescription.value.trim():'');
+          form.querySelector('#review-details').textContent=data.get('name')+' · Age '+data.get('applicantAge')+' · '+data.get('mobile')+(data.get('email')?' · '+data.get('email'):'')+' · '+name+(selectedVariant?' · Application type: '+currentVariantLabel():'')+(missingRequired.length?' · Missing required documents: '+missingRequired.join(', '):'')+(jobDescription?' · '+jobCopy.detailsHeading+': '+jobDescription.value.trim():'');
           const reviewFiles=form.querySelector('#review-files');reviewFiles.replaceChildren();selected.forEach(file=>{const item=document.createElement('li');item.textContent='Uploaded: '+file;reviewFiles.append(item)});missingRequired.forEach(file=>{const item=document.createElement('li');item.textContent='Still needed: '+file;reviewFiles.append(item)});
           draftButton.hidden=!missingRequired.length;goToPage(3)
         };
       form.querySelector('#edit-application').onclick=()=>goToPage(2);
-const recordRequest=async(files,missingDocuments=[])=>{const values=new FormData(form),notes=[selectedVariant?'Application type: '+currentVariantLabel():'',jobDescription?jobDescription.value.trim():'',missingDocuments.length?'Incomplete draft. Missing required documents: '+missingDocuments.join(', '):''].filter(Boolean).join('\n');return window.DeepCSCBackend.createApplication({name:String(values.get('name')||'').trim(),mobile:String(values.get('mobile')||'').trim(),email:String(values.get('email')||'').trim(),service:selectedVariant?name+' ('+currentVariantLabel()+')':name,notes,files,storeFiles:true})};
-const saveApplication=async(button,saveIncomplete=false)=>{const files=[...form.querySelectorAll('.document-file')].flatMap(input=>[...input.files]),missingRequired=[...form.querySelectorAll('.document-file[required]')].filter(input=>!input.files.length).map(input=>input.closest('label').querySelector('b')?.textContent||'Required document');if(!currentAccount){auth('login');return}if(missingRequired.length&&!saveIncomplete){notify('Upload the required documents or choose Save incomplete draft.');return}button.disabled=true;button.textContent=saveIncomplete?'Saving draft securely…':'Saving securely…';try{const saved=await recordRequest(files,saveIncomplete?missingRequired:[]);if(saved.storageError)throw new Error('The request was saved, but a private file could not be uploaded: '+saved.storageError);Promise.resolve(window.DeepCSCBackend.notifyOwnerOfWebsiteRequest?.(saved.requestId)).catch(()=>{});notify(saveIncomplete?'Incomplete application '+saved.applicationNumber+' saved in your website account. The owner receives only a generic alert.':'Application '+saved.applicationNumber+' is saved in your private account. Uploaded files remain on the website. The owner receives only a generic alert.');closeWizard()}catch(error){notify(error.message)}finally{button.disabled=false;button.innerHTML=saveIncomplete?'Save incomplete draft':'Submit securely <span>→</span>'}};
+const recordRequest=async(files,missingDocuments=[])=>{
+  const values=new FormData(form);
+  const fileLabels=[...form.querySelectorAll('.document-file')].filter(input=>input.files.length).map(input=>input.closest('label').querySelector('b')?.textContent||'Document');
+  const notes=[
+    selectedVariant?'Application type: '+currentVariantLabel():'',
+    'Applicant age: '+String(values.get('applicantAge')||''),
+    values.get('esignConsent')?'Permission to arrange official e-sign if required: yes. No electronic signature has been completed.':'',
+    fileLabels.length?'Uploaded document types: '+fileLabels.join('; '):'',
+    values.get('motherVoterConsent')?'Mother’s voter card permission confirmed.':'',
+    values.get('fatherVoterConsent')?'Father’s voter card permission confirmed.':'',
+    jobDescription?jobDescription.value.trim():'',
+    missingDocuments.length?'Incomplete draft. Missing required documents: '+missingDocuments.join(', '):''
+  ].filter(Boolean).join('\n');
+  return window.DeepCSCBackend.createApplication({
+    name:String(values.get('name')||'').trim(),mobile:String(values.get('mobile')||'').trim(),
+    email:String(values.get('email')||'').trim(),service:selectedVariant?name+' ('+currentVariantLabel()+')':name,
+    notes,files,storeFiles:true,intake:{age:Number(values.get('applicantAge')),esignConsent:values.get('esignConsent')==='on'}
+  });
+};
+const saveApplication=async(button,saveIncomplete=false)=>{
+  const files=[...form.querySelectorAll('.document-file')].flatMap(input=>[...input.files]);
+  const missingRequired=[...form.querySelectorAll('.document-file[required]')].filter(input=>!input.files.length).map(input=>input.closest('label').querySelector('b')?.textContent||'Required document');
+  if(!currentAccount){auth('login');return}
+  if(missingRequired.length&&!saveIncomplete){notify('Upload the required documents or choose Save incomplete draft.');return}
+  button.disabled=true;button.textContent=saveIncomplete?'Saving draft securely…':'Saving securely…';
+  try{
+    const saved=await recordRequest(files,saveIncomplete?missingRequired:[]);
+    if(saved.storageError)throw new Error('The request was saved, but a private file could not be uploaded: '+saved.storageError);
+    Promise.resolve(window.DeepCSCBackend.notifyOwnerOfWebsiteRequest?.(saved.requestId)).catch(()=>{});
+    appPanel.replaceChildren();
+    const result=document.createElement('section');result.className='application-wizard-page application-result';
+    const title=document.createElement('h4');title.tabIndex=-1;title.textContent=saveIncomplete?'Draft saved':'Applied · request received';
+    const message=document.createElement('p');message.textContent=saveIncomplete?'Your incomplete request is saved in My account. Complete the missing documents before applying.':'Punjab CSC will call you shortly to discuss your service and help you apply. Your request is saved in My account. Government submission is still pending.';
+    const reference=document.createElement('p');reference.textContent='Request number: '+saved.applicationNumber;
+    const actions=document.createElement('div');actions.className='flow-actions application-wizard-actions';
+    const account=document.createElement('button');account.type='button';account.className='button button-dark';account.textContent='My applications';account.onclick=async()=>{closeWizard();await showAccount();document.querySelector('.customer-account-nav [data-account-target="account-applications-section"]')?.click()};
+    const close=document.createElement('button');close.type='button';close.className='button button-quiet';close.textContent='Close';close.onclick=closeWizard;
+    actions.append(account,close);result.append(title,message,reference,actions);appPanel.append(result);title.focus();
+  }catch(error){notify(error.message)}
+  finally{button.disabled=false;button.innerHTML=saveIncomplete?'Save incomplete draft':'Submit securely <span>→</span>'}
+};
       form.querySelector('#send-application').onclick=event=>saveApplication(event.currentTarget,false);
       draftButton.onclick=()=>saveApplication(draftButton,true);
       appPanel.scrollIntoView({behavior:'smooth',block:'start'});
@@ -1131,7 +1233,7 @@ const saveApplication=async(button,saveIncomplete=false)=>{const files=[...form.
         if(!applications.length)list.textContent='No applications are linked to this account yet.';
         for(const application of applications){
           const card=document.createElement('article'),title=document.createElement('strong'),reference=document.createElement('p'),status=document.createElement('p');
-          card.className='customer-application-card';title.textContent=application.service;reference.textContent='Application number: '+(application.application_number||'Pending');status.textContent=(application.status||'new')+' · '+new Date(application.created_at).toLocaleDateString();card.append(title,reference,status);
+          card.className='customer-application-card';title.textContent=application.service;reference.textContent='Application number: '+(application.application_number||'Pending');status.textContent=({new:'Applied · request received',in_review:'In review',waiting_customer:'Waiting for customer',completed:'Completed',cancelled:'Cancelled'}[application.status]||application.status||'Applied')+' · '+new Date(application.created_at).toLocaleDateString();card.append(title,reference,status);
           const details=document.createElement('p');details.textContent='Applicant: '+(application.applicant_name||'')+' · Mobile: '+(application.mobile||'');card.append(details);
           if(application.notes){const notes=document.createElement('p');notes.textContent=application.notes;card.append(notes)}
           const docs=application.customer_documents||[];
