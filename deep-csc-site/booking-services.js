@@ -68,6 +68,12 @@
   const sessionStatus = document.querySelector('#booking-session-status');
   const submit = document.querySelector('#booking-submit');
   const providerList = document.querySelector('#booking-providers');
+  const contactLabel = make('label','','Customer contact number');
+  const contact = make('input');
+  contact.name = 'customerMobile'; contact.type = 'tel'; contact.inputMode = 'numeric';
+  contact.autocomplete = 'tel-national'; contact.pattern = '[6-9][0-9]{9}';
+  contact.maxLength = 10; contact.required = true; contact.placeholder = '10-digit mobile number';
+  contactLabel.append(contact); fields.append(contactLabel);
   service.fields.forEach(([name,label,type='text',options,optional]) => {
     const wrap = make('label','',label + (optional ? ' · optional' : ''));
     const input = make(type === 'select' ? 'select' : 'input');
@@ -106,6 +112,7 @@
       if (!window.DeepCSCBackend) throw new Error('unavailable');
       await window.DeepCSCBackend.initialize();
       profile = window.DeepCSCBackend.getAccount() ? await window.DeepCSCBackend.getCustomerProfile() : null;
+      if (profile && !contact.value) { contact.defaultValue = profile.mobile || ''; contact.value = contact.defaultValue; }
       sessionStatus.textContent = profile ? 'Your website profile is ready.' : 'Sign in or complete your customer profile on the website home page, then check again.';
     } catch {
       profile = null;
@@ -139,7 +146,7 @@
     status.textContent = 'Saving your request…';
     try {
       const saved = await window.DeepCSCBackend.createApplication({
-        name:profile.full_name, mobile:profile.mobile, email:'', service:service.title + ' booking assistance',
+        name:profile.full_name, mobile:contact.value.trim(), email:'', service:service.title + ' booking assistance',
         notes:details + '\nAssistance fee: ₹50 per completed booking. Provider fare separate. Customer acknowledged the fee terms.',
         files:[], storeFiles:false
       });
